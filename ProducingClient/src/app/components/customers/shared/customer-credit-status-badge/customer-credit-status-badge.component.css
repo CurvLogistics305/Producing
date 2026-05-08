@@ -1,0 +1,90 @@
+/* .status-badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-block;
+    text-transform: capitalize;
+}
+
+.pending {
+    background-color: #fff7e6;
+    color: #b26a00;
+    border: 1px solid #ffdd99;
+}
+
+.approved {
+    background-color: #e6ffed;
+    color: #0b7a32;
+    border: 1px solid #98e5b5;
+}
+
+.rejected {
+    background-color: #ffe6e6;
+    color: #b30000;
+    border: 1px solid #ff9999;
+}
+
+.unknown {
+    background-color: #f0f0f0;
+    color: #666;
+    border: 1px solid #d6d6d6;
+} */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: default;
+    opacity: 0;
+    transform: scale(0.9);
+    animation: fadeIn 0.25s ease-out forwards;
+}
+
+/* COLORS */
+.pending {
+    background: #fff7d6;
+    color: #b58500;
+    border: 1px solid #ffe89c;
+}
+
+.approved {
+    background: #e7f9ed;
+    color: #1e8b44;
+    border: 1px solid #bceccb;
+}
+
+.rejected {
+    background: #fde8e8;
+    color: #b42d2d;
+    border: 1px solid #f5b4b4;
+}
+
+.unknown {
+    background: #e6e6e6;
+    color: #666;
+    border: 1px solid #cfcfcf;
+}
+
+/* ICON */
+.icon {
+    font-size: 16px;
+    line-height: 1;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

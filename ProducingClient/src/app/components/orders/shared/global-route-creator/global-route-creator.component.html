@@ -1,0 +1,11 @@
+<div class="global-route-form">
+    <h3>Create Global Route</h3>
+
+    <input type="number" [(ngModel)]="newRoute.globalLocationId" placeholder="Global Location ID" required />
+    <input type="text" [(ngModel)]="newRoute.name" placeholder="Route Name" required />
+    <input type="text" [(ngModel)]="newRoute.timezone" placeholder="Time Zone" />
+    <input type="text" [(ngModel)]="newRoute.state" placeholder="State" />
+    <input type="text" [(ngModel)]="newRoute.stopType" placeholder="Stop Type" />
+
+    <button (click)="submit()" [disabled]="!isValid()">Create Route</button>
+</div>

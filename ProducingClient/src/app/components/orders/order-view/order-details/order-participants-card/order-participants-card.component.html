@@ -1,0 +1,67 @@
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">Participants & Route</span>
+  </div>
+
+  <!-- Participants -->
+  <div class="section">
+    <div class="participant" *ngIf="order.buyerCustomer">
+      <div class="role-label">
+        <i class="fa-solid fa-user"></i>
+        Buyer
+      </div>
+      <div class="participant-name">{{ order.buyerCustomer.name }}</div>
+    </div>
+
+    <div class="participant" *ngIf="order.growerCustomer">
+      <div class="role-label">
+        <i class="fa-solid fa-seedling"></i>
+        Grower
+      </div>
+      <div class="participant-name">{{ order.growerCustomer.name }}</div>
+    </div>
+
+    <div class="participant" *ngIf="order.carrier">
+      <div class="role-label">
+        <i class="fa-solid fa-truck"></i>
+        Carrier
+      </div>
+      <div class="participant-name">{{ order.carrier.name }}</div>
+    </div>
+  </div>
+
+  <!-- Route -->
+  <ng-container *ngIf="order.origin || order.destination">
+    <div class="divider"></div>
+    <div class="route-row">
+      <div class="route-box">
+        <span class="route-label">Origin</span>
+        <span class="route-value">
+          {{ order.origin?.location?.city || order.origin?.location?.name || 'N/A' }}
+        </span>
+      </div>
+      <span class="route-arrow">→</span>
+      <div class="route-box right">
+        <span class="route-label">Destination</span>
+        <span class="route-value">
+          {{ order.destination?.location?.city || order.destination?.location?.name || 'N/A' }}
+        </span>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- Schedule -->
+  <ng-container *ngIf="order.pickUp || order.delivery">
+    <div class="divider"></div>
+    <div class="schedule-grid">
+      <div class="meta-item" *ngIf="order.pickUp">
+        <span class="label">Pickup</span>
+        <span class="value">{{ order.pickUp.plannedDateTime | date:'short' }}</span>
+      </div>
+      <div class="meta-item" *ngIf="order.delivery">
+        <span class="label">Delivery</span>
+        <span class="value">{{ order.delivery.plannedDateTime | date:'short' }}</span>
+      </div>
+    </div>
+  </ng-container>
+</div>

@@ -1,0 +1,115 @@
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.status-select {
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 0.875rem;
+  color: #374151;
+  background: #fff;
+  outline: none;
+}
+
+.status-select:focus { border-color: #6366f1; }
+
+.total-label {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  margin-left: auto;
+}
+
+.loading-overlay {
+  display: flex;
+  justify-content: center;
+  padding: 40px 0;
+}
+
+.table-wrapper {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.orders-table {
+  width: 100%;
+}
+
+.orders-table .mat-mdc-header-cell {
+  background: #f9fafb;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6b7280;
+  font-weight: 700;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.orders-table .mat-mdc-cell {
+  font-size: 0.875rem;
+  color: #374151;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.orders-table .mat-mdc-row:hover .mat-mdc-cell {
+  background: #f9fafb;
+}
+
+.order-link {
+  color: #4f46e5;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.order-link:hover { text-decoration: underline; }
+
+.legacy-po {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  margin-left: 4px;
+}
+
+.text-right { text-align: right !important; }
+.text-green { color: #16a34a; font-weight: 500; }
+
+/* Status badges */
+.status-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.status-order     { background: #f3f4f6; color: #374151; }
+.status-prestaged { background: #dbeafe; color: #1d4ed8; }
+.status-shipped   { background: #e0e7ff; color: #3730a3; }
+.status-delivered { background: #dcfce7; color: #166534; }
+.status-hold      { background: #fef3c7; color: #92400e; }
+.status-posted    { background: #d1fae5; color: #065f46; }
+.status-voided    { background: #fee2e2; color: #991b1b; }
+.status-cancelled { background: #ffe4e6; color: #9f1239; }
+
+.empty-state {
+  text-align: center;
+  padding: 48px 0;
+  font-size: 0.875rem;
+  color: #9ca3af;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.page-info {
+  font-size: 0.875rem;
+  color: #374151;
+}

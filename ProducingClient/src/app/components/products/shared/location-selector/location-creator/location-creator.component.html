@@ -1,0 +1,235 @@
+<!-- Location Creator with Collapsible Sections -->
+<div class="d-flex justify-content-between align-items-center mb-2">
+  <button class="btn btn-link text-danger" (click)="closeForm.emit()">
+    Cancel
+  </button>
+</div>
+
+<div class="location-creator">
+  <h4>Create New Location</h4>
+
+  <!-- Collapsible Section Template -->
+  <ng-container *ngFor="let section of sectionList">
+    <div class="collapsible-section">
+      <button
+        type="button"
+        (click)="toggleSection(section.key)"
+        class="collapsible-btn"
+      >
+        {{ section.label }} {{ sections[section.key] ? "▲" : "▼" }}
+      </button>
+      <div *ngIf="sections[section.key]" class="section-content">
+        <ng-container [ngSwitch]="section.key">
+          <!-- General Info -->
+          <ng-container *ngSwitchCase="'general'">
+            <div class="form-group">
+              <label>Name *</label>
+              <input
+                type="text"
+                [(ngModel)]="newLocation.name"
+                class="form-control input-small"
+              />
+            </div>
+            <div class="form-group">
+              <label>Location Type</label>
+              <input
+                type="text"
+                [(ngModel)]="newLocation.locationType"
+                class="form-control input-small"
+              />
+            </div>
+            <div class="form-group">
+              <label>City *</label>
+              <input
+                type="text"
+                [(ngModel)]="newLocation.city"
+                class="form-control input-small"
+              />
+            </div>
+            <div class="form-group">
+              <label>State *</label>
+              <input
+                type="text"
+                [(ngModel)]="newLocation.state"
+                class="form-control input-small"
+              />
+            </div>
+            <div class="form-group">
+              <label>Hours Of Operation</label>
+              <input
+                type="text"
+                [(ngModel)]="newLocation.hoursOfOperation"
+                class="form-control input-small"
+              />
+            </div>
+            <div class="form-group">
+              <label>Shipping Hours</label>
+              <input
+                type="text"
+                [(ngModel)]="newLocation.shippingHours"
+                class="form-control input-small"
+              />
+            </div>
+            <div class="form-group">
+              <label>Receiving Hours</label>
+              <input
+                type="text"
+                [(ngModel)]="newLocation.receivingHours"
+                class="form-control input-small"
+              />
+            </div>
+            <div class="form-group">
+              <label>Lo Code</label>
+              <input
+                type="text"
+                [(ngModel)]="newLocation.loCode"
+                class="form-control input-small"
+              />
+            </div>
+            <div class="checkbox-group pretty-checkboxes">
+              <label
+                ><input type="checkbox" [(ngModel)]="newLocation.crossDock" />
+                Cross Dock</label
+              >
+              <label
+                ><input type="checkbox" [(ngModel)]="newLocation.coldStorage" />
+                Cold Storage</label
+              >
+              <label
+                ><input type="checkbox" [(ngModel)]="newLocation.warehouse" />
+                Warehouse</label
+              >
+              <label
+                ><input
+                  type="checkbox"
+                  [(ngModel)]="newLocation.useApptAsDwellTime"
+                />
+                Use Appt As Dwell Time</label
+              >
+            </div>
+          </ng-container>
+
+          <!-- Scheduling Info -->
+          <ng-container *ngSwitchCase="'scheduling'">
+            <div class="form-group full">
+              <label>Special Instructions</label>
+              <textarea
+                [(ngModel)]="newLocation.specialInstructions"
+                class="form-control input-small"
+              ></textarea>
+            </div>
+            <div class="form-group full">
+              <label>Directions</label>
+              <textarea
+                [(ngModel)]="newLocation.directions"
+                class="form-control input-small"
+              ></textarea>
+            </div>
+            <div class="form-group full">
+              <label>Scheduling Info</label>
+              <textarea
+                [(ngModel)]="newLocation.schedulingInfo"
+                class="form-control input-small"
+              ></textarea>
+            </div>
+          </ng-container>
+
+          <!-- Coordinates -->
+          <ng-container *ngSwitchCase="'coordinates'">
+            <div class="form-group">
+              <label>LTL Shipment Service</label>
+              <input
+                type="text"
+                [(ngModel)]="newLocation.ltlShipmentService"
+                class="form-control input-small"
+              />
+            </div>
+            <div class="form-group">
+              <label>Lon / Lat</label>
+              <div class="d-flex">
+                <label>Lon</label>
+
+                <input
+                  type="number"
+                  [(ngModel)]="newLocation.lon"
+                  min="-180"
+                  max="180"
+                  step="0.00000001"
+                  placeholder="Longitude (-180 to 180)"
+                  class="form-control input-small mr-1"
+                />
+
+                <label>Lat</label>
+
+                <input
+                  type="number"
+                  [(ngModel)]="newLocation.lat"
+                  min="-90"
+                  max="90"
+                  step="0.00000001"
+                  placeholder="Latitude (-90 to 90)"
+                  class="form-control input-small"
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Next ETA</label>
+              <input
+                type="text"
+                [(ngModel)]="newLocation.nextEta"
+                class="form-control input-small"
+              />
+            </div>
+            <div class="form-group">
+              <label>Next ETA Cal Val</label>
+              <input
+                type="text"
+                [(ngModel)]="newLocation.nextEtaCalVal"
+                class="form-control input-small"
+              />
+            </div>
+            <div class="form-group">
+              <label>Next Arrival Time</label>
+              <input
+                type="number"
+                [(ngModel)]="newLocation.nextArrivalTime"
+                class="form-control input-small"
+              />
+            </div>
+            <div class="form-group">
+              <label>Next Miles</label>
+              <input
+                type="number"
+                [(ngModel)]="newLocation.nextMiles"
+                class="form-control input-small"
+              />
+            </div>
+          </ng-container>
+
+          <!-- Contact Info -->
+          <ng-container *ngSwitchCase="'contact'">
+            <div class="form-row">
+              <label class="text-[11px] text-[#999999] whitespace-nowrap"
+                >Select Contact Info</label
+              >
+              <div class="dropdown-container">
+                <app-contact-info-dropdown
+                  [contactInfoId]="newLocation.contactInfoId"
+                  (valueChange)="newLocation.contactInfoId = $event"
+                ></app-contact-info-dropdown>
+              </div>
+            </div>
+          </ng-container>
+        </ng-container>
+      </div>
+    </div>
+  </ng-container>
+
+  <button
+    type="button"
+    class="btn btn-success btn-sm mt-2"
+    (click)="createLocation()"
+  >
+    Save Location
+  </button>
+</div>

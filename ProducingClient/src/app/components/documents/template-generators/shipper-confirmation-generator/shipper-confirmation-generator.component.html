@@ -1,0 +1,233 @@
+<div *ngIf="models?.length" class="invoice-form" style="position: relative;">
+
+  <app-overlay-loader [visible]="generating" message="Generating Shipper Confirmations..."></app-overlay-loader>
+
+  <h3 class="page-title">
+    Generate Shipper Confirmations ({{ models.length }})
+  </h3>
+
+  <form (ngSubmit)="submit()" class="form-container">
+    <!-- LOOP PER VENDOR -->
+    <div *ngFor="let model of models; let mi = index" class="vendor-card">
+      <!-- HEADER BAR -->
+      <div class="vendor-header" (click)="toggleVendor(mi)">
+        <div>
+          <strong>{{ model.vendorName }}</strong>
+          <span class="vendor-sub">— {{ model.invoiceNumber }}</span>
+        </div>
+
+        <span class="collapse-icon">
+          {{ collapsed[mi] ? "▼" : "▲" }}
+        </span>
+      </div>
+
+      <div *ngIf="!collapsed[mi]">
+        <!-- HEADER SECTION -->
+        <div class="section-card">
+          <div class="section-title">Header</div>
+
+          <div class="form-grid header-fields">
+            <div class="form-group">
+              <label>Ship Date</label>
+              <input
+                type="date"
+                [(ngModel)]="model.shipDate"
+                name="shipDate{{ mi }}"
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Invoice Number</label>
+              <input
+                [(ngModel)]="model.invoiceNumber"
+                name="invoiceNumber{{ mi }}"
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Arrival Date</label>
+              <input
+                type="date"
+                [(ngModel)]="model.arrivalDate"
+                name="arrivalDate{{ mi }}"
+              />
+            </div>
+
+            <div class="form-group">
+              <label>File Number</label>
+              <input [(ngModel)]="model.fileNumber" name="fileNumber{{ mi }}" />
+            </div>
+
+            <div class="form-group">
+              <label>PO Number</label>
+              <input [(ngModel)]="model.poNumber" name="poNumber{{ mi }}" />
+            </div>
+
+            <div class="form-group">
+              <label>Terms</label>
+              <input
+                type="text"
+                [(ngModel)]="model.terms"
+                name="terms{{ mi }}"
+                placeholder="e.g. Net 21"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- ITEMS -->
+        <div class="section-card">
+          <div class="section-title">Items</div>
+
+          <div class="items-table-wrapper">
+            <table class="items-table">
+              <thead>
+                <tr>
+                  <th>Pickup#</th>
+                  <th>Qty</th>
+                  <th>Description</th>
+                  <th>Label</th>
+                  <th>Problem</th>
+                  <th>Contract</th>
+                  <th>Price</th>
+                  <th>Brkg</th>
+                  <th>Extension</th>
+                  <th></th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr *ngFor="let item of model.items; let i = index">
+                  <td>
+                    <input
+                      type="text"
+                      [(ngModel)]="item.pickupNumber"
+                      name="pickup{{ mi }}_{{ i }}"
+                    />
+                  </td>
+
+                  <td>
+                    <input
+                      type="text"
+                      class="center-input"
+                      [(ngModel)]="item.quantity"
+                      name="qty{{ mi }}_{{ i }}"
+                      (input)="updateTotals(mi)"
+                      (focus)="onNumericFocus($event)"
+                    />
+                  </td>
+
+                  <td>
+                    <input
+                      type="text"
+                      [(ngModel)]="item.description"
+                      name="desc{{ mi }}_{{ i }}"
+                    />
+                  </td>
+
+                  <td>
+                    <input
+                      type="text"
+                      [(ngModel)]="item.label"
+                      name="label{{ mi }}_{{ i }}"
+                    />
+                  </td>
+
+                  <td>
+                    <input
+                      type="text"
+                      [(ngModel)]="item.problem"
+                      name="problem{{ mi }}_{{ i }}"
+                    />
+                  </td>
+
+                  <td>
+                    <input
+                      type="text"
+                      [(ngModel)]="item.contract"
+                      name="contract{{ mi }}_{{ i }}"
+                    />
+                  </td>
+
+                  <td>
+                    <div class="price-wrapper">
+                      <span class="price-dollar">$</span>
+                      <input
+                        type="text"
+                        class="price-input"
+                        [(ngModel)]="priceDisplays[mi][i]"
+                        name="price{{ mi }}_{{ i }}"
+                        (focus)="onPriceFocus($event, item, mi, i)"
+                        (input)="onPriceInput($event, item, mi, i)"
+                        (blur)="onPriceBlur($event, item, mi, i)"
+                        placeholder="0.00"
+                      />
+                    </div>
+                  </td>
+
+                  <td>
+                    <input
+                      type="text"
+                      class="center-input"
+                      [(ngModel)]="item.brkg"
+                      name="brkg{{ mi }}_{{ i }}"
+                    />
+                  </td>
+
+                  <td>
+                    <span class="extension-cell">
+                      <span class="ext-dollar">$</span>
+                      <span class="ext-amount">{{ item.extension | number:'1.2-4' }}</span>
+                    </span>
+                  </td>
+
+                  <td class="action-cell">
+                    <button
+                      type="button"
+                      class="btn-remove"
+                      (click)="removeItem(mi, i)"
+                      title="Remove item"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                        <path d="M10 11v6"></path>
+                        <path d="M14 11v6"></path>
+                        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+                      </svg>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <button type="button" (click)="addItem(mi)" class="btn-add">
+            + Add Item
+          </button>
+        </div>
+
+        <!-- TOTAL -->
+        <div class="total-bar">
+          <span>Total Amount</span>
+          <span class="total-value">
+            <span class="ext-dollar">$</span>{{ model.totalAmount | number:'1.2-2' }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="actions">
+      <button class="btn-danger" type="button" (click)="cancel()">
+        Cancel
+      </button>
+
+      <button class="btn-primary" type="submit" [disabled]="generating">
+        <span *ngIf="generating" class="btn-spinner"></span>
+        {{ generating ? "Generating..." : "Generate All" }}
+      </button>
+    </div>
+  </form>
+</div>

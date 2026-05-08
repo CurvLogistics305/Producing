@@ -1,0 +1,124 @@
+/* login.component.css */
+.login-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  background-size: cover;
+}
+.login-header {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+.login-form {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 1);
+  padding: 0 20px;
+  text-align: center;
+  width: 300px;
+  height: 100vh;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  padding: 1rem 0 8rem 0;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.welcome {
+  font-size: 24px;
+  font-weight: 400;
+  padding: 40px 0 20px;
+}
+.input-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.password-input {
+  padding: 10px 0;
+  width: 100%;
+  margin: 10px 0;
+  border-bottom: 1px solid #8f8f8f;
+  background-color: transparent;
+}
+.email-input {
+  padding: 10px 0;
+  width: 100%;
+  border-bottom: 1px solid #8f8f8f;
+  background-color: transparent;
+}
+
+.signin-button {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  background: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.links {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+  font-size: 14px;
+}
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.links a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.terms {
+  padding-bottom: 20px;
+  font-size: 12px;
+}
+
+.terms a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.time {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  text-align: right;
+  color: white;
+}
+
+.current-time,
+.current-date {
+  font-size: 24px;
+}
+
+input {
+  border: none;
+}
+input:focus {
+  background-color: #fff;
+  outline: none;
+  border-bottom: 2px solid #860000;
+}
+
+.error-message {
+  font-size: 13px;
+  color: #dc2626;
+  margin: 6px 0 4px;
+}

@@ -1,0 +1,18 @@
+<app-entity-list
+  [columns]="columns"
+  [data]="templates"
+  [viewMode]="'table'"
+  [showToggleView]="false"
+  [actions]="documentActions"
+  (viewClicked)="openEditor($event)"
+  (createClicked)="onCreateClicked()"
+  [totalCount]="result?.totalCount || 0"
+  [pageIndex]="query.pageNumber - 1"
+  [pageSize]="query.pageSize"
+  [loading]="loading"
+  (createClicked)="onCreateClicked()"
+>
+</app-entity-list>
+
+<!--   (editClicked)="onEditCustomer($event)"
+  (deleteClicked)="onDeleteCustomer($event.customerId)" -->

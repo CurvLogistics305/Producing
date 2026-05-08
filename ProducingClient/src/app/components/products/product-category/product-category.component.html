@@ -1,0 +1,15 @@
+<div class="product-category-container">
+    <div class="form-group">
+        <label for="categoryId">Category</label>
+        <select id="categoryId" [(ngModel)]="categoryId" (change)="onCategoryChange()" class="form-control">
+            <option value="0">Select Category</option>
+            <option *ngFor="let category of categories" [value]="category.categoryId">
+                {{ category.name }}
+            </option>
+        </select>
+    </div>
+
+    <!-- Loading & Error Handling -->
+    <p *ngIf="loading">Loading categories...</p>
+    <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+</div>

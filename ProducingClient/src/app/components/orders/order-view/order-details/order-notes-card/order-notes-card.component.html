@@ -1,0 +1,25 @@
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">
+      <i class="fa-solid fa-note-sticky"></i>
+      Notes
+    </span>
+    <span class="count">{{ notes.length }}</span>
+  </div>
+
+  <div class="note-list" *ngIf="notes.length > 0; else noNotes">
+    <div class="note" *ngFor="let note of notes">
+      <div class="note-meta">
+        <div class="avatar">{{ initials(note) }}</div>
+        <div class="note-author-block">
+          <span class="note-author">{{ authorName(note) }}</span>
+          <span class="note-date">{{ note.createdDate | date:'medium' }}</span>
+        </div>
+      </div>
+      <div class="note-content">{{ note.content }}</div>
+    </div>
+  </div>
+  <ng-template #noNotes>
+    <p class="empty-state">No notes on this order.</p>
+  </ng-template>
+</div>

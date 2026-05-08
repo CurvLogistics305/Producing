@@ -1,0 +1,116 @@
+<div class="transportation-container">
+  <h3 class="section-title">Transportation Details</h3>
+
+  <form [formGroup]="form" class="transport-form">
+    <!-- Row 1 -->
+    <div class="grid-row">
+      <div class="field">
+        <label>Transport Code</label>
+        <input type="text" formControlName="transportCode" />
+      </div>
+
+      <div class="field">
+        <label>Vehicle Number</label>
+        <input type="text" formControlName="vehicleNumber" />
+      </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="grid-row">
+      <div class="field">
+        <label>Freight UOM<span class="required">*</span></label>
+        <input type="text" formControlName="freightUOM" />
+      </div>
+
+      <div class="field">
+        <label>Invoice Number</label>
+        <input type="text" formControlName="invoiceNumber" />
+      </div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="grid-row">
+      <div class="field">
+        <label>Freight Billing<span class="required">*</span></label>
+        <select formControlName="freightBilling">
+          <option value="FOB">FOB</option>
+          <option value="Delivered">Delivered</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Trailer Number</label>
+        <input type="text" formControlName="trailerNumber" />
+      </div>
+    </div>
+
+    <!-- Row 4 -->
+    <div class="grid-row">
+      <div class="field">
+        <label>Temperature</label>
+        <input
+          type="text"
+          formControlName="temperature"
+          maxlength="100"
+        />
+      </div>
+
+      <div class="field">
+        <label>Recorder Number</label>
+        <input type="text" formControlName="recorderNumber" />
+      </div>
+    </div>
+
+    <!-- Row 5 -->
+    <div class="grid-row">
+      <div class="field">
+        <label>Freight Cost<span class="required">*</span></label>
+        <input
+          type="text"
+          [value]="freightCostDisplay"
+          (input)="onFreightCostInput($event)"
+          (blur)="onFreightCostBlur($event)"
+          placeholder="$0.00"
+        />
+      </div>
+
+      <div class="field">
+        <label>Freight Price<span class="required">*</span></label>
+        <input
+          type="text"
+          [value]="freightPriceDisplay"
+          (input)="onFreightPriceInput($event)"
+          (blur)="onFreightPriceBlur($event)"
+          placeholder="$0.00"
+        />
+      </div>
+    </div>
+
+    <!-- Toggles -->
+    <div class="toggle-row">
+      <label class="checkbox">
+        <input type="checkbox" formControlName="accountingHold" />
+        Accounting Hold
+      </label>
+
+      <label class="checkbox">
+        <input type="checkbox" formControlName="hideCarrier" />
+        Hide Carrier
+      </label>
+    </div>
+
+    <div *ngIf="validationErrors.length" class="transport-errors">
+      <div *ngFor="let e of validationErrors" class="transport-error">
+        {{ e }}
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="action-row">
+      <button type="button" class="btn-secondary" (click)="onCancel()">
+        Cancel
+      </button>
+      <button type="button" class="btn-primary" (click)="onSave()">Save</button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,19 @@
+<div class="chip-wrap" (click)="focusInput()">
+  <span class="chip" *ngFor="let email of chips; let i = index">
+    <span class="chip-label">{{ email }}</span>
+    <button type="button" class="chip-x" (click)="$event.stopPropagation(); removeChip(i)" tabindex="-1">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </span>
+  <input
+    #input
+    type="text"
+    class="chip-text"
+    [(ngModel)]="rawInput"
+    (keydown)="onKeydown($event)"
+    (blur)="onBlur()"
+    (paste)="onPaste($event)"
+    [placeholder]="chips.length === 0 ? placeholder : ''"
+    autocomplete="off"
+  />
+</div>

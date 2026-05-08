@@ -1,0 +1,28 @@
+<div class="product-attributes-container">
+    <div class="form-group">
+        <div class="attribute-checkbox">
+            <input type="checkbox" id="isFragile" [(ngModel)]="isFragile"
+                (change)="onAttributeChange('Is Fragile', isFragile)" class="form-check-input" />
+            <label for="isFragile">Is Fragile</label>
+        </div>
+
+        <div class="attribute-checkbox">
+            <input type="checkbox" id="isPriority" [(ngModel)]="isPriority"
+                (change)="onAttributeChange('Priority Shipping', isPriority)" class="form-check-input" />
+            <label for="isPriority">Priority Shipping</label>
+        </div>
+
+        <div class="attribute-checkbox">
+            <input type="checkbox" id="isTemperatureControlled" [(ngModel)]="isTemperatureControlled" (change)="
+            onAttributeChange('Temperature Controlled', isTemperatureControlled)
+          " class="form-check-input" />
+            <label for="isTemperatureControlled">Temperature Controlled</label>
+        </div>
+
+        <div class="attribute-checkbox">
+            <input type="checkbox" id="requiresSignature" [(ngModel)]="requiresSignature"
+                (change)="onAttributeChange('Requires Signature', requiresSignature)" class="form-check-input" />
+            <label for="requiresSignature">Requires Signature</label>
+        </div>
+    </div>
+</div>

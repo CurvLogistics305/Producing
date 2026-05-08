@@ -1,0 +1,47 @@
+.pickup-container {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.pickup-creation {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #f4f4f4;
+    border-radius: 5px;
+}
+
+.datetime-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.datetime-inputs label {
+    margin-top: 8px;
+    font-weight: 500;
+}
+
+.datetime-inputs input[type="datetime-local"] {
+    padding: 6px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+.button-row {
+    margin-top: 12px;
+}
+
+.pickup-container button {
+    margin-right: 8px;
+    margin-top: 5px;
+}
+
+.pickup-summary p {
+    margin: 4px 0;
+}
+
+.add-button {
+    cursor: pointer;
+}

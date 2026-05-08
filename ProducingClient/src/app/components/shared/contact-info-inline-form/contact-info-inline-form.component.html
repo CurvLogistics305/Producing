@@ -1,0 +1,57 @@
+<div class="p-6 max-w-4xl mx-auto bg-white shadow-md rounded">
+  <h2 class="text-xl font-semibold mb-4">Create Contact</h2>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <input
+      class="border p-2 rounded"
+      [(ngModel)]="contact.name"
+      placeholder="Full Name"
+    />
+    <input
+      class="border p-2 rounded"
+      [(ngModel)]="contact.title"
+      placeholder="Title (Optional)"
+    />
+    <input
+      class="border p-2 rounded"
+      [(ngModel)]="contact.nickName"
+      placeholder="NickName (Optional)"
+    />
+    <div class="relative">
+      <label class="absolute -top-3 left-2 bg-white px-1 text-sm text-gray-500">
+        Date of Birth (Optional)
+      </label>
+
+      <input
+        class="border p-2 rounded w-full"
+        [(ngModel)]="contact.dateOfBirth"
+        type="date"
+      />
+    </div>
+  </div>
+
+  <hr class="my-4" />
+
+  <app-create-contact-address-form
+    #addressForm
+    [(ngModel)]="addresses"
+  ></app-create-contact-address-form>
+
+  <app-create-contact-phone-form
+    [(ngModel)]="phones"
+  ></app-create-contact-phone-form>
+  <app-create-contact-email-form
+    [(ngModel)]="emails"
+  ></app-create-contact-email-form>
+
+  <div class="flex justify-end mt-4">
+    <button
+      type="button"
+      class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+      (click)="onSubmit()"
+      [disabled]="!isFormValid()"
+    >
+      Save
+    </button>
+  </div>
+</div>

@@ -1,0 +1,57 @@
+<h3>{{ isEditing ? "Edit Dimensions" : "Enter Dimensions" }}</h3>
+<div class="dimension-form">
+  <div class="form-group">
+    <label for="length">Length</label>
+    <input
+      type="number"
+      id="length"
+      [(ngModel)]="dimension.length"
+      class="form-control"
+      min="0"
+    />
+  </div>
+
+  <div class="form-group">
+    <label for="width">Width</label>
+    <input
+      type="number"
+      id="width"
+      [(ngModel)]="dimension.width"
+      class="form-control"
+      min="0"
+    />
+  </div>
+
+  <div class="form-group">
+    <label for="height">Height</label>
+    <input
+      type="number"
+      id="height"
+      [(ngModel)]="dimension.height"
+      class="form-control"
+      min="0"
+    />
+  </div>
+
+  <div class="form-group">
+    <label for="unit">Unit</label>
+    <select id="unit" [(ngModel)]="dimension.unit" class="form-control">
+      <option value="mm">mm (Millimeters)</option>
+      <option value="cm">cm (Centimeters)</option>
+      <option value="m">m (Meters)</option>
+      <option value="in">in (Inches)</option>
+      <option value="ft">ft (Feet)</option>
+      <option value="yd">yd (Yards)</option>
+    </select>
+  </div>
+
+  <div class="form-group full-width pt-3 flex justify-end gap-3">
+    <!-- Set type="button" to prevent form submission -->
+    <button type="button" class="btn btn-primary" (click)="saveDimension()">
+      Save
+    </button>
+    <button type="button" class="btn btn-secondary" (click)="cancel()">
+      Cancel
+    </button>
+  </div>
+</div>

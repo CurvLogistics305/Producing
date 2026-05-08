@@ -1,0 +1,15 @@
+<div class="profile-details">
+    <label>Space for other sections</label>
+
+    <label>Contact Info</label>
+    <!-- Use ContactInfoSelector -->
+    <app-contact-info-selector [existingContactInfo]="contactInfo$ | async"
+        (contactInfoSelected)="handleContactInfoSelected($event)">
+    </app-contact-info-selector>
+
+    <button class="btn btn-primary" (click)="applyProfileChanges()" [disabled]="!stagedProfilePayload">
+        Apply Changes
+    </button>
+
+    <label>Space for other sections</label>
+</div>

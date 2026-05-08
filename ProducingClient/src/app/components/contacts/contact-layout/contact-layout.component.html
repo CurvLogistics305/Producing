@@ -1,0 +1,273 @@
+<div class="contact-layout-shell">
+  <div class="contact-layout-header">
+    <button type="button" class="ghost-btn" (click)="goBack()">
+      <i class="fa-solid fa-arrow-left"></i>
+      Back to Contacts
+    </button>
+
+    <div class="header-actions" *ngIf="!loading">
+      <button
+        *ngIf="mode === 'view'"
+        type="button"
+        class="primary-btn"
+        (click)="goToEdit()"
+      >
+        <i class="fa-solid fa-pen"></i>
+        Edit Contact
+      </button>
+
+      <button
+        *ngIf="mode === 'edit'"
+        type="button"
+        class="secondary-btn"
+        (click)="cancelEdit()"
+      >
+        Cancel
+      </button>
+
+      <button
+        *ngIf="mode === 'edit'"
+        type="button"
+        class="primary-btn"
+        [disabled]="saving || !currentUserId"
+        (click)="save()"
+      >
+        <i class="fa-solid" [class.fa-circle-notch]="saving" [class.fa-spin]="saving" [class.fa-floppy-disk]="!saving"></i>
+        {{ saving ? 'Saving...' : 'Save Changes' }}
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="state-card">
+    <i class="fa-solid fa-circle-notch fa-spin"></i>
+    Loading contact...
+  </div>
+
+  <ng-container *ngIf="!loading && contact && editableContact">
+    <div class="profile-card">
+      <div class="profile-top">
+        <div class="profile-main">
+          <span class="section-kicker">Contact Profile</span>
+
+          <ng-container *ngIf="mode === 'view'; else editIdentity">
+            <h1>{{ getDisplayValue(contact.name, 'N/A') }}</h1>
+            <p>
+              {{ getDisplayValue(contact.title, 'N/A') }}
+              <span class="divider-dot">•</span>
+              Nickname: {{ getDisplayValue(contact.nickName, 'N/A') }}
+            </p>
+          </ng-container>
+
+          <ng-template #editIdentity>
+            <div class="edit-grid compact-grid">
+              <label>
+                <span>Name</span>
+                <input [(ngModel)]="editableContact.name" type="text" />
+              </label>
+
+              <label>
+                <span>Title</span>
+                <input [(ngModel)]="editableContact.title" type="text" />
+              </label>
+
+              <label>
+                <span>Nickname</span>
+                <input [(ngModel)]="editableContact.nickName" type="text" />
+              </label>
+
+              <label>
+                <span>Date of Birth</span>
+                <input [(ngModel)]="editableContact.dateOfBirth" type="date" />
+              </label>
+            </div>
+          </ng-template>
+        </div>
+
+        <div class="profile-badge">
+          <span class="badge-label">ID</span>
+          <strong>#{{ contact.contactInfoId }}</strong>
+        </div>
+      </div>
+
+      <div class="meta-grid" *ngIf="mode === 'view'">
+        <div class="meta-box">
+          <span class="meta-label">Date of Birth</span>
+          <span class="meta-value">{{ formatDateOnly(contact.dateOfBirth) }}</span>
+        </div>
+        <div class="meta-box">
+          <span class="meta-label">Created</span>
+          <span class="meta-value">{{ formatDate(contact.createdDate) }}</span>
+        </div>
+        <div class="meta-box">
+          <span class="meta-label">Updated</span>
+          <span class="meta-value">{{ formatDate(contact.lastUpdatedOn) }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header">
+        <span><i class="fa-solid fa-id-card"></i> Audit Trail</span>
+      </div>
+      <div class="section-body">
+        <div class="audit-grid">
+          <div class="audit-row">
+            <span class="meta-label">Created By</span>
+            <span class="meta-value">{{ fullUserName(contact.createdBy) }}</span>
+          </div>
+          <div class="audit-row">
+            <span class="meta-label">Created Date</span>
+            <span class="meta-value">{{ formatDate(contact.createdDate) }}</span>
+          </div>
+          <div class="audit-row">
+            <span class="meta-label">Updated By</span>
+            <span class="meta-value">{{ fullUserName(contact.updatedBy) }}</span>
+          </div>
+          <div class="audit-row">
+            <span class="meta-label">Last Updated</span>
+            <span class="meta-value">{{ formatDate(contact.lastUpdatedOn) }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header">
+        <span><i class="fa-solid fa-diagram-project"></i> Relationship IDs</span>
+      </div>
+      <div class="section-body">
+        <div class="audit-grid">
+          <div class="audit-row">
+            <span class="meta-label">Address IDs</span>
+            <span class="meta-value">{{ formatIdList(contact.addressIds) }}</span>
+          </div>
+          <div class="audit-row">
+            <span class="meta-label">Email IDs</span>
+            <span class="meta-value">{{ formatIdList(contact.emailIds) }}</span>
+          </div>
+          <div class="audit-row">
+            <span class="meta-label">Phone IDs</span>
+            <span class="meta-value">{{ formatIdList(contact.phoneIds) }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header section-toggle" (click)="toggleSection('addresses')">
+        <span><i class="fa-solid fa-location-dot"></i> Addresses ({{ addresses.length }})</span>
+        <i class="fa-solid" [class.fa-chevron-up]="sections.addresses" [class.fa-chevron-down]="!sections.addresses"></i>
+      </div>
+
+      <ng-container *ngIf="sections.addresses">
+        <div class="section-body" *ngIf="mode === 'view'; else editAddresses">
+          <div class="collection-grid" *ngIf="addresses.length; else noAddresses">
+            <div class="collection-card" *ngFor="let address of addresses; trackBy: trackByAddress">
+              <div class="collection-card-header">
+                <span class="pill" [class.pill-primary]="address.isPrimary">{{ getAddressBadgeLabel(address) }}</span>
+                <span class="collection-type">{{ getDisplayValue(address.type, 'N/A') }}</span>
+              </div>
+
+              <div class="detail-grid detail-grid-address">
+                <div class="detail-span-wide"><span class="meta-label">Address</span><span class="meta-value">{{ getAddressSummary(address) }}</span></div>
+                <div><span class="meta-label">Country</span><span class="meta-value">{{ getCountryName(address.countryId) }}</span></div>
+                <div><span class="meta-label">Deleted</span><span class="meta-value">{{ getDisplayValue(address.deleted, 'N/A') }}</span></div>
+                <div><span class="meta-label">Created Date</span><span class="meta-value">{{ formatDate(address.createdDate) }}</span></div>
+              </div>
+            </div>
+          </div>
+
+          <ng-template #noAddresses>
+            <div class="empty-inline">No addresses available.</div>
+          </ng-template>
+        </div>
+
+        <ng-template #editAddresses>
+          <div class="section-body form-section-body">
+            <app-create-contact-address-form
+              #addressForm
+              [(ngModel)]="addresses"
+            ></app-create-contact-address-form>
+          </div>
+        </ng-template>
+      </ng-container>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header section-toggle" (click)="toggleSection('emails')">
+        <span><i class="fa-solid fa-envelope"></i> Emails ({{ emails.length }})</span>
+        <i class="fa-solid" [class.fa-chevron-up]="sections.emails" [class.fa-chevron-down]="!sections.emails"></i>
+      </div>
+
+      <ng-container *ngIf="sections.emails">
+        <div class="section-body" *ngIf="mode === 'view'; else editEmails">
+          <div class="collection-grid" *ngIf="emails.length; else noEmails">
+            <div class="collection-card" *ngFor="let email of emails; trackBy: trackByEmail">
+              <div class="collection-card-header">
+                <span class="pill" [class.pill-primary]="email.isPrimary">{{ getEmailBadgeLabel(email) }}</span>
+                <span class="collection-type">{{ getDisplayValue(email.type, 'N/A') }}</span>
+              </div>
+
+              <div class="detail-grid detail-grid-email">
+                <div><span class="meta-label">Email Address</span><span class="meta-value">{{ getDisplayValue(email.emailAddress, 'N/A') }}</span></div>
+                <div><span class="meta-label">Created Date</span><span class="meta-value">{{ formatDate(email.createdDate) }}</span></div>
+              </div>
+            </div>
+          </div>
+
+          <ng-template #noEmails>
+            <div class="empty-inline">No emails available.</div>
+          </ng-template>
+        </div>
+
+        <ng-template #editEmails>
+          <div class="section-body form-section-body">
+            <app-create-contact-email-form
+              [(ngModel)]="emails"
+            ></app-create-contact-email-form>
+          </div>
+        </ng-template>
+      </ng-container>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header section-toggle" (click)="toggleSection('phones')">
+        <span><i class="fa-solid fa-phone"></i> Phones ({{ phones.length }})</span>
+        <i class="fa-solid" [class.fa-chevron-up]="sections.phones" [class.fa-chevron-down]="!sections.phones"></i>
+      </div>
+
+      <ng-container *ngIf="sections.phones">
+        <div class="section-body" *ngIf="mode === 'view'; else editPhones">
+          <div class="collection-grid" *ngIf="phones.length; else noPhones">
+            <div class="collection-card" *ngFor="let phone of phones; trackBy: trackByPhone">
+              <div class="collection-card-header">
+                <span class="pill" [class.pill-primary]="phone.isPrimary">{{ getPhoneBadgeLabel(phone) }}</span>
+                <span class="collection-type">{{ getDisplayValue(phone.type, 'N/A') }}</span>
+              </div>
+
+              <div class="detail-grid detail-grid-phone">
+                <div><span class="meta-label">Number</span><span class="meta-value">{{ getDisplayValue(phone.number, 'N/A') }}</span></div>
+                <div><span class="meta-label">Extension</span><span class="meta-value">{{ getDisplayValue(phone.extension, 'N/A') }}</span></div>
+                <div><span class="meta-label">Country</span><span class="meta-value">{{ getCountryName(phone.countryId) }}</span></div>
+                <div><span class="meta-label">Deleted</span><span class="meta-value">{{ getDisplayValue(phone.deleted, 'N/A') }}</span></div>
+                <div><span class="meta-label">Created Date</span><span class="meta-value">{{ formatDate(phone.createdDate) }}</span></div>
+              </div>
+            </div>
+          </div>
+
+          <ng-template #noPhones>
+            <div class="empty-inline">No phones available.</div>
+          </ng-template>
+        </div>
+
+        <ng-template #editPhones>
+          <div class="section-body form-section-body">
+            <app-create-contact-phone-form
+              [(ngModel)]="phones"
+            ></app-create-contact-phone-form>
+          </div>
+        </ng-template>
+      </ng-container>
+    </div>
+  </ng-container>
+</div>

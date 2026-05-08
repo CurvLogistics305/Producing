@@ -1,0 +1,67 @@
+<div class="history-card">
+  <div class="history-header">
+    <h2>Order Status History</h2>
+  </div>
+
+  <div class="history-body">
+    <div *ngIf="loading" class="loading">Loading history...</div>
+
+    <div *ngIf="!loading && history.length === 0" class="empty">
+      No status history yet.
+    </div>
+
+    <div class="timeline">
+      <div
+        class="timeline-item"
+        *ngFor="let item of history; let i = index"
+        [ngClass]="getStatusColor(item.orderStatus.name)"
+      >
+        <!-- ICON -->
+        <div class="timeline-icon">
+          {{ getStatusIcon(item.orderStatus.name) }}
+        </div>
+
+        <!-- CONTENT -->
+        <div class="timeline-content">
+          <!-- STATUS NAME -->
+          <div class="status-title">
+            {{ item.orderStatus.name }}
+
+            <span *ngIf="i === 0" class="current-badge"> Current </span>
+          </div>
+
+          <!-- DATE + USER -->
+          <div class="status-meta">
+            {{ item.createdDate | date: "MMM d, y HH:mm" }}
+
+            <span *ngIf="item.createdBy">
+              • {{ item.createdBy.firstName }} {{ item.createdBy.lastName }}
+            </span>
+          </div>
+
+          <!-- COMMENT -->
+          <div *ngIf="item.comment" class="status-comment">
+            "{{ item.comment }}"
+          </div>
+
+          <!-- EDIT INFO -->
+          <div *ngIf="item.lastUpdatedOn && item.updatedBy" class="status-edit">
+            Edited
+            {{ item.lastUpdatedOn | date: "MMM d, y HH:mm" }}
+            by {{ item.updatedBy.firstName }} {{ item.updatedBy.lastName }}
+          </div>
+        </div>
+
+        <!-- AVATAR -->
+        <div class="timeline-avatar" *ngIf="item.createdBy?.avatarUrl">
+          <!-- <img [src]="item.createdBy.avatarUrl" alt="avatar" /> -->
+          <img
+            [src]="item.createdBy?.avatarUrl || item.createdBy?.firstName" 
+            alt="User Avatar"
+            class="avatar-img"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

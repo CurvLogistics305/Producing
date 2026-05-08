@@ -1,0 +1,108 @@
+<div class="qty-unit-handler">
+  <h4>{{ label }}</h4>
+
+  <!-- Existing Qty Unit Selector -->
+  <div *ngIf="!editing && !isCreated">
+    <label>Select Existing Qty Unit</label>
+    <select
+      class="form-control"
+      [(ngModel)]="qtyUnit"
+      (change)="onSelectExisting()"
+    >
+      <option [value]="null">-- Select --</option>
+      <option *ngFor="let unit of existingQtyUnits" [ngValue]="unit">
+        {{ unit.key }} ({{ unit.value }})
+      </option>
+    </select>
+
+    <div class="create-link">
+      Don’t see your Qty Unit?
+      <a href="#" (click)="openCreate($event)">Create New Qty Unit</a>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div *ngIf="editing">
+    <div class="form-group">
+      <label>Key</label>
+      <input type="text" class="form-control" [(ngModel)]="qtyUnit.key" />
+    </div>
+    <div class="form-group">
+      <label>Value</label>
+      <input type="text" class="form-control" [(ngModel)]="qtyUnit.value" />
+    </div>
+
+    <div class="action-buttons">
+      <button type="button" class="btn btn-success btn-sm" (click)="create()">
+        Create
+      </button>
+      <button
+        type="button"
+        class="btn btn-secondary btn-sm"
+        (click)="cancelCreate()"
+      >
+        Cancel
+      </button>
+    </div>
+  </div>
+
+  <!-- VIEW MODE -->
+  <div
+    *ngIf="isCreated && !editing"
+    class="p-2 flex flex-row gap-5 border-2 border-black-400 mt-4 mb-4"
+  >
+    <p>
+      <strong class="pr-2 font-medium">Key:</strong>
+      <span
+        class="px-2 py-1 rounded-md bg-white border-black-400 border-2 text-center"
+        >{{ qtyUnit.key }}</span
+      >
+    </p>
+    <p>
+      <strong class="pr-2 font-medium">Value:</strong>
+      <span
+        class="px-2 py-1 rounded-md bg-white border-black-400 border-2 text-center"
+        >{{ qtyUnit.value }}</span
+      >
+    </p>
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="action-buttons">
+    <button
+      *ngIf="!isCreated && !editing"
+      class="btn btn-success btn-sm"
+      type="button"
+      (click)="create()"
+    >
+      Create
+    </button>
+
+    <button
+      *ngIf="isCreated && !editing"
+      class="btn btn-warning btn-sm"
+      type="button"
+      (click)="enableEdit()"
+    >
+      Edit
+    </button>
+
+    <button
+      *ngIf="isCreated && editing"
+      class="btn btn-success btn-sm"
+      type="button"
+      (click)="save()"
+    >
+      Save
+    </button>
+
+    <button
+      *ngIf="isCreated"
+      class="btn btn-danger btn-sm"
+      type="button"
+      (click)="delete()"
+    >
+      Delete
+    </button>
+  </div>
+</div>

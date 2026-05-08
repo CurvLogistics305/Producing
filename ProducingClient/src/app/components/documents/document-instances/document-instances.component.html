@@ -1,0 +1,55 @@
+<app-entity-list
+  [columns]="columns"
+  [data]="instances"
+  [totalCount]="totalCount"
+  [pageIndex]="query.pageNumber - 1"
+  [pageSize]="query.pageSize"
+  [loading]="loading"
+  [viewMode]="viewMode"
+  (viewClicked)="onViewClicked($event)"
+  entityName="Document Instances"
+  (searchChanged)="onSearch($event)"
+  (sortChanged)="onSortChanged($event)"
+  (pageChanged)="onPageChanged($event)"
+>
+</app-entity-list>
+
+<div class="generator-actions">
+  <button
+    class="btn-primary"
+    type="button"
+    (click)="toggleGenerator('invoice')"
+  >
+    {{ activeGenerator === "invoice" ? "Cancel" : "Generate Invoice" }}
+  </button>
+
+  <button class="btn-primary" type="button" (click)="toggleGenerator('bol')">
+    {{ activeGenerator === "bol" ? "Cancel" : "Generate Bill Of Lading" }}
+  </button>
+
+  <button
+    class="btn-primary"
+    type="button"
+    (click)="toggleGenerator('passing')"
+  >
+    {{ activeGenerator === "passing" ? "Cancel" : "Generate Passing" }}
+  </button>
+</div>
+
+<app-invoice-generator
+  *ngIf="activeGenerator === 'invoice'"
+  (cancelled)="toggleGenerator()"
+  (generated)="handleGenerated()"
+></app-invoice-generator>
+
+<app-bol-generator
+  *ngIf="activeGenerator === 'bol'"
+  (cancelled)="toggleGenerator()"
+  (generated)="handleGenerated()"
+></app-bol-generator>
+
+<app-passing-generator
+  *ngIf="activeGenerator === 'passing'"
+  (cancelled)="toggleGenerator()"
+  (generated)="handleGenerated()"
+></app-passing-generator>

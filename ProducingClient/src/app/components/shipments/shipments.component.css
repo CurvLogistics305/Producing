@@ -1,0 +1,25 @@
+.table-container {
+  width: 100%;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  height: 550px;
+  overflow: auto;
+}
+.shipment-grid-cards {
+  display: flex;
+  justify-content: space-between;
+}
+.shipment-cards-inner {
+  flex-grow: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-auto-flow: dense;
+  grid-gap: 16px;
+  height: 100%;
+  margin-bottom: 20px;
+}
+* {
+  margin: 0;
+}

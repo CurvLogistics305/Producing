@@ -1,0 +1,37 @@
+.shelf-life-handler .small-select {
+    max-width: 220px;
+}
+
+.shelf-life-handler .create-link {
+    color: #007bff;
+    cursor: pointer;
+    margin-top: 5px;
+    display: inline-block;
+    text-decoration: underline;
+}
+
+.shelf-life-handler .create-link:hover {
+    text-decoration: none;
+}
+
+.shelf-life-handler .new-shelf-life-form {
+    margin-top: 10px;
+}
+
+.shelf-life-handler .input-small {
+    max-width: 200px;
+    margin-bottom: 5px;
+}
+
+.add-link {
+    color: #007bff;
+    text-decoration: underline;
+    cursor: pointer;
+    display: inline-block;
+    margin-top: 5px;
+}
+
+.add-link:hover {
+    text-decoration: none;
+    color: #0056b3;
+}

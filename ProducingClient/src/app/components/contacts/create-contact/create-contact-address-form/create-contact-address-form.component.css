@@ -1,0 +1,37 @@
+.form-section {
+    border: 1px solid #ddd;
+    padding: 16px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    background-color: #fff;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-actions {
+    margin-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.input {
+    border: 1px solid #ddd;
+    padding: 8px;
+    border-radius: 6px;
+    width: 100%;
+}
+
+/* .input-error {
+    border-color: #ef4444 !important;
+} */
+
+.error-label {
+    color: #ef4444;
+    font-size: 12px;
+    margin-top: 4px;
+}

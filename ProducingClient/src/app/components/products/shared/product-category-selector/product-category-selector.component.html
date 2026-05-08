@@ -1,0 +1,67 @@
+<div class="product-category-selector">
+  <select id="categorySelect" class="form-control" [(ngModel)]="selectedCategoryId" (ngModelChange)="emitSelection()"
+    [disabled]="editingCategory || creatingNewCategory">
+
+    <option [ngValue]="undefined">(Optional)</option>
+
+    <option *ngFor="let category of productCategories" [ngValue]="category.categoryId">
+      {{ category.name }}
+    </option>
+  </select>
+
+  <!-- Edit button (only idle) -->
+  <div class="mt-2" *ngIf="canManageCategories && selectedCategoryId && !editingCategory && !creatingNewCategory">
+    <button type="button" class="btn btn-link p-0 text-sm" (click)="startEditCategory()">
+      Edit selected category
+    </button>
+  </div>
+
+  <!-- Create link (only idle) -->
+  <div class="create-link mt-2" *ngIf="canManageCategories && !editingCategory && !creatingNewCategory">
+    Don’t see your category?
+    <a href="#" (click)="toggleCreateCategory($event)">Create it</a>
+  </div>
+
+  <!-- Edit form -->
+  <div class="mt-2" *ngIf="editingCategory && canManageCategories">
+    <label>Edit Category Name</label>
+    <input class="form-control" [(ngModel)]="editCategory.name" name="editCategoryName" />
+
+    <div class="mt-2">
+      <button type="button" class="btn btn-success btn-sm" (click)="updateProductCategory()">Save</button>
+      <button type="button" class="btn btn-secondary btn-sm" (click)="cancelEditCategory()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Create form -->
+  <div class="mt-2" *ngIf="creatingNewCategory && canManageCategories">
+    <label>New Category Name</label>
+    <input class="form-control" [(ngModel)]="newCategory.name" name="newCategoryName" />
+
+    <div class="mt-2">
+      <button type="button" class="btn btn-success btn-sm" (click)="createProductCategory()">Save</button>
+      <button type="button" class="btn btn-secondary btn-sm" (click)="cancelCreateCategory($event)">Cancel</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- <div class="product-category-selector">
+  <select id="categorySelect" class="form-control" [(ngModel)]="selectedCategoryId" (change)="emitSelection()">
+    <option *ngFor="let category of productCategories" [value]="category.categoryId">
+      {{ category.name }}
+    </option>
+  </select>
+</div> -->
+
+<!-- <a (click)="toggleCreate()" class="text-blue-600 cursor-pointer text-sm">
+        + Add New Product Category
+    </a>
+
+    <div *ngIf="isCreatingNew" class="new-category-form mt-2">
+        <input type="text" class="form-control mb-2" [(ngModel)]="newCategoryName"
+            placeholder="Enter new product category" />
+
+        <button type="button" class="btn btn-sm btn-primary mr-2" (click)="createProductCategory()">Create</button>
+        <button type="button" class="btn btn-sm btn-secondary" (click)="toggleCreate()">Cancel</button>
+    </div> -->

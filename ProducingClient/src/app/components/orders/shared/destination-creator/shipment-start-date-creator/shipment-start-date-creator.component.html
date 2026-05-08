@@ -1,0 +1,27 @@
+<div class="popup-form">
+  <h3>Create Shipment Date</h3>
+
+  <div class="form-row">
+    <label>Type:</label>
+    <input [(ngModel)]="newShipmentStartDate.type" required />
+  </div>
+
+  <div class="form-row">
+    <label>Date:</label>
+    <input
+      type="datetime-local"
+      [(ngModel)]="newShipmentStartDate.date"
+      required
+    />
+  </div>
+
+  <div class="form-row">
+    <label>Time Zone:</label>
+    <input [(ngModel)]="newShipmentStartDate.timeZone" required />
+  </div>
+
+  <button class="submit-btn" (click)="createShipmentStartDate()">
+    <i class="fa-solid fa-check"></i> Create
+  </button>
+  <button class="cancel-btn" (click)="cancel()">❌ Cancel</button>
+</div>

@@ -1,0 +1,53 @@
+.qty-unit-handler {
+    border: 1px solid #dcdcdc;
+    padding: 1rem;
+    border-radius: 8px;
+    background-color: #fefefe;
+    margin-bottom: 1rem;
+}
+
+.qty-unit-handler h4 {
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+    color: #2c3e50;
+}
+
+.qty-unit-handler .form-group {
+    margin-bottom: 0.75rem;
+}
+
+.qty-unit-handler label {
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+    display: block;
+    color: #555;
+}
+
+.qty-unit-handler .form-control {
+    width: 100%;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.9rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.qty-unit-handler .btn {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+    margin-right: 0.5rem;
+}
+
+.create-link {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.create-link a {
+    color: #007bff;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.create-link a:hover {
+    color: #0056b3;
+}

@@ -1,0 +1,47 @@
+<!-- MAIN ITEM -->
+<!-- <div
+    class="menu-link"
+    (click)="toggle()"
+    matTooltip="{{ collapsed ? item.title : '' }}"
+  >
+    <span class="menu-icon">
+      <img [src]="getIconPath(item.icon)" />
+    </span>
+
+    <span class="menu-title" *ngIf="!collapsed">{{ item.title }}</span>
+
+    <span
+      class="arrow"
+      *ngIf="item.submenu?.length && !collapsed"
+      [class.open]="isOpen"
+      >›</span
+    >
+  </div> -->
+
+<div class="menu-item" [class.collapsed]="collapsed" [class.active]="isActive || isChildActive">
+
+  <div class="menu-link">
+
+    <span class="menu-icon" (click)="navigateParent($event)">
+      <img [src]="getIconPath(item.icon)" />
+    </span>
+
+    <span class="menu-title" *ngIf="!collapsed" (click)="navigateParent($event)">
+      {{ item.title }}
+    </span>
+
+    <!-- Arrow only toggles submenu -->
+    <span class="arrow" *ngIf="item.submenu?.length && !collapsed" [class.open]="isOpen">›</span>
+    <!-- (click)="toggleSubmenu($event)" -->
+  </div>
+
+  <!-- SUBMENU -->
+  <div class="submenu-wrapper" *ngIf="item.submenu?.length && !collapsed" [class.open]="isOpen">
+    <div class="submenu">
+      <div class="submenu-item" *ngFor="let sub of item.submenu" [class.active]="isSubActive(sub.link)"
+        (click)="navigate(sub)">
+        {{ sub.title }}
+      </div>
+    </div>
+  </div>
+</div>

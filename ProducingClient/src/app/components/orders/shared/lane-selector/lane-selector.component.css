@@ -1,0 +1,39 @@
+.lane-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.dropdown-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.lane-creation {
+    margin-top: 10px;
+    padding: 12px;
+    background-color: #f4f4f4;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-input {
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.edit-delete-group {
+    display: flex;
+    gap: 8px;
+    /* align-items: center; */
+}

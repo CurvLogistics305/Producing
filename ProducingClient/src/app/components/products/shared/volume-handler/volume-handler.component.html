@@ -1,0 +1,52 @@
+<div class="volume-handler">
+    <label for="volumeSelect">Select Volume</label>
+    <select id="volumeSelect" class="form-control small-select" [(ngModel)]="selectedVolumeId"
+        (change)="onVolumeChange()">
+        <option [value]="null">-- Select Volume --</option>
+        <option *ngFor="let volume of volumes" [value]="volume.volumeId">
+            {{ volume.value }} {{ getUnitLabel(volume.unitId) }}
+        </option>
+    </select>
+
+    <div class="mt-2">
+        <button type="button" class="btn btn-sm"
+            [ngClass]="isCreatingNewVolume ? 'btn-outline-danger' : 'btn-outline-primary'" (click)="toggleCreateNew()">
+            {{ isCreatingNewVolume ? 'Cancel' : 'Add New Volume' }}
+        </button>
+    </div>
+
+    <div *ngIf="isCreatingNewVolume" class="new-volume-form mt-3">
+        <label>Value</label>
+        <input type="number" [(ngModel)]="newVolume.value" class="form-control input-small" />
+
+        <label>Unit</label>
+        <select [(ngModel)]="newVolume.unitId" class="form-control input-small">
+            <option *ngFor="let unit of units" [value]="unit.unitId">
+                {{ unit.key }} ({{ unit.value }})
+            </option>
+        </select>
+
+        <p class="small mt-1">
+            Don't see the unit you're looking for?
+            <button class="btn btn-link p-0 m-0" (click)="toggleCreateUnit()" type="button">
+                <strong>Create it</strong>
+            </button>
+        </p>
+
+        <div *ngIf="isCreatingNewUnit" class="unit-creation">
+            <label>Unit Key</label>
+            <input type="text" [(ngModel)]="newUnit.key" class="form-control input-small" />
+
+            <label>Unit Value</label>
+            <input type="text" [(ngModel)]="newUnit.value" class="form-control input-small" />
+
+            <button type="button" class="btn btn-success btn-sm mt-2" (click)="createUnit()">Save Unit</button>
+        </div>
+
+        <div class="flex gap-2 mt-3">
+            <button type="button" class="btn btn-success btn-sm" [disabled]="isCreatingNewUnit"
+                (click)="createNewVolume()">Save Volume</button>
+            <button type="button" class="btn btn-outline-secondary btn-sm" (click)="cancelNewVolume()">Dismiss</button>
+        </div>
+    </div>
+</div>

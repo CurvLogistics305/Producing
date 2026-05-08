@@ -1,0 +1,375 @@
+.invoice-form {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 1100px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* ===== Section box ===== */
+.section-box {
+    border: 1px solid #e5e7eb;
+    padding: 1rem;
+    border-radius: 8px;
+    background: #fafafa;
+}
+
+.section-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.mt-3 { margin-top: 0.75rem; }
+.mt-4 { margin-top: 1rem; }
+
+/* ===== Labels ===== */
+.label-bold {
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 0.25rem;
+    display: block;
+    font-size: 0.85rem;
+}
+
+.section-title {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: block;
+    font-size: 1rem;
+    color: #111827;
+}
+
+.section-label {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #111827;
+    margin-bottom: 0.75rem;
+}
+
+.form-subrow label,
+.form-group label {
+    margin-bottom: 0.25rem;
+    display: block;
+    font-size: 0.85rem;
+    color: #374151;
+}
+
+/* ===== Inputs ===== */
+.form-subrow input,
+.form-group input,
+textarea {
+    width: 100%;
+    padding: 0.45rem 0.6rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #fff;
+    font-size: 0.9rem;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-subrow input:focus,
+.form-group input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* ===== Address section ===== */
+.two-col.address-section {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.address-box {
+    flex: 1;
+    background: #fafafa;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.form-subrow {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0.6rem;
+}
+
+/* ===== Carrier strip ===== */
+.carrier-strip {
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid #e5e7eb;
+    background-color: #f9fafb;
+}
+
+.carrier-strip-header {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.carrier-strip-grid {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 0.5rem;
+}
+
+.carrier-strip-field label {
+    display: block;
+    font-size: 0.75rem;
+    color: #4b5563;
+    margin-bottom: 0.15rem;
+}
+
+.carrier-strip-field input {
+    width: 100%;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.8rem;
+    border-radius: 4px;
+    border: 1px solid #d1d5db;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.carrier-strip-field input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+
+/* ===== Freight Rate price wrapper (compact for carrier strip) ===== */
+.price-wrapper-sm {
+    display: flex;
+    align-items: center;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    background: #fff;
+    overflow: hidden;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.price-wrapper-sm:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+
+.price-dollar-sm {
+    padding: 0.25rem 2px 0.25rem 6px;
+    color: #374151;
+    font-weight: 600;
+    flex-shrink: 0;
+    font-size: 0.8rem;
+}
+
+.price-input-sm {
+    flex: 1;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    background: transparent !important;
+    padding: 0.25rem 6px 0.25rem 2px;
+    text-align: right;
+    min-width: 0;
+    width: 100%;
+    font-size: 0.8rem;
+    color: #111827;
+}
+
+/* ===== Items table ===== */
+.form-section {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 1rem;
+}
+
+.items-table-wrapper {
+    margin-top: 0.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid #e5e7eb;
+    background: #f9fafb;
+    padding: 0.75rem;
+    overflow-x: auto;
+}
+
+.items-table-header {
+    display: grid;
+    grid-template-columns:
+        1.1fr 1.2fr 2fr 1.3fr 0.7fr 2.1fr 0.9fr 0.9fr 0.5fr;
+    column-gap: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #374151;
+    margin-bottom: 0.35rem;
+    text-align: center;
+    background: #f3f4f6;
+    padding: 6px;
+    border-radius: 6px 6px 0 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.items-table-row {
+    display: grid;
+    grid-template-columns:
+        1.1fr 1.2fr 2fr 1.3fr 0.7fr 2.1fr 0.9fr 0.9fr 0.5fr;
+    column-gap: 0.5rem;
+    align-items: center;
+    margin-bottom: 0.35rem;
+}
+
+.table-input {
+    width: 100%;
+    padding: 0.25rem 0.45rem;
+    border-radius: 4px;
+    border: 1px solid #d1d5db;
+    font-size: 0.8rem;
+    background: #fff;
+    box-sizing: border-box;
+    transition: border-color 0.15s;
+}
+
+.table-input--center {
+    text-align: center;
+}
+
+.table-input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+
+/* ===== Trash button ===== */
+.btn-remove-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: #dc2626;
+    padding: 0.25rem;
+    border-radius: 4px;
+    transition: color 0.15s, background-color 0.15s;
+}
+
+.btn-remove-row:hover {
+    color: #b91c1c;
+    background-color: #fee2e2;
+}
+
+/* ===== Add Item button ===== */
+.btn-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+    background-color: #16a34a;
+    color: #fff;
+    border: none;
+    padding: 0.45rem 1rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.btn-add:hover {
+    background-color: #15803d;
+}
+
+/* ===== Comments ===== */
+.comments-textarea {
+    width: 100%;
+    border-radius: 8px;
+    padding: 0.75rem;
+    border: 1px solid #d1d5db;
+    font-size: 0.9rem;
+    resize: vertical;
+    transition: border-color 0.15s;
+}
+
+.comments-textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* ===== Actions ===== */
+.actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1.4rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.15s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: #1d4ed8;
+}
+
+.btn-primary:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.btn-danger {
+    background-color: #dc2626;
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.15s ease;
+}
+
+.btn-danger:hover {
+    background-color: #b91c1c;
+}
+
+.btn-spinner {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    flex-shrink: 0;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #e5e7eb;
+    margin: 0.25rem 0;
+}

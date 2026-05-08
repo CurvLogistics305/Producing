@@ -1,0 +1,255 @@
+<div class="selected-products">
+  <h4>Selected Products</h4>
+
+  <div *ngIf="selectedProducts.length === 0" class="empty-state">
+    No products selected
+  </div>
+
+  <ul *ngIf="selectedProducts.length > 0">
+    <li *ngFor="let product of selectedProducts; trackBy: trackByProductId">
+      <div class="product-info">
+        <span class="product-name">{{ product.name }}</span>
+        <span *ngIf="product.customId" class="product-id">
+          ({{ product.customId }})
+        </span>
+      </div>
+
+      <div class="product-details">
+        <!-- QUANTITY SECTION -->
+        <div class="quantity-section">
+          <!-- Ordered Quantity -->
+          <div class="quantity-control">
+            <label>Ordered Quantity</label>
+
+            <div class="quantity-input-group">
+              <button
+                type="button"
+                class="quantity-btn"
+                (click)="decrementQuantity(product.productId)"
+              >
+                <mat-icon>remove</mat-icon>
+              </button>
+
+              <input
+                type="number"
+                min="1"
+                class="quantity-input"
+                [(ngModel)]="
+                  getProductSelection(product.productId).orderedQuantity
+                "
+                (ngModelChange)="
+                  updateOrderedQuantity(product.productId, $event)
+                "
+              />
+
+              <button
+                type="button"
+                class="quantity-btn"
+                (click)="incrementQuantity(product.productId)"
+              >
+                <mat-icon>add</mat-icon>
+              </button>
+            </div>
+
+            <!-- Quantity Unit -->
+            <select
+              class="unit-select"
+              [(ngModel)]="getProductSelection(product.productId).quantityUnit"
+            >
+              <option value="">Select unit</option>
+              <option *ngFor="let unit of availableUnits" [value]="unit">
+                {{ unit }}
+              </option>
+            </select>
+          </div>
+
+          <!-- TEMPERATURE + FINANCIALS + META FIELDS -->
+          <div class="temperature-price-row">
+            <!-- Temperature -->
+            <div class="temperature-section">
+              <label>Temperature</label>
+              <div class="temperature-wrapper">
+                <input
+                  type="number"
+                  step="0.1"
+                  class="temperature-input"
+                  [ngModel]="getProductSelection(product.productId).temperature"
+                  (ngModelChange)="
+                    updateProductTemperature(product.productId, $event)
+                  "
+                  placeholder="Value"
+                />
+
+                <select
+                  class="temperature-unit"
+                  [ngModel]="
+                    getProductSelection(product.productId).temperatureType ||
+                    'F'
+                  "
+                  (ngModelChange)="
+                    updateTemperatureType(product.productId, $event)
+                  "
+                >
+                  <option value="F">°F</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Pallets -->
+            <div class="pallets-section">
+              <label>Pallets</label>
+              <div class="input-wrapper">
+                <input
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  class="input-field"
+                  [ngModel]="getProductSelection(product.productId).pallets"
+                  (ngModelChange)="updatePallets(product.productId, $event)"
+                  (focus)="onNumericFocus($event)"
+                  placeholder="e.g. 1.23"
+                />
+              </div>
+            </div>
+
+            <!-- UOM -->
+            <div class="uom-section">
+              <label>UOM</label>
+              <div class="input-wrapper select-wrapper">
+                <select
+                  class="input-field select-field"
+                  [ngModel]="getProductSelection(product.productId).uom"
+                  (ngModelChange)="updateUOM(product.productId, $event)"
+                >
+                  <option value="">Select UOM</option>
+                  <option value="LB">LB</option>
+                  <option value="KG">KG</option>
+                  <option value="TON">TON</option>
+                  <option value="BAG">BAG</option>
+                  <option value="BOX">BOX</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Price -->
+            <div class="field money">
+              <label>Price</label>
+              <div class="input-wrapper currency">
+                <span class="prefix">$</span>
+                <input
+                  type="text"
+                  class="input"
+                  [ngModel]="getProductSelection(product.productId).price"
+                  (ngModelChange)="
+                    updatePrice(product.productId, parseCurrency($event))
+                  "
+                  (focus)="onNumericFocus($event)"
+                  (blur)="formatCurrency(product.productId, 'price')"
+                  placeholder="0.00"
+                />
+              </div>
+            </div>
+
+            <!-- Cost -->
+            <div class="field money">
+              <label>Cost</label>
+              <div class="input-wrapper currency">
+                <span class="prefix">$</span>
+                <input
+                  type="text"
+                  class="input"
+                  [ngModel]="getProductSelection(product.productId).cost"
+                  (ngModelChange)="
+                    updateCost(product.productId, parseCurrency($event))
+                  "
+                  (focus)="onNumericFocus($event)"
+                  (blur)="formatCurrency(product.productId, 'cost')"
+                  placeholder="0.00"
+                />
+              </div>
+            </div>
+
+            <!-- Pickup Number -->
+            <div class="field wide">
+              <label>Pickup Number</label>
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  class="input"
+                  [ngModel]="
+                    getProductSelection(product.productId).pickupNumber
+                  "
+                  (ngModelChange)="
+                    updateSelection(product.productId, { pickupNumber: $event })
+                  "
+                  placeholder="Pickup Number (optional)"
+                />
+              </div>
+            </div>
+
+            <!-- Label -->
+            <div class="field wide">
+              <label>Label</label>
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  class="input"
+                  [ngModel]="getProductSelection(product.productId).label"
+                  (ngModelChange)="
+                    updateSelection(product.productId, { label: $event })
+                  "
+                  placeholder="Label (optional)"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CERTIFICATION SECTION -->
+        <div class="certification-section">
+          <label class="cert-checkbox">
+            <input
+              type="checkbox"
+              [(ngModel)]="
+                getProductSelection(product.productId)
+                  .requiresOrganicCertification
+              "
+            />
+            <span class="checkmark"></span>
+            <span class="label-text">Requires Organic Cert</span>
+          </label>
+
+          <label class="cert-checkbox">
+            <input
+              type="checkbox"
+              [(ngModel)]="
+                getProductSelection(product.productId)
+                  .organicCertificationVerified
+              "
+            />
+            <span class="checkmark"></span>
+            <span class="label-text">Cert Verified</span>
+          </label>
+
+          <label class="cert-checkbox">
+            <input
+              type="checkbox"
+              [(ngModel)]="getProductSelection(product.productId).conventional"
+            />
+            <span class="checkmark"></span>
+            <span class="label-text">Conventional</span>
+          </label>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        (click)="removeProduct(product.productId)"
+        class="remove-btn"
+        mat-icon-button
+      >
+        <mat-icon>close</mat-icon>
+      </button>
+    </li>
+  </ul>
+</div>

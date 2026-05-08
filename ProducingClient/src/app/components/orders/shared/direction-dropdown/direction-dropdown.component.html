@@ -1,0 +1,6 @@
+<label>Direction</label>
+<select [ngModel]="value" (ngModelChange)="valueChange.emit($event)">
+    <option *ngFor="let d of directions" [value]="d.directionId">
+        {{ d.key }} - {{ d.value }}
+    </option>
+</select>

@@ -1,0 +1,119 @@
+<div class="p-6 max-w-3xl mx-auto">
+  <h2 class="text-xl font-semibold mb-6">Create New Report</h2>
+
+  <form (ngSubmit)="onSubmit()" #reportForm="ngForm">
+    <div>
+      <label class="block text-sm font-medium mb-1">Name</label>
+      <input
+        id="name"
+        type="text"
+        name="name"
+        class="w-full border rounded px-3 py-2"
+        [(ngModel)]="reportDto.name"
+        placeholder="e.g. Salesperson Summary"
+        required
+      />
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Category</label>
+      <input
+        id="category"
+        type="text"
+        name="category"
+        class="w-full border rounded px-3 py-2"
+        placeholder="e.g. Sales / Operations"
+        [(ngModel)]="reportDto.category"
+      />
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Description</label>
+      <textarea
+        id="description"
+        name="description"
+        class="w-full border rounded px-3 py-2"
+        rows="3"
+        placeholder="Describe this report..."
+        [(ngModel)]="reportDto.description"
+      ></textarea>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div>
+        <label class="block text-sm font-medium mb-1">Data Source</label>
+        <input
+          id="dataSource"
+          name="dataSource"
+          type="text"
+          class="w-full border rounded px-3 py-2"
+          placeholder="e.g. Shipments, Invoices, etc."
+          [(ngModel)]="reportDto.dataSource"
+        />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium mb-1">Data Source Type</label>
+        <select
+          id="dataSourceType"
+          name="dataSourceType"
+          class="w-full border rounded px-3 py-2"
+          [(ngModel)]="reportDto.dataSourceType"
+        >
+          <option value="SQL">SQL</option>
+          <option value="API">API</option>
+          <option value="Table">Table</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div>
+        <label class="block text-sm font-medium mb-1">Output Type</label>
+        <select
+          id="outputType"
+          name="outputType"
+          class="w-full border rounded px-3 py-2"
+          [(ngModel)]="reportDto.outputType"
+        >
+          <option value="CSV">CSV</option>
+          <option value="PDF">PDF</option>
+          <option value="XLSX">Excel</option>
+        </select>
+      </div>
+
+      <div class="flex items-center mt-6">
+        <input
+          type="checkbox"
+          id="isActive"
+          name="isActive"
+          [(ngModel)]="reportDto.isActive"
+          class="mr-2"
+        />
+        <label>Active</label>
+      </div>
+    </div>
+
+    <div class="flex justify-end gap-4 mt-6">
+      <button
+        type="button"
+        class="px-4 py-2 border rounded"
+        (click)="onCancel()"
+      >
+        Cancel
+      </button>
+
+      <button
+        type="submit"
+        class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+        [disabled]="isSaving"
+      >
+        {{ isSaving ? "Saving..." : "Create Report" }}
+      </button>
+    </div>
+
+    <div *ngIf="error" class="mt-4 text-red-600 text-sm">
+      {{ error }}
+    </div>
+  </form>
+</div>

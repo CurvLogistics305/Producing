@@ -1,0 +1,15 @@
+﻿namespace ProducingAPI.Core.Domain.DTOs.Entities.Contact.Phone
+{
+    public class CreatePhoneDto
+    {
+        public string Number { get; set; }
+        public string? Extension { get; set; }
+        public string? Type { get; set; }
+        public bool IsPrimary { get; set; }
+        public int CountryId { get; set; }
+
+        public int? ContactInfoId { get; set; }
+        public int? CustomerId { get; set; }
+        public int? CarrierId { get; set; }
+    }
+}

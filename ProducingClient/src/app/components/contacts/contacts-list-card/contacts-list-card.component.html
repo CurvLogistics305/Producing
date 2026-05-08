@@ -1,0 +1,21 @@
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-4">
+    <div *ngFor="let contact of contacts"
+        class="border border-gray-300 rounded-lg p-4 shadow-sm hover:shadow-md transition duration-200 bg-white">
+        <div class="flex items-center mb-4">
+            <div class="h-10 w-10 rounded-full bg-blue-500 text-white flex items-center justify-center mr-3 font-bold">
+                {{ getInitials(contact.name) }}
+            </div>
+            <div>
+                <div class="text-lg font-semibold">{{ contact.name }}</div>
+                <div class="text-sm text-gray-600">{{ contact.title }}</div>
+            </div>
+        </div>
+
+        <div class="text-sm text-gray-700">
+            <div><strong>NickName:</strong> {{ contact.nickName || '-' }}</div>
+            <div><strong>Email:</strong> {{ getPrimaryEmail(contact.emails) }}</div>
+            <div><strong>Phone:</strong> {{ getPrimaryPhone(contact.phones) }}</div>
+            <div><strong>Address:</strong> {{ getPrimaryAddress(contact.addresses) }}</div>
+        </div>
+    </div>
+</div>

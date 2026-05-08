@@ -1,0 +1,141 @@
+<div class="mb-2">
+  <button
+    type="button"
+    class="text-blue-600 text-sm underline"
+    (click)="addAddress()"
+  >
+    + Add Address
+  </button>
+</div>
+
+<div *ngFor="let address of addresses; let i = index" class="form-section">
+  <div class="form-row">
+    <!-- Line 1 -->
+    <input
+      class="input"
+      [(ngModel)]="address.line1"
+      placeholder="Address Line 1"
+      name="line1_{{ i }}"
+      [ngModelOptions]="{ standalone: true }"
+    />
+
+    <input
+      class="input"
+      [(ngModel)]="address.line2"
+      placeholder="Address Line 2"
+      name="line2_{{ i }}"
+      [ngModelOptions]="{ standalone: true }"
+    />
+
+    <!-- CITY (Required) -->
+    <div>
+      <input
+        class="border p-2 rounded w-full"
+        [(ngModel)]="address.city"
+        placeholder="City *"
+        name="city_{{ i }}"
+        (blur)="markTouched(i)"
+        [ngModelOptions]="{ standalone: true }"
+      />
+
+      <div *ngIf="touched[i] && !address.city.trim()" class="error-label">
+        Required
+      </div>
+    </div>
+
+    <!-- STATE (Required) -->
+    <div>
+      <input
+        class="border p-2 rounded w-full"
+        [(ngModel)]="address.state"
+        placeholder="State *"
+        name="state_{{ i }}"
+        (blur)="markTouched(i)"
+        [ngModelOptions]="{ standalone: true }"
+      />
+
+      <div *ngIf="touched[i] && !address.state.trim()" class="error-label">
+        Required
+      </div>
+    </div>
+
+    <!-- ZIP (Required) -->
+    <div>
+      <input
+        class="border p-2 rounded w-full"
+        [(ngModel)]="address.zip"
+        placeholder="ZIP *"
+        name="zip_{{ i }}"
+        (blur)="markTouched(i)"
+        [ngModelOptions]="{ standalone: true }"
+      />
+
+      <div *ngIf="touched[i] && !address.zip.trim()" class="error-label">
+        Required
+      </div>
+    </div>
+
+    <!-- TYPE -->
+    <div>
+      <input
+        class="border p-2 rounded w-full"
+        [(ngModel)]="address.type"
+        placeholder="Type (Work, Home...)"
+        name="type_{{ i }}"
+        (blur)="markTouched(i)"
+        [ngModelOptions]="{ standalone: true }"
+      />
+
+      <!-- Type is NOT required → leave empty label or remove -->
+      <div class="h-4"></div>
+    </div>
+  </div>
+
+  <!-- COUNTRY (Required) -->
+  <!-- <div
+    class="mt-2"
+    [ngClass]="{ 'input-error': isFieldInvalid(address.countryId) }"
+  >
+    <app-country-dropdown
+      [selectedCountryId]="address.countryId"
+      (countryChanged)="address.countryId = $event"
+    >
+    </app-country-dropdown>
+    <div class="error-label" *ngIf="isFieldInvalid(address.countryId)">
+      Required
+    </div>
+  </div> -->
+  <div class="mt-2" (blur)="markTouched(i)">
+    <app-country-dropdown
+      [selectedCountryId]="address.countryId"
+      (countryChanged)="address.countryId = $event"
+    ></app-country-dropdown>
+
+    <div
+      *ngIf="touched[i] && (!address.countryId || address.countryId === 0)"
+      class="error-label"
+    >
+      Required
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <label class="inline-flex items-center">
+      <input
+        type="radio"
+        name="primaryAddress"
+        [checked]="address.isPrimary"
+        (change)="markPrimary(i)"
+      />
+      <span class="ml-2 text-sm">Primary</span>
+    </label>
+
+    <button
+      type="button"
+      class="text-red-500 text-sm"
+      (click)="removeAddress(i)"
+    >
+      Remove
+    </button>
+  </div>
+</div>

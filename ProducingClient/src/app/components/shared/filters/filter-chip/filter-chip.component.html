@@ -1,0 +1,9 @@
+<div
+  class="chip flex items-center gap-2 bg-gray-200 text-gray-800 px-2 py-1 rounded-full text-sm"
+>
+  <span>{{ label }}: {{ value }}</span>
+  <button
+    class="fa-solid fa-circle-xmark hover:text-red-900"
+    (click)="remove()"
+  ></button>
+</div>

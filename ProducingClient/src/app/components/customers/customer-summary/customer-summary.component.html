@@ -1,0 +1,48 @@
+<div *ngIf="isLoading" class="loading">Loading customer summary...</div>
+<div class="flex max-w-[1520px] mx-auto">
+  <!-- Error message card -->
+  <div *ngIf="error" class="error">
+    <app-card title="Error">
+      <p>{{ error }}</p>
+      <button *ngIf="error" (click)="retryFetchData()">Retry</button>
+    </app-card>
+  </div>
+  <!-- Customer and shipment data card -->
+  <div *ngIf="!isLoading && customerData" class="flex max-w-[1320px] mx-auto">
+    <app-card title="Customer Stats">
+      <div class="stats flex flex-col pb-3">
+        <span class="py-3 px-4 flex justify-between font-[14px] leading-5">
+          Customer Since: <span>{{ stats.customerSince }}</span>
+        </span>
+        <span class="py-3 px-4 flex justify-between font-[14px] leading-5">
+          Total Shipments: <span>{{ stats.totalShipments }}</span>
+        </span>
+        <span class="py-3 px-4 flex justify-between font-[14px] leading-5">
+          Revenue: <span>{{ stats.revenue }}</span>
+        </span>
+        <span class="py-3 px-4 flex justify-between font-[14px] leading-5">
+          Balance: <span>{{ stats.balance }}</span>
+        </span>
+      </div>
+    </app-card>
+
+    <app-card title="Recent Shipments">
+      <div *ngFor="let shipment of recentShipments">
+        <span>{{ shipment.shipmentId }} - {{ shipment.phase }}</span>
+      </div>
+    </app-card>
+  </div>
+
+  <!-- Show "No data" message if no customer data or shipments are found -->
+  <div *ngIf="!isLoading && !customerData" class="no-data">
+    <app-card title="Customer Stats">
+      <p>No customer data available</p>
+    </app-card>
+  </div>
+
+  <div *ngIf="!isLoading && recentShipments.length === 0" class="no-data">
+    <app-card title="Recent Shipments">
+      <p>No shipments available</p>
+    </app-card>
+  </div>
+</div>

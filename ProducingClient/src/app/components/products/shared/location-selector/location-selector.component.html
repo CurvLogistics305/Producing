@@ -1,0 +1,43 @@
+<div class="location-selector">
+  <label>Select Location</label>
+
+  <!-- Selected Location -->
+  <div class="selected-location" *ngIf="selectedLocation">
+    <span>{{ selectedLocation.name }}</span>
+    <button type="button" class="remove-btn" (click)="clearSelection()">X</button>
+  </div>
+
+  <!-- Searchable Dropdown -->
+  <div class="dropdown-container" *ngIf="!selectedLocation && !creatingNewLocation">
+    <div class="dropdown-header" (click)="toggleDropdown()">
+      <input type="text" placeholder="Search locations..." [(ngModel)]="searchTerm" (input)="filterLocations()"
+        [readonly]="!dropdownOpen" class="search-input" />
+      <i class="fa-solid fa-chevron-down dropdown-icon"></i>
+    </div>
+
+    <ul *ngIf="dropdownOpen && filteredLocations.length > 0" class="dropdown-list">
+      <li *ngFor="let location of filteredLocations" (click)="selectLocation(location)">
+        <span>{{ location.name }}</span>
+      </li>
+    </ul>
+    <p *ngIf="dropdownOpen && filteredLocations.length === 0" class="no-locations">No locations found.</p>
+
+    <!-- Create Location CTA -->
+    <div class="create-location-link">
+      <span>Don't see the location you're looking for?
+        <a href="#" class="create-link" (click)="openCreateLocation($event)">Create it</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- Create Location Form -->
+  <div *ngIf="creatingNewLocation" class="location-form-wrapper">
+    <app-location-creator (locationCreated)="onLocationCreated($event)" (closeForm)="cancelCreateLocation()">
+    </app-location-creator>
+
+    <!-- Back to search -->
+    <div class="back-to-search">
+      <a href="#" (click)="cancelCreateLocation($event)">← Back to search</a>
+    </div>
+  </div>
+</div>

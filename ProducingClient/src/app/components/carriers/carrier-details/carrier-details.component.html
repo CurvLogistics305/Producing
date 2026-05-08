@@ -1,0 +1,297 @@
+<div class="details-stack" *ngIf="carrier">
+  <div class="section-card">
+    <div class="section-header section-toggle" (click)="toggleSection('overview')">
+      <span><i class="fa-solid fa-truck-fast"></i> Overview</span>
+      <i class="fa-solid" [class.fa-chevron-up]="sections.overview" [class.fa-chevron-down]="!sections.overview"></i>
+    </div>
+
+    <div class="section-body" *ngIf="sections.overview">
+      <div class="overview-grid">
+        <div class="info-box">
+          <span class="meta-label">Status</span>
+          <span class="meta-value">{{ getDisplayValue(carrier.carrierStatus?.statusName) }}</span>
+        </div>
+        <div class="info-box">
+          <span class="meta-label">Status Notes</span>
+          <span class="meta-value">{{ getDisplayValue(carrier.carrierStatus?.notes) }}</span>
+        </div>
+        <div class="info-box">
+          <span class="meta-label">Type</span>
+          <span class="meta-value">{{ getDisplayValue(carrier.type) }}</span>
+        </div>
+        <div class="info-box">
+          <span class="meta-label">Federal EIN</span>
+          <span class="meta-value">{{ getDisplayValue(carrier.federalEIN) }}</span>
+        </div>
+        <div class="info-box">
+          <span class="meta-label">ARB</span>
+          <span class="meta-value">{{ getDisplayValue(carrier.arb) }}</span>
+        </div>
+        <div class="info-box">
+          <span class="meta-label">MC Number</span>
+          <span class="meta-value">{{ getDisplayValue(carrier.mcNumber) }}</span>
+        </div>
+        <div class="info-box">
+          <span class="meta-label">DOT Number</span>
+          <span class="meta-value">{{ getDisplayValue(carrier.dotNumber) }}</span>
+        </div>
+        <div class="info-box">
+          <span class="meta-label">VAT Number</span>
+          <span class="meta-value">{{ getDisplayValue(carrier.vatNumber) }}</span>
+        </div>
+        <div class="info-box">
+          <span class="meta-label">Linked Contacts</span>
+          <span class="meta-value">{{ carrier.carrierContacts.length }}</span>
+        </div>
+        <div class="info-box">
+          <span class="meta-label">Addresses</span>
+          <span class="meta-value">{{ carrier.addresses.length }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header section-toggle" (click)="toggleSection('relationships')">
+      <span><i class="fa-solid fa-diagram-project"></i> Relationships</span>
+      <i class="fa-solid" [class.fa-chevron-up]="sections.relationships" [class.fa-chevron-down]="!sections.relationships"></i>
+    </div>
+
+    <div class="section-body" *ngIf="sections.relationships">
+      <div class="overview-grid">
+        <div class="info-box">
+          <span class="meta-label">Claim</span>
+          <span class="meta-value">{{ getDisplayValue(carrier.claim?.claimName) }}</span>
+        </div>
+        <div class="info-box">
+          <span class="meta-label">Claim Description</span>
+          <span class="meta-value">{{ getDisplayValue(carrier.claim?.description) }}</span>
+        </div>
+        <div class="info-box">
+          <span class="meta-label">Claim Fax</span>
+          <span class="meta-value">{{ getDisplayValue(carrier.claim?.faxNumber) }}</span>
+        </div>
+        <div class="info-box">
+          <span class="meta-label">Parent Account</span>
+          <span class="meta-value">{{ getDisplayValue(carrier.parentAccount?.name) }}</span>
+        </div>
+        <div class="info-box">
+          <span class="meta-label">Parent Account Type</span>
+          <span class="meta-value">{{ getDisplayValue(carrier.parentAccount?.type) }}</span>
+        </div>
+        <div class="info-box">
+          <span class="meta-label">Authority Common</span>
+          <span class="meta-value">{{ getDisplayValue(carrier.authority?.commonAuthority) }}</span>
+        </div>
+        <div class="info-box">
+          <span class="meta-label">Authority Contract</span>
+          <span class="meta-value">{{ getDisplayValue(carrier.authority?.contractAuthority) }}</span>
+        </div>
+        <div class="info-box">
+          <span class="meta-label">Billing To Name</span>
+          <span class="meta-value">{{ getDisplayValue(carrier.billing?.toName) }}</span>
+        </div>
+        <div class="info-box">
+          <span class="meta-label">Billing Instructions</span>
+          <span class="meta-value">{{ getDisplayValue(carrier.billing?.instructions) }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header section-toggle" (click)="toggleSection('contacts')">
+      <span><i class="fa-solid fa-users"></i> Contact Links ({{ carrier.carrierContacts.length }})</span>
+      <i class="fa-solid" [class.fa-chevron-up]="sections.contacts" [class.fa-chevron-down]="!sections.contacts"></i>
+    </div>
+
+    <div class="section-body" *ngIf="sections.contacts">
+      <div class="collection-grid" *ngIf="carrier.carrierContacts.length; else noContacts">
+        <div class="collection-card" *ngFor="let contact of carrier.carrierContacts; trackBy: trackByContact">
+          <div class="collection-card-header">
+            <span class="pill">Contact</span>
+            <span class="collection-type">{{ getDisplayValue(contact.name) }}</span>
+          </div>
+
+          <div class="detail-grid detail-grid-contact">
+            <div>
+              <span class="meta-label">Name</span>
+              <span class="meta-value">{{ getDisplayValue(contact.contactInfo.name || contact.name) }}</span>
+            </div>
+            <div>
+              <span class="meta-label">Details</span>
+              <span class="meta-value">{{ getContactSubtitle(contact) }}</span>
+            </div>
+            <div>
+              <span class="meta-label">Emails</span>
+              <span class="meta-value">{{ getContactEmails(contact) }}</span>
+            </div>
+            <div>
+              <span class="meta-label">Phones</span>
+              <span class="meta-value">{{ getContactPhones(contact) }}</span>
+            </div>
+            <div>
+              <span class="meta-label">Date of Birth</span>
+              <span class="meta-value">{{ formatDate(contact.contactInfo.dateOfBirth) }}</span>
+            </div>
+            <div>
+              <span class="meta-label">Contact Info ID</span>
+              <span class="meta-value">{{ getDisplayValue(contact.contactInfoId) }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #noContacts>
+        <div class="empty-inline">No carrier contacts linked.</div>
+      </ng-template>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header section-toggle" (click)="toggleSection('addresses')">
+      <span><i class="fa-solid fa-location-dot"></i> Addresses ({{ carrier.addresses.length }})</span>
+      <i class="fa-solid" [class.fa-chevron-up]="sections.addresses" [class.fa-chevron-down]="!sections.addresses"></i>
+    </div>
+
+    <div class="section-body" *ngIf="sections.addresses">
+      <div class="collection-grid" *ngIf="carrier.addresses.length; else noAddresses">
+        <div class="collection-card" *ngFor="let address of carrier.addresses; trackBy: trackByAddress">
+          <div class="collection-card-header">
+            <span class="pill" [class.pill-primary]="address.isPrimary">{{ address.isPrimary ? 'Primary' : 'Address' }}</span>
+            <span class="collection-type">{{ getDisplayValue(address.type) }}</span>
+          </div>
+
+          <div class="detail-grid detail-grid-address">
+            <div class="detail-span-wide">
+              <span class="meta-label">Address</span>
+              <span class="meta-value">{{ getAddressSummary(address) }}</span>
+            </div>
+            <div>
+              <span class="meta-label">Country</span>
+              <span class="meta-value">{{ getCountryName(address.countryId) }}</span>
+            </div>
+            <div>
+              <span class="meta-label">Deleted</span>
+              <span class="meta-value">{{ getDisplayValue(address.deleted) }}</span>
+            </div>
+            <div>
+              <span class="meta-label">Created Date</span>
+              <span class="meta-value">{{ formatDate(address.createdDate) }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #noAddresses>
+        <div class="empty-inline">No addresses available.</div>
+      </ng-template>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header section-toggle" (click)="toggleSection('emails')">
+      <span><i class="fa-solid fa-envelope"></i> Emails ({{ carrier.emails.length }})</span>
+      <i class="fa-solid" [class.fa-chevron-up]="sections.emails" [class.fa-chevron-down]="!sections.emails"></i>
+    </div>
+
+    <div class="section-body" *ngIf="sections.emails">
+      <div class="collection-grid" *ngIf="carrier.emails.length; else noEmails">
+        <div class="collection-card" *ngFor="let email of carrier.emails; trackBy: trackByEmail">
+          <div class="collection-card-header">
+            <span class="pill" [class.pill-primary]="email.isPrimary">{{ email.isPrimary ? 'Primary' : 'Email' }}</span>
+            <span class="collection-type">{{ getDisplayValue(email.type) }}</span>
+          </div>
+
+          <div class="detail-grid detail-grid-email">
+            <div class="detail-span-wide">
+              <span class="meta-label">Email Address</span>
+              <span class="meta-value">{{ getDisplayValue(email.emailAddress) }}</span>
+            </div>
+            <div>
+              <span class="meta-label">Created Date</span>
+              <span class="meta-value">{{ formatDate(email.createdDate) }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #noEmails>
+        <div class="empty-inline">No emails available.</div>
+      </ng-template>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header section-toggle" (click)="toggleSection('phones')">
+      <span><i class="fa-solid fa-phone"></i> Phones ({{ carrier.phones.length }})</span>
+      <i class="fa-solid" [class.fa-chevron-up]="sections.phones" [class.fa-chevron-down]="!sections.phones"></i>
+    </div>
+
+    <div class="section-body" *ngIf="sections.phones">
+      <div class="collection-grid" *ngIf="carrier.phones.length; else noPhones">
+        <div class="collection-card" *ngFor="let phone of carrier.phones; trackBy: trackByPhone">
+          <div class="collection-card-header">
+            <span class="pill" [class.pill-primary]="phone.isPrimary">{{ phone.isPrimary ? 'Primary' : 'Phone' }}</span>
+            <span class="collection-type">{{ getDisplayValue(phone.type) }}</span>
+          </div>
+
+          <div class="detail-grid detail-grid-phone">
+            <div>
+              <span class="meta-label">Number</span>
+              <span class="meta-value">{{ getDisplayValue(phone.number) }}</span>
+            </div>
+            <div>
+              <span class="meta-label">Extension</span>
+              <span class="meta-value">{{ getDisplayValue(phone.extension) }}</span>
+            </div>
+            <div>
+              <span class="meta-label">Country</span>
+              <span class="meta-value">{{ getCountryName(phone.countryId) }}</span>
+            </div>
+            <div>
+              <span class="meta-label">Deleted</span>
+              <span class="meta-value">{{ getDisplayValue(phone.deleted) }}</span>
+            </div>
+            <div>
+              <span class="meta-label">Created Date</span>
+              <span class="meta-value">{{ formatDate(phone.createdDate) }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #noPhones>
+        <div class="empty-inline">No phones available.</div>
+      </ng-template>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header section-toggle" (click)="toggleSection('audit')">
+      <span><i class="fa-solid fa-id-card"></i> Audit Trail</span>
+      <i class="fa-solid" [class.fa-chevron-up]="sections.audit" [class.fa-chevron-down]="!sections.audit"></i>
+    </div>
+
+    <div class="section-body" *ngIf="sections.audit">
+      <div class="overview-grid">
+        <div class="info-box">
+          <span class="meta-label">Created By</span>
+          <span class="meta-value">{{ fullUserName(carrier.createdBy, carrier.createdById) }}</span>
+        </div>
+        <div class="info-box">
+          <span class="meta-label">Created Date</span>
+          <span class="meta-value">{{ formatDate(carrier.createdDate) }}</span>
+        </div>
+        <div class="info-box">
+          <span class="meta-label">Updated By</span>
+          <span class="meta-value">{{ fullUserName(carrier.updatedBy, carrier.updatedById) }}</span>
+        </div>
+        <div class="info-box">
+          <span class="meta-label">Last Updated</span>
+          <span class="meta-value">{{ formatDate(carrier.lastUpdatedOn) }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

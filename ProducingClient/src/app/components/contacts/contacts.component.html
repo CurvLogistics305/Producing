@@ -1,0 +1,41 @@
+<app-entity-list
+  [columns]="columns"
+  [filters]="filters"
+  [data]="contactInfos"
+  [enableRowExpansion]="false"
+  [totalCount]="totalCount"
+  [pageIndex]="pageIndex"
+  [pageSize]="pageSize"
+  [loading]="loading"
+  [viewMode]="viewMode"
+  [cardSections]="cardSections"
+  (filterChanged)="onFilterChanged($event)"
+  (sortChanged)="onSortChanged($event)"
+  (pageChanged)="onPageChanged($event)"
+  (createClicked)="onCreateClicked()"
+  (searchChanged)="onSearchChanged($event)"
+  [showToggleView]="true"
+  (toggleView)="onToggleView($event)"
+  [actions]="contactsActions"
+  (viewClicked)="onContactInfoClick($event.contactInfoId)"
+  (editClicked)="onEditContact($event)"
+  (deleteClicked)="onDeleteContact($event)"
+  (selectionChanged)="onSelectionChanged($event)"
+/>
+
+<!-- <ng-template #contactInfoCardTemplate let-contactInfo>
+  <div
+    class="bg-white shadow rounded-lg p-4 hover:shadow-lg cursor-pointer transition"
+    (click)="onContactInfoClick(contactInfo.contactInfoId)"
+  >
+    <div class="text-lg font-semibold mb-1">
+      {{ contactInfo.contactInfoId }}
+    </div>
+
+    <div class="text-sm text-gray-600">{{ contactInfo.name }} •</div>
+
+    <div class="text-sm mt-2">
+      {{ contactInfo.dateOfBirth | date: "short" }}
+    </div>
+  </div>
+</ng-template> -->

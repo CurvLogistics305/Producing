@@ -1,0 +1,14 @@
+.create-link {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.create-link a {
+    color: #007bff;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.create-link a:hover {
+    color: #0056b3;
+}

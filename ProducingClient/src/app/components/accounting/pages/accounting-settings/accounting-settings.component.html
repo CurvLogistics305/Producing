@@ -1,0 +1,134 @@
+<div class="settings-page">
+
+  <div class="page-header">
+    <h1 class="page-title">Accounting Settings</h1>
+    <p class="page-subtitle">Configure accounting preferences and notification rules.</p>
+  </div>
+
+  <div *ngIf="loading" class="loading-state">
+    <p>Loading settings...</p>
+  </div>
+
+  <div *ngIf="!loading" class="settings-body">
+
+    <!-- Feedback messages -->
+    <div *ngIf="errorMessage" class="feedback-banner error">
+      <mat-icon>error_outline</mat-icon>
+      <span>{{ errorMessage }}</span>
+    </div>
+    <div *ngIf="successMessage" class="feedback-banner success">
+      <mat-icon>check_circle_outline</mat-icon>
+      <span>{{ successMessage }}</span>
+    </div>
+
+    <!-- File Jacket Recipients Card -->
+    <div class="settings-card">
+      <div class="card-header">
+        <div class="card-header-icon">
+          <mat-icon>mark_email_unread</mat-icon>
+        </div>
+        <div>
+          <h2 class="card-title">File Jacket Email Recipients</h2>
+          <p class="card-subtitle">
+            These recipients will receive the File Jacket PDF automatically when an order is posted.
+          </p>
+        </div>
+      </div>
+
+      <div class="card-body">
+
+        <!-- App Users Section -->
+        <div class="section">
+          <h3 class="section-title">App Users</h3>
+          <p class="section-hint">Accountants and Admins registered in the app. Toggle their subscription below.</p>
+
+          <div *ngIf="eligibleUsers.length === 0" class="empty-inline">
+            No accountant or admin users found.
+          </div>
+
+          <div class="user-list">
+            <div *ngFor="let user of eligibleUsers" class="user-row">
+              <div class="user-avatar">
+                <img *ngIf="user.avatarUrl" [src]="user.avatarUrl" alt="avatar" />
+                <span *ngIf="!user.avatarUrl" class="avatar-initials">
+                  {{ user.firstName[0] }}{{ user.lastName[0] }}
+                </span>
+              </div>
+              <div class="user-info">
+                <span class="user-name">{{ user.firstName }} {{ user.lastName }}</span>
+                <span class="user-email">{{ user.email }}</span>
+              </div>
+              <span class="role-chip" [class.admin]="getUserRoleLabel(user) === 'Admin'">
+                {{ getUserRoleLabel(user) }}
+              </span>
+              <div class="user-action">
+                <button *ngIf="!isUserSubscribed(user)"
+                  class="action-btn add-btn"
+                  [disabled]="saving"
+                  (click)="addUser(user)"
+                  matTooltip="Subscribe to receive File Jackets">
+                  <mat-icon>add_circle_outline</mat-icon>
+                  <span>Subscribe</span>
+                </button>
+                <button *ngIf="isUserSubscribed(user)"
+                  class="action-btn remove-btn"
+                  [disabled]="saving"
+                  (click)="removeRecipient(getRecipientForUser(user)!.recipientId)"
+                  matTooltip="Unsubscribe">
+                  <mat-icon>remove_circle_outline</mat-icon>
+                  <span>Unsubscribe</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- External Emails Section -->
+        <div class="section">
+          <h3 class="section-title">External Emails</h3>
+          <p class="section-hint">Add email addresses that are not app users (e.g. accounting&#64;yourdomain.com).</p>
+
+          <!-- Add Input -->
+          <div class="add-email-row">
+            <input
+              class="email-input"
+              type="email"
+              placeholder="email@example.com"
+              [(ngModel)]="newExternalEmail"
+              (keyup.enter)="addExternalEmail()"
+            />
+            <button
+              class="action-btn add-btn"
+              [disabled]="saving || !newExternalEmail.trim()"
+              (click)="addExternalEmail()">
+              <mat-icon>add</mat-icon>
+              <span>Add</span>
+            </button>
+          </div>
+
+          <!-- External list -->
+          <div *ngIf="externalRecipients.length === 0" class="empty-inline">
+            No external emails added yet.
+          </div>
+          <div class="external-list">
+            <div *ngFor="let r of externalRecipients" class="external-row">
+              <mat-icon class="email-icon">email</mat-icon>
+              <span class="external-email">{{ r.email }}</span>
+              <button
+                class="action-btn remove-btn icon-only"
+                [disabled]="saving"
+                (click)="removeRecipient(r.recipientId)"
+                matTooltip="Remove">
+                <mat-icon>close</mat-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>

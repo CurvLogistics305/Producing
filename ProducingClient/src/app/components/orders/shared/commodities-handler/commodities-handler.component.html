@@ -1,0 +1,243 @@
+<div class="commodities-table">
+  <!-- HEADER -->
+  <div class="table-header">
+    <div></div>
+    <div>Commodity</div>
+    <div>Qty</div>
+    <div>Unit</div>
+    <!-- <div>Temp</div> -->
+    <div>Pallets</div>
+    <div>UOM</div>
+    <div>Cost</div>
+    <div>Price</div>
+    <div>Vendor</div>
+    <div>Pickup # <span class="optional">(opt)</span></div>
+    <div>Label <span class="optional">(opt)</span></div>
+    <div>Cert</div>
+  </div>
+
+  <!-- ROWS -->
+  <div
+    class="table-row"
+    *ngFor="let row of rows; let i = index"
+    (keydown.enter)="handleEnter($event, i)"
+  >
+    <!-- REMOVE -->
+    <button class="remove-btn" (click)="removeRow(i)">–</button>
+
+    <!-- COMMODITY -->
+    <div class="cell commodity-cell">
+      <input
+        data-col="commodity"
+        type="text"
+        [(ngModel)]="row.searchText"
+        (input)="onSearch(row)"
+        placeholder="Type name or ID"
+      />
+
+      <div class="dropdown" *ngIf="row.searchText && !row.productId">
+        <div
+          class="option"
+          *ngFor="let p of row.filteredProducts"
+          (click)="selectProduct(row, p)"
+        >
+          {{ p.name }} ({{ p.customId }})
+        </div>
+      </div>
+
+      <button
+        *ngIf="row.productId"
+        class="clear-btn"
+        (click)="clearProduct(row)"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- SAFE SELECTION BLOCK -->
+    <ng-container *ngIf="row.productId && getSelection(row) as selection">
+      <!-- QTY -->
+      <div class="cell">
+        <input
+          data-col="qty"
+          type="number"
+          placeholder="Qty"
+          [ngModel]="selection.orderedQuantity"
+          (ngModelChange)="updateSelection(row, { orderedQuantity: $event })"
+          (focus)="onNumericFocus($event)"
+        />
+      </div>
+
+      <!-- UNIT -->
+      <div class="cell">
+        <select
+          data-col="unit"
+          [ngModel]="selection.quantityUnit"
+          (ngModelChange)="onQuantityUnitChange(row, $event)"
+        >
+          <option value="">Unit</option>
+          <option>N/A</option>
+          <option>Pieces</option>
+          <option>Pallets</option>
+          <option>Cases</option>
+          <option>Boxes</option>
+          <option>Bags</option>
+          <option>Sacks</option>
+          <option>Bins</option>
+        </select>
+      </div>
+
+      <!-- TEMP (hidden) -->
+      <!-- <div class="cell">
+        <div class="temp-cell">
+          <input
+            data-col="temp"
+            type="text"
+            placeholder="e.g. 34,3 - 38.5"
+            [ngModel]="selection.temperature"
+            (ngModelChange)="updateSelection(row, { temperature: $event })"
+          />
+          <span class="temp-unit">°F</span>
+        </div>
+      </div> -->
+
+      <!-- PALLETS -->
+      <div class="cell">
+        <input
+          data-col="pallets"
+          type="number"
+          min="0"
+          placeholder="—"
+          [ngModel]="selection.pallets"
+          (ngModelChange)="updateSelection(row, { pallets: $event })"
+        />
+      </div>
+
+      <!-- UOM -->
+      <div class="cell">
+        <select
+          data-col="uom"
+          [ngModel]="selection.uom"
+          (ngModelChange)="updateSelection(row, { uom: $event })"
+        >
+          <option value="">UOM</option>
+          <option>LB</option>
+          <option>KG</option>
+          <!-- <option>TON</option>
+          <option>BAG</option>
+          <option>BOX</option>
+          <option>SACK</option>
+          <option>BIN</option> -->
+        </select>
+      </div>
+
+      <!-- COST -->
+      <div class="cell">
+        <div class="money-cell">
+          <span class="currency">$</span>
+
+          <input
+            data-col="cost"
+            type="text"
+            inputmode="decimal"
+            placeholder="—"
+            [value]="getCostDisplay(row)"
+            (keydown)="onCostKeyDown($event, row)"
+            (input)="onCostInput($event, row)"
+            (focus)="onCostFocus($event, row)"
+            (blur)="onCostBlur($event, row)"
+          />
+        </div>
+      </div>
+
+      <!-- PRICE -->
+      <div class="cell">
+        <div class="money-cell">
+          <span class="currency">$</span>
+          <input
+            data-col="price"
+            type="number"
+            placeholder="—"
+            [ngModel]="selection.price"
+            (ngModelChange)="updateSelection(row, { price: $event })"
+            (focus)="onNumericFocus($event)"
+          />
+        </div>
+      </div>
+
+      <!-- VENDOR -->
+      <div class="cell">
+        <div data-col="vendor">
+          <app-customer-dropdown
+            [value]="selection.shipperVendorCustomerId"
+            [allowedRoles]="[
+              customerRoleTypes.Shipper,
+              customerRoleTypes.Vendor,
+            ]"
+            (valueChange)="
+              updateSelection(row, { shipperVendorCustomerId: $event })
+            "
+          >
+          </app-customer-dropdown>
+        </div>
+      </div>
+
+      <!-- PICKUP -->
+      <div class="cell">
+        <input
+          data-col="pickup"
+          type="text"
+          [(ngModel)]="row.pickupNumberInput"
+          (blur)="updateSelection(row, { pickupNumber: row.pickupNumberInput })"
+        />
+      </div>
+
+      <!-- LABEL -->
+      <div class="cell">
+        <input
+          data-col="label"
+          type="text"
+          [(ngModel)]="row.labelInput"
+          (blur)="updateSelection(row, { label: row.labelInput })"
+        />
+      </div>
+
+      <!-- CERT -->
+      <div class="cell certs">
+        <label title="Requires Organic Certification">
+          <input
+            type="checkbox"
+            [ngModel]="selection.requiresOrganicCertification"
+            (ngModelChange)="
+              updateSelection(row, { requiresOrganicCertification: $event })
+            "
+          />
+          <span class="cert-label">Req. Org. Cert.</span>
+        </label>
+
+        <label title="Certification Verified">
+          <input
+            type="checkbox"
+            [ngModel]="selection.organicCertificationVerified"
+            (ngModelChange)="
+              updateSelection(row, { organicCertificationVerified: $event })
+            "
+          />
+          <span class="cert-label">Org. Cert. Vf.</span>
+        </label>
+
+        <label title="Conventional">
+          <input
+            type="checkbox"
+            [ngModel]="selection.conventional"
+            (ngModelChange)="updateSelection(row, { conventional: $event })"
+          />
+          <span class="cert-label">Conv.</span>
+        </label>
+      </div>
+    </ng-container>
+  </div>
+
+  <!-- ADD ROW -->
+  <button type="button" class="add-row" (click)="addRow()">+ Add Row</button>
+</div>

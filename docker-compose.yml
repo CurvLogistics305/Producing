@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  curv-producing-api-dev:
+    image: ghcr.io/${GHCR_OWNER}/curv-producing-api-dev:${GITHUB_SHA:-latest}
+    build:
+      context: ./ProducingAPI/ProducingAPI
+      dockerfile: Dockerfile
+    ports:
+      - "${PORT_API}:8080" # Dev API exposed on port 5001
+    environment:
+      ASPNETCORE_ENVIRONMENT: "${ASPNETCORE_ENVIRONMENT}"
+      FileStorage__StoragePath: "${FILE_STORAGE_PATH}"
+      Email__ApiKey: "${Email__ApiKey}"
+    volumes:
+      - "${HOST_STORAGE_PATH}:${CONTAINER_STORAGE_PATH}:rw" # Map host storage directory to container
+      - /var/www/storage/development/logs:/app/logs:rw  # Mount logs directory
+    networks:
+      - dev-network
+    restart: unless-stopped
+    container_name: curv-producing-api-dev-container-${GITHUB_SHA:-latest}
+
+  curv-producing-client-dev:
+    image: ghcr.io/${GHCR_OWNER}/curv-producing-client-dev:${GITHUB_SHA:-latest}
+    build:
+      context: ./ProducingClient
+      dockerfile: Dockerfile
+      args:
+        - ENVIRONMENT=${CLIENT_ENVIRONMENT}
+    ports:
+      - "${PORT_CLIENT}:80" # Dev frontend exposed on port 3001
+    networks:
+      - dev-network
+    depends_on:
+      - curv-producing-api-dev
+    restart: unless-stopped
+    container_name: curv-producing-client-dev-container-${GITHUB_SHA:-latest}
+
+  seq:
+    image: datalust/seq:latest
+    container_name: seq-logging
+    ports:
+      - "5341:80"
+    environment:
+      - ACCEPT_EULA=Y
+    volumes:
+      - seq-data:/data
+    networks:
+      - dev-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  dev-network:
+    external: true
+
+volumes:
+  seq-data:

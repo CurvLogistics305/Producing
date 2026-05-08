@@ -1,0 +1,36 @@
+<div class="equipment-attribute-container">
+    <label>Select Existing Equipment Attribute</label>
+    <select [(ngModel)]="selectedAttributeId" (change)="selectExisting()">
+        <option [ngValue]="null">-- No Attribute --</option>
+        <option *ngFor="let attr of equipmentAttributes" [ngValue]="attr.equipmentAttributeId">
+            {{ attr.description }}
+        </option>
+    </select>
+
+    <button type="button" (click)="selectExisting()">Use Selected</button>
+
+    <hr />
+
+    <button type="button" *ngIf="!creatingNew" (click)="startCreate()">➕ Create New Equipment Attribute</button>
+
+    <div *ngIf="creatingNew" class="new-form">
+        <label>Description</label>
+        <input [(ngModel)]="newAttribute.description" />
+
+        <div class="form-row">
+            <label>Active</label>
+            <input type="checkbox" [(ngModel)]="newAttribute.active" />
+        </div>
+
+        <app-weight-handler [value]="newAttribute.weightId ?? null" (weightSelected)="newAttribute.weightId = $event">
+        </app-weight-handler>
+
+        <app-temperature-handler (temperatureSelected)="newAttribute.temperatureId = $event">
+        </app-temperature-handler>
+
+        <div class="action-row">
+            <button type="button" (click)="submitAttribute()">✅ Create Equipment Attribute</button>
+            <button type="button" (click)="cancel()">❌ Cancel</button>
+        </div>
+    </div>
+</div>

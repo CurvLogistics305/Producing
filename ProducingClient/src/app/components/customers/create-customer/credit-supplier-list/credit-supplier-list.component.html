@@ -1,0 +1,30 @@
+<div class="supplier-list" *ngIf="suppliers.length; else empty">
+  <table>
+    <thead>
+      <tr>
+        <th>Supplier</th>
+        <th>Address</th>
+        <th>City</th>
+        <th>State</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let s of suppliers; index as i">
+        <td>{{ s.supplierName }}</td>
+        <td>{{ s.supplierAddress }}</td>
+        <td>{{ s.city }}</td>
+        <td>{{ s.state }}</td>
+        <td>
+          <button type="button" class="btn-link" (click)="delete(i)">
+            Remove
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<ng-template #empty>
+  <p class="empty-hint">No suppliers added yet.</p>
+</ng-template>

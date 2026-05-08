@@ -1,0 +1,112 @@
+<!-- Table View -->
+<div class="order-table">
+    <!-- Table View -->
+    <div class="p-0 overflow-scroll shadow-sm">
+        <table class="w-full mt-4 text-left table-auto min-w-max">
+            <thead>
+                <tr>
+                    <th
+                        class="p-4 transition-colors cursor-pointer border-y border-slate-200 bg-slate-50 hover:bg-slate-100">
+                        <p
+                            class="flex items-center justify-between gap-2 font-sans text-sm font-normal leading-none text-slate-500">
+                            ORDER
+                        </p>
+                    </th>
+                    <!-- <th
+                        class="p-4 transition-colors cursor-pointer border-y border-slate-200 bg-slate-50 hover:bg-slate-100">
+                        <p
+                            class="flex items-center justify-between gap-2 font-sans text-sm font-normal leading-none text-slate-500">
+                            ADDRESS
+                        </p>
+                    </th>
+                    <th
+                        class="p-4 transition-colors cursor-pointer border-y border-slate-200 bg-slate-50 hover:bg-slate-100">
+                        <p
+                            class="flex items-center justify-between gap-2 font-sans text-sm font-normal leading-none text-slate-500">
+                            STATUS
+                        </p>
+                    </th>
+                    <th
+                        class="p-4 transition-colors cursor-pointer border-y border-slate-200 bg-slate-50 hover:bg-slate-100">
+                        <p
+                            class="flex items-center justify-between gap-2 font-sans text-sm font-normal leading-none text-slate-500">
+                            ORDERS
+                        </p>
+                    </th> -->
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="cursor-pointer transition-colors hover:bg-slate-100"
+                    (click)="onOrderClick(order.orderId, order.customId)" *ngFor="let order of orders">
+                    <td class="border-b border-slate-200">
+                        <div class="flex ml-1 items-center gap-3">
+                            <div
+                                class="flex bg-gray-400 items-center justify-center relative text-sm text-white size-9 ring-1 ring-danger-clarity bg-danger-light rounded-full">
+                                <!--*ngIf="!customer.imageUrl || customer.imageUrl === 'noimage'" {{ getCustomerInitials(customer.name) }} -->
+                            </div>
+                            <!-- <img *ngIf="customer.imageUrl && customer.imageUrl !== 'noimage'" [src]="customer.imageUrl"
+                                alt="{{ customer.name }}"
+                                class="relative inline-block size-9 !rounded-full object-cover object-center" />
+                            <div class="flex flex-col">
+                                <p class="text-sm font-semibold text-slate-700">
+                                    {{ customer.name }}
+                                </p>
+                                <p class="text-sm text-slate-500">
+                                    {{ customer.email?.emailAddress || "No email available" }}
+                                </p>
+                            </div> -->
+                        </div>
+                    </td>
+                    <!-- <td *ngIf="customer.address" class="border-b border-slate-200">
+                        <div class="w-max">
+                            <p class="text-sm text-slate-500">
+                                {{ customer.address.line1 }}, {{ customer.address.city }},
+                                {{ customer.address.state }},
+                                {{
+                                customer.address.country?.countryName || "Country not found"
+                                }}
+                            </p>
+                        </div>
+                    </td> -->
+                    <td class="p-4 border-b border-slate-200">
+                        <!-- <div class="w-max">
+                            <div class="relative grid items-center px-2 py-1 uppercase text-[11px] font-bold rounded-md select-none whitespace-nowrap"
+                                [ngClass]="{
+                  'bg-green-500/20 text-green-600':
+                    customer.status?.statusName === 'Active',
+                  'bg-red-100 text-red-500':
+                    customer.status?.statusName === 'Inactive'
+                }">
+                                <span class="text-[11px]">{{
+                                    customer.status?.statusName || "Unknown status"
+                                    }}</span>
+                            </div>
+                        </div> -->
+                    </td>
+                    <td class="p-4 border-b border-slate-200">
+                        <div class="w-max">
+                            <p class="text-sm text-slate-500">
+                                <!-- {{ customer.orders?.length || 0 }} -->
+                            </p>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="flex items-center justify-between p-3">
+        <p class="block text-sm text-slate-500">Page 1 of 10</p>
+        <div class="flex gap-1">
+            <button
+                class="rounded border border-slate-300 py-2.5 px-3 text-center text-xs font-semibold text-slate-600 transition-all hover:opacity-75 focus:ring focus:ring-slate-300 active:opacity-[0.85] disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
+                type="button">
+                Previous
+            </button>
+            <button
+                class="rounded border border-slate-300 py-2.5 px-3 text-center text-xs font-semibold text-slate-600 transition-all hover:opacity-75 focus:ring focus:ring-slate-300 active:opacity-[0.85] disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
+                type="button">
+                Next
+            </button>
+        </div>
+    </div>
+</div>

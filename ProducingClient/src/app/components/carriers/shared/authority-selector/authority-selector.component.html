@@ -1,0 +1,42 @@
+<div class="authority-selector">
+    <label for="authority">Authority</label>
+
+    <!-- Select Existing -->
+    <div class="d-flex align-items-center gap-2 mb-2">
+        <select class="form-control" [disabled]="isCreatingAuthority" [(ngModel)]="selectedAuthorityId"
+            (change)="onSelectAuthority()">
+            <option [ngValue]="undefined">-- Select Authority --</option>
+            <option *ngFor="let authority of authorities" [ngValue]="authority.authorityId">
+                {{ authority.commonAuthority }} ({{ authority.contractAuthority }})
+            </option>
+        </select>
+
+        <button type="button" class="btn btn-sm btn-outline-primary" (click)="toggleCreateAuthority()">
+            {{ isCreatingAuthority ? 'Cancel' : 'Add' }}
+        </button>
+    </div>
+
+    <!-- Create New -->
+    <div class="authority-creation bg-light p-3 border rounded" *ngIf="isCreatingAuthority">
+        <div class="form-group">
+            <label>Common Authority:</label>
+            <input type="text" [(ngModel)]="newAuthority.commonAuthority" class="form-control"
+                placeholder="Enter Common Authority" />
+        </div>
+
+        <div class="form-group">
+            <label>Contract Authority:</label>
+            <input type="text" [(ngModel)]="newAuthority.contractAuthority" class="form-control"
+                placeholder="Enter Contract Authority" />
+        </div>
+
+        <div class="mt-3 d-flex gap-2">
+            <button type="button" class="btn btn-success" (click)="saveNewAuthority()">
+                Save Authority
+            </button>
+            <button type="button" class="btn btn-secondary" (click)="toggleCreateAuthority()">
+                Cancel
+            </button>
+        </div>
+    </div>
+</div>

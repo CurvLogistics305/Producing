@@ -1,0 +1,557 @@
+<div class="customer-create-shell">
+  <div class="create-header">
+    <div>
+      <span class="section-kicker">Customer Create</span>
+      <h1>Build a new customer profile</h1>
+      <p>{{ stepDescription }}</p>
+    </div>
+  </div>
+
+  <div class="create-grid">
+    <aside class="step-rail">
+      <div class="step-rail-card">
+        <div class="rail-title">Progress</div>
+
+        <button type="button" class="step-pill" [class.active]="currentStep === 1" (click)="currentStep = 1">
+          <span class="step-number">1</span>
+          <span class="step-copy">
+            <strong>Customer Details</strong>
+            <small>Identity, roles, and communication</small>
+          </span>
+        </button>
+
+        <button type="button" class="step-pill" [class.active]="currentStep === 2" (click)="currentStep = 2">
+          <span class="step-number">2</span>
+          <span class="step-copy">
+            <strong>Contacts</strong>
+            <small>Link customer contacts</small>
+          </span>
+        </button>
+
+        <button type="button" class="step-pill" [class.active]="currentStep === 3" (click)="currentStep = 3">
+          <span class="step-number">3</span>
+          <span class="step-copy">
+            <strong>Credit</strong>
+            <small>Credit application step</small>
+          </span>
+        </button>
+
+        <button type="button" class="step-pill" [class.active]="currentStep === 4" (click)="currentStep = 4">
+          <span class="step-number">4</span>
+          <span class="step-copy">
+            <strong>Review</strong>
+            <small>Final verification</small>
+          </span>
+        </button>
+      </div>
+
+      <div class="step-rail-card preview-card">
+        <div class="preview-top">
+          <div class="avatar-frame">
+            <img *ngIf="imagePreviewUrl; else avatarFallback" [src]="imagePreviewUrl" alt="Customer preview" />
+            <ng-template #avatarFallback>
+              <div class="avatar-fallback">{{ customerDto.name?.charAt(0) || 'C' }}</div>
+            </ng-template>
+          </div>
+
+          <div>
+            <div class="preview-title">{{ getDisplayValue(customerDto.name, 'New Customer') }}</div>
+            <div class="preview-subtitle">{{ getDisplayValue(getSelectedStatusName, 'Unassigned') }}</div>
+          </div>
+        </div>
+
+        <div class="preview-meta">
+          <div>
+            <span class="meta-label">Roles</span>
+            <span class="meta-value">{{ customerDto.roles.length }}</span>
+          </div>
+          <div>
+            <span class="meta-label">Contacts</span>
+            <span class="meta-value">{{ selectedContactInfos.length }}</span>
+          </div>
+          <div>
+            <span class="meta-label">Addresses</span>
+            <span class="meta-value">{{ addresses.length }}</span>
+          </div>
+          <div>
+            <span class="meta-label">Emails</span>
+            <span class="meta-value">{{ emails.length }}</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <form class="create-stage" (ngSubmit)="submitCustomer()" #customerForm="ngForm">
+      <div class="stage-card">
+        <div class="stage-header">
+          <span>{{ stepTitle }}</span>
+          <span>Step {{ currentStep }} of 4</span>
+        </div>
+
+        <div class="stage-body" *ngIf="currentStep === 1">
+          <div class="form-grid form-grid-core">
+            <div class="form-field form-field-span-2">
+              <label for="name">Customer Name <span class="required-copy">Required</span></label>
+              <input
+                type="text"
+                id="name"
+                [(ngModel)]="customerDto.name"
+                name="name"
+                required
+                placeholder="Customer name"
+              />
+            </div>
+
+            <div class="form-field form-field-span-2">
+              <label for="customerStatus">Customer Status <span class="required-copy">Required</span></label>
+              <select
+                id="customerStatus"
+                [(ngModel)]="customerDto.customerStatusId"
+                name="customerStatus"
+                [disabled]="editingStatus || creatingNewStatus"
+                required
+              >
+                <option [ngValue]="0">Select status</option>
+                <option *ngFor="let status of customerStatuses" [ngValue]="status.customerStatusId">
+                  {{ status.statusName }}
+                </option>
+              </select>
+
+              <div class="status-actions" *ngIf="canManageStatuses">
+                <button
+                  *ngIf="customerDto.customerStatusId && !editingStatus && !creatingNewStatus"
+                  type="button"
+                  class="status-action-btn"
+                  (click)="startEditStatus()"
+                >
+                  Edit selected status
+                </button>
+
+                <button
+                  *ngIf="!creatingNewStatus && !editingStatus"
+                  type="button"
+                  class="status-action-btn status-action-btn-secondary"
+                  (click)="toggleCreateStatus($event)"
+                >
+                  Create a new status
+                </button>
+              </div>
+            </div>
+
+            <div class="form-embed-card form-field-span-2" *ngIf="editingStatus && canManageStatuses">
+              <div class="embed-header">Edit Status</div>
+              <div class="detail-grid detail-grid-two">
+                <div>
+                  <label>Edit Status Name</label>
+                  <input type="text" [(ngModel)]="editStatus.statusName" name="editStatusName" />
+                </div>
+                <div>
+                  <label>Notes</label>
+                  <input type="text" [(ngModel)]="editStatus.notes" name="editStatusNotes" />
+                </div>
+              </div>
+
+              <div class="inline-actions">
+                <button type="button" class="primary-btn" (click)="updateCustomerStatus()">Save Status</button>
+                <button type="button" class="ghost-btn" (click)="cancelEditStatus()">Cancel</button>
+              </div>
+            </div>
+
+            <div class="form-embed-card form-field-span-2" *ngIf="creatingNewStatus">
+              <div class="embed-header">Create Status</div>
+              <div class="detail-grid detail-grid-two">
+                <div>
+                  <label for="newStatusName">New Status Name</label>
+                  <input type="text" [(ngModel)]="newStatus.statusName" name="newStatusName" />
+                </div>
+                <div>
+                  <label for="newStatusNotes">Notes</label>
+                  <input type="text" [(ngModel)]="newStatus.notes" name="newStatusNotes" />
+                </div>
+              </div>
+
+              <div class="inline-actions">
+                <button type="button" class="primary-btn" (click)="createCustomerStatus()">Save Status</button>
+                <button type="button" class="ghost-btn" (click)="cancelCreateStatus($event)">Cancel</button>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="taxId">Tax ID</label>
+              <input
+                type="text"
+                id="taxId"
+                [(ngModel)]="customerDto.taxId"
+                name="taxId"
+                placeholder="Tax ID"
+              />
+            </div>
+
+            <div class="form-field form-field-span-3">
+              <label for="extraInformation">Extra Information</label>
+              <input
+                type="text"
+                id="extraInformation"
+                [(ngModel)]="customerDto.extraInformation"
+                name="extraInformation"
+                placeholder="Additional context about this customer"
+              />
+            </div>
+          </div>
+
+          <div class="section-subcard">
+            <div class="embed-header">Customer Roles</div>
+            <div class="roles-grid">
+              <label class="role-chip" *ngFor="let role of customerRoles">
+                <input
+                  type="checkbox"
+                  [value]="role.customerRoleId"
+                  [checked]="customerDto.roles.includes(role.customerRoleId)"
+                  (change)="toggleRole(role.customerRoleId)"
+                />
+                <span>{{ role.name }}</span>
+              </label>
+            </div>
+            <div class="inline-note" *ngIf="customerDto.roles.length === 0">
+              At least one role is recommended.
+            </div>
+          </div>
+
+          <div class="profile-upload-card">
+            <div class="upload-copy">
+              <span class="embed-header">Customer Image</span>
+              <p>Add a recognizable logo or leave the default placeholder.</p>
+            </div>
+
+            <div class="upload-actions">
+              <div class="avatar-frame large">
+                <img *ngIf="imagePreviewUrl; else uploadFallback" [src]="imagePreviewUrl" alt="Customer image preview" />
+                <ng-template #uploadFallback>
+                  <div class="avatar-fallback large">{{ customerDto.name?.charAt(0) || 'C' }}</div>
+                </ng-template>
+              </div>
+
+              <button type="button" class="ghost-btn" (click)="triggerFileInput()">Upload Image</button>
+              <input
+                type="file"
+                #fileInput
+                accept="image/*"
+                (change)="onImageSelect($event)"
+                hidden
+              />
+            </div>
+          </div>
+
+          <div class="section-subcard">
+            <div class="embed-header">Customer Addresses</div>
+            <app-create-contact-address-form [(ngModel)]="addresses" name="customerAddresses"></app-create-contact-address-form>
+          </div>
+
+          <div class="section-subcard">
+            <div class="embed-header">Customer Emails</div>
+            <app-create-contact-email-form [(ngModel)]="emails" name="customerEmails"></app-create-contact-email-form>
+          </div>
+
+          <div class="section-subcard">
+            <div class="embed-header">Customer Phones</div>
+            <app-create-contact-phone-form [(ngModel)]="phones" name="customerPhones"></app-create-contact-phone-form>
+          </div>
+
+          <div *ngIf="validationErrors.length" class="validation-box">
+            <div class="validation-title">Please fix the following:</div>
+            <ul>
+              <li *ngFor="let e of validationErrors">{{ e }}</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="stage-body" *ngIf="currentStep === 2">
+          <div class="section-subcard" *ngIf="selectedContactInfos.length > 0">
+            <div class="embed-header">Selected Contacts</div>
+            <div class="collection-grid">
+              <div class="collection-card" *ngFor="let c of selectedContactInfos; let i = index">
+                <div class="collection-card-header">
+                  <span class="pill">Contact</span>
+                  <button class="icon-btn" type="button" (click)="removeContactInfo(i)">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </div>
+
+                <div class="detail-grid detail-grid-two">
+                  <div>
+                    <span class="meta-label">Name</span>
+                    <span class="meta-value">{{ getDisplayValue(c.name) }}</span>
+                  </div>
+                  <div>
+                    <span class="meta-label">Title</span>
+                    <span class="meta-value">{{ getDisplayValue(c.title) }}</span>
+                  </div>
+                  <div>
+                    <span class="meta-label">Nickname</span>
+                    <span class="meta-value">{{ getDisplayValue(c.nickName) }}</span>
+                  </div>
+                  <div>
+                    <span class="meta-label">Date of Birth</span>
+                    <span class="meta-value">{{ getDisplayValue(c.dateOfBirth | date:'mediumDate') }}</span>
+                  </div>
+                  <div class="detail-span-wide">
+                    <span class="meta-label">Emails</span>
+                    <span class="meta-value">{{ getContactEmails(c) }}</span>
+                  </div>
+                  <div class="detail-span-wide">
+                    <span class="meta-label">Phones</span>
+                    <span class="meta-value">{{ getContactPhones(c) }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="inline-actions" *ngIf="!showContactSelector">
+              <button type="button" class="primary-btn" (click)="addAnotherContact()">
+                Add Another Contact
+              </button>
+            </div>
+          </div>
+
+          <div class="section-subcard" *ngIf="showContactSelector">
+            <div class="embed-header">Link Existing Contact</div>
+
+            <div *ngIf="!creatingInlineContact">
+              <app-contact-info-dropdown
+                [contactInfoId]="null"
+                (valueChange)="onContactSelected($event)"
+              ></app-contact-info-dropdown>
+
+              <div class="inline-note">
+                Need a new person?
+                <button
+                  type="button"
+                  class="status-action-btn status-action-btn-secondary"
+                  (click)="toggleInlineContact($event)"
+                >
+                  Create contact inline
+                </button>
+              </div>
+            </div>
+
+            <div *ngIf="creatingInlineContact">
+              <app-contact-info-inline-form
+                (contactCreated)="onContactCreated($event)"
+              ></app-contact-info-inline-form>
+
+              <div class="inline-actions">
+                <button type="button" class="ghost-btn" (click)="cancelInlineContact()">Cancel</button>
+              </div>
+            </div>
+          </div>
+
+          <div *ngIf="validationErrors.length" class="validation-box">
+            <div class="validation-title">Please fix the following:</div>
+            <ul>
+              <li *ngFor="let e of validationErrors">{{ e }}</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="stage-body" *ngIf="currentStep === 3">
+          <div class="section-subcard">
+            <div class="credit-header">
+              <div class="left-block">
+                <span class="embed-header">Customer Credit Application</span>
+
+                <ng-container *ngIf="creditApplicationDto">
+                  <span class="dot-complete"></span>
+                  <span class="step-complete-badge">Completed</span>
+                </ng-container>
+              </div>
+            </div>
+
+            <div class="choice-grid">
+              <button
+                type="button"
+                class="choice-card"
+                [class.active]="creditSetupMode === 'later'"
+                (click)="chooseCreditSetup('later')"
+              >
+                <strong>Set Up Later</strong>
+                <span>Skip the credit form for now and finish creating the customer first.</span>
+              </button>
+
+              <button
+                type="button"
+                class="choice-card"
+                [class.active]="creditSetupMode === 'now'"
+                (click)="chooseCreditSetup('now')"
+              >
+                <strong>Set Up Now</strong>
+                <span>Open the credit application form in this step and prepare it before submit.</span>
+              </button>
+            </div>
+
+            <div class="empty-inline" *ngIf="creditSetupMode === 'later'">
+              Credit application will be skipped for now. You can set it up later from the customer flow.
+            </div>
+
+            <div class="credit-box" *ngIf="creditSetupMode === 'now'">
+              <app-credit-application-creator
+                context="embedded"
+                (create)="onCreditApplicationCreated($event)"
+              ></app-credit-application-creator>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-body" *ngIf="currentStep === 4">
+          <div class="review-grid">
+            <div class="review-card">
+              <div class="review-header">Customer Snapshot</div>
+              <div class="review-details">
+                <div>
+                  <span class="meta-label">Name</span>
+                  <span class="meta-value">{{ getDisplayValue(customerDto.name) }}</span>
+                </div>
+                <div>
+                  <span class="meta-label">Status</span>
+                  <span class="meta-value">{{ getDisplayValue(getSelectedStatusName) }}</span>
+                </div>
+                <div class="detail-span-wide">
+                  <span class="meta-label">Roles</span>
+                  <span class="meta-value">
+                    <ng-container *ngIf="customerDto.roles.length > 0; else noRoles">
+                      <span *ngFor="let r of customerDto.roles; let i = index">
+                        {{ getRoleLabel(r) }}<span *ngIf="i < customerDto.roles.length - 1">, </span>
+                      </span>
+                    </ng-container>
+                    <ng-template #noRoles>N/A</ng-template>
+                  </span>
+                </div>
+                <div>
+                  <span class="meta-label">Tax ID</span>
+                  <span class="meta-value">{{ getDisplayValue(customerDto.taxId) }}</span>
+                </div>
+                <div class="detail-span-wide">
+                  <span class="meta-label">Extra Information</span>
+                  <span class="meta-value">{{ getDisplayValue(customerDto.extraInformation) }}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-card">
+              <div class="review-header">Customer Flags</div>
+              <div class="review-details">
+                <div>
+                  <span class="meta-label">Pays Unloading</span>
+                  <span class="meta-value">{{ getDisplayValue(customerDto.paysUnloading) }}</span>
+                </div>
+                <div>
+                  <span class="meta-label">Auto Invoice</span>
+                  <span class="meta-value">{{ getDisplayValue(customerDto.autoInvoice) }}</span>
+                </div>
+                <div>
+                  <span class="meta-label">Invoice Without Document</span>
+                  <span class="meta-value">{{ getDisplayValue(customerDto.invoiceWithoutDocument) }}</span>
+                </div>
+                <div>
+                  <span class="meta-label">Credit Application</span>
+                  <span class="meta-value">{{ creditSetupMode === 'now' && creditApplicationDto ? 'Prepared' : 'Skipped For Now' }}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-card">
+              <div class="review-header">Linked Contacts</div>
+              <div class="review-list" *ngIf="selectedContactInfos.length > 0; else noContacts">
+                <div class="review-item" *ngFor="let c of selectedContactInfos">
+                  <strong>{{ getDisplayValue(c.name) }}</strong>
+                  <span>{{ getContactEmails(c) }}</span>
+                  <span>{{ getContactPhones(c) }}</span>
+                </div>
+              </div>
+              <ng-template #noContacts>
+                <div class="empty-inline">No contact info selected.</div>
+              </ng-template>
+            </div>
+
+            <div class="review-card">
+              <div class="review-header">Addresses</div>
+              <div class="review-list" *ngIf="addresses.length > 0; else noAddresses">
+                <div class="review-item" *ngFor="let a of addresses">
+                  <strong>{{ a.isPrimary ? 'Primary Address' : getDisplayValue(a.type, 'Address') }}</strong>
+                  <span>{{ getAddressSummary(a) }}</span>
+                </div>
+              </div>
+              <ng-template #noAddresses>
+                <div class="empty-inline">No addresses added.</div>
+              </ng-template>
+            </div>
+
+            <div class="review-card">
+              <div class="review-header">Emails</div>
+              <div class="review-list" *ngIf="emails.length > 0; else noEmails">
+                <div class="review-item" *ngFor="let e of emails">
+                  <strong>{{ getDisplayValue(e.type, 'Email') }}</strong>
+                  <span>{{ getDisplayValue(e.emailAddress) }}</span>
+                </div>
+              </div>
+              <ng-template #noEmails>
+                <div class="empty-inline">No emails added.</div>
+              </ng-template>
+            </div>
+
+            <div class="review-card">
+              <div class="review-header">Phones</div>
+              <div class="review-list" *ngIf="phones.length > 0; else noPhones">
+                <div class="review-item" *ngFor="let p of phones">
+                  <strong>{{ getDisplayValue(p.type, 'Phone') }}</strong>
+                  <span>{{ getDisplayValue(p.number) }}</span>
+                  <span *ngIf="p.extension">Ext: {{ p.extension }}</span>
+                </div>
+              </div>
+              <ng-template #noPhones>
+                <div class="empty-inline">No phones added.</div>
+              </ng-template>
+            </div>
+          </div>
+
+          <div *ngIf="validationErrors.length" class="validation-box">
+            <div class="validation-title">Please fix the following:</div>
+            <ul>
+              <li *ngFor="let e of validationErrors">{{ e }}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="sticky-actions">
+        <button
+          type="button"
+          class="ghost-btn"
+          (click)="previousStep()"
+          [disabled]="currentStep === 1 || isLoading"
+        >
+          Previous
+        </button>
+
+        <button
+          *ngIf="currentStep < 4"
+          type="button"
+          class="primary-btn"
+          (click)="nextStep()"
+          [disabled]="currentStep === 2 && customerDto.contactInfoIds.length === 0"
+        >
+          Next
+        </button>
+
+        <button
+          *ngIf="currentStep === 4"
+          type="submit"
+          class="primary-btn"
+          id="submitButton"
+          [disabled]="isLoading"
+        >
+          {{ isLoading ? 'Submitting...' : 'Create Customer' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

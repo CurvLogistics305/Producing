@@ -1,0 +1,32 @@
+<div class="qcn-wrapper">
+  <button class="qcn-toggle-btn" (click)="toggle()">
+    <i class="fa-solid fa-plus"></i>
+  </button>
+
+  <div class="qcn-panel" *ngIf="isOpen">
+    <button class="qcn-item" (click)="navigate('/orders/create')">
+      <i class="fa-solid fa-file-lines"></i>
+      <span>New Order</span>
+    </button>
+    <button class="qcn-item" (click)="navigate('/products/create')">
+      <i class="fa-solid fa-box"></i>
+      <span>New Product</span>
+    </button>
+    <button class="qcn-item" (click)="navigate('/customers/create')">
+      <i class="fa-solid fa-user"></i>
+      <span>New Customer</span>
+    </button>
+    <button class="qcn-item" (click)="navigate('/carriers/create')">
+      <i class="fa-solid fa-truck"></i>
+      <span>New Carrier</span>
+    </button>
+    <button class="qcn-item" (click)="navigate('/contacts/create')">
+      <i class="fa-solid fa-address-book"></i>
+      <span>New Contact</span>
+    </button>
+    <button class="qcn-item" (click)="navigate('/documents/create')">
+      <i class="fa-solid fa-folder-open"></i>
+      <span>New Document</span>
+    </button>
+  </div>
+</div>

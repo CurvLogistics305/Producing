@@ -1,0 +1,17 @@
+﻿namespace ProducingAPI.Core.Domain.DTOs.Entities.Insurances
+{
+    public class GetInsuranceDto
+    {
+        public string InsuranceId { get; set; }
+        public string InsuranceType { get; set; }
+        public int Amount { get; set; }
+        public DateTime ExpirationDate { get; set; }
+        public string Provider { get; set; }
+        public string Producer { get; set; }
+        public string Notes { get; set; }
+        public int PolicyNo { get; set; }
+        public string State { get; set; }
+        public bool RefCoverage { get; set; }
+        public bool Deleted { get; set; }
+    }
+}

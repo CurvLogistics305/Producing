@@ -1,0 +1,111 @@
+.history-card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    padding: 20px;
+}
+
+.history-header {
+    border-bottom: 1px solid #eee;
+    margin-bottom: 15px;
+}
+
+.history-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.timeline-item {
+    display: flex;
+    gap: 12px;
+    padding: 10px;
+    border-left: 3px solid #ddd;
+}
+
+.timeline-icon {
+    font-size: 20px;
+    width: 32px;
+    text-align: center;
+}
+
+.timeline-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.status-title {
+    font-weight: 600;
+}
+
+.status-date {
+    font-size: 12px;
+    color: #777;
+}
+
+.status-comment {
+    margin-top: 4px;
+    font-style: italic;
+    color: #555;
+}
+
+/* Status colors */
+
+.status-order {
+    border-left-color: #5c6ac4;
+}
+
+.status-prestage {
+    border-left-color: #17a2b8;
+}
+
+.status-transit {
+    border-left-color: #007bff;
+}
+
+.status-shipped {
+    border-left-color: #28a745;
+}
+
+.status-hold {
+    border-left-color: #dc3545;
+}
+
+.status-posted {
+    border-left-color: #6f42c1;
+}
+
+.status-default {
+    border-left-color: #999;
+}
+
+.timeline-avatar img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+.current-badge {
+    background: #28a745;
+    color: white;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 8px;
+}
+
+.status-meta {
+    font-size: 12px;
+    color: #777;
+}
+
+.status-edit {
+    font-size: 11px;
+    color: #999;
+    margin-top: 4px;
+}

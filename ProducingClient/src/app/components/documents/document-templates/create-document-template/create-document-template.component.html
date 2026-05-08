@@ -1,0 +1,78 @@
+<div class="template-form-wrapper">
+  <h2 class="form-title">Create New Template</h2>
+
+  <form (ngSubmit)="save()" #f="ngForm" class="template-form">
+    <div class="form-row">
+      <label>Name</label>
+      <input [(ngModel)]="createDocumentTemplate.name" name="name" required />
+    </div>
+
+    <div class="form-row">
+      <label>Template Code</label>
+      <input
+        [(ngModel)]="createDocumentTemplate.templateCode"
+        name="templateCode"
+        required
+      />
+    </div>
+
+    <div class="form-row">
+      <label>Version</label>
+      <input
+        type="number"
+        [(ngModel)]="createDocumentTemplate.version"
+        name="version"
+        required
+      />
+    </div>
+
+    <div class="form-row">
+      <label>HTML Content</label>
+      <textarea
+        [(ngModel)]="createDocumentTemplate.htmlContent"
+        name="htmlContent"
+        rows="8"
+      ></textarea>
+    </div>
+
+    <div class="form-row">
+      <label>CSS Content</label>
+      <textarea
+        [(ngModel)]="createDocumentTemplate.cssContent"
+        name="cssContent"
+        rows="4"
+      ></textarea>
+    </div>
+
+    <div class="form-row">
+      <label>Schema JSON (optional)</label>
+      <textarea
+        [(ngModel)]="createDocumentTemplate.schemaJson"
+        name="schemaJson"
+        rows="4"
+      ></textarea>
+    </div>
+
+    <div class="form-row checkbox-row">
+      <label>
+        <input
+          type="checkbox"
+          [(ngModel)]="createDocumentTemplate.isActive"
+          name="isActive"
+        />
+        Active
+      </label>
+    </div>
+
+    <div class="actions">
+      <button
+        type="button"
+        routerLink="/documents/templates"
+        class="btn-secondary"
+      >
+        Cancel
+      </button>
+      <button type="submit" class="btn-primary">Save</button>
+    </div>
+  </form>
+</div>

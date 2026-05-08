@@ -1,0 +1,128 @@
+<!-- HEADER -->
+<div class="border-b pb-4 mb-4 flex justify-between items-center">
+  <h2 class="text-xl font-medium">Documents</h2>
+
+  <!-- Generator buttons -->
+  <div class="flex flex-wrap gap-2">
+    <button
+      class="px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded"
+      type="button"
+      (click)="triggerCreate('bol')"
+    >
+      + BOL
+    </button>
+
+    <button
+      class="px-3 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded"
+      type="button"
+      (click)="triggerCreate('passing')"
+    >
+      + Passing
+    </button>
+
+    <button
+      class="px-3 py-2 bg-green-600 hover:bg-green-700 text-white rounded"
+      type="button"
+      (click)="triggerCreate('invoice')"
+    >
+      + Invoice
+    </button>
+
+    <button
+      class="px-3 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded"
+      type="button"
+      (click)="triggerCreate('shipperConfirmation')"
+    >
+      + Shipper Conf.
+    </button>
+
+    <button
+      class="px-3 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded"
+      type="button"
+      (click)="triggerCreate('truckManifest')"
+    >
+      + Truck Manifest
+    </button>
+
+    <button
+      class="px-3 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded"
+      type="button"
+      (click)="triggerCreate('buyerConfirmation')"
+    >
+      + Buyer Conf.
+    </button>
+
+    <button
+      class="px-3 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded"
+      type="button"
+      (click)="triggerCreate('deliveryConfirmation')"
+    >
+      + Delivery Conf.
+    </button>
+
+    <button
+      class="px-3 py-2 bg-red-600 hover:bg-red-700 text-white rounded"
+      type="button"
+      (click)="triggerCreate('canadianConfirmation')"
+    >
+      + Canadian Conf.
+    </button>
+
+    <button
+      class="px-3 py-2 bg-gray-700 hover:bg-gray-800 text-white rounded"
+      type="button"
+      (click)="triggerCreate('fileJacket')"
+    >
+      + File Jacket
+    </button>
+  </div>
+</div>
+
+<!-- ENTITY LIST TABLE -->
+<app-entity-list
+  [columns]="columns"
+  [data]="instances"
+  [totalCount]="totalCount"
+  [pageIndex]="pageIndex"
+  [pageSize]="pageSize"
+  [loading]="loading"
+  [viewMode]="viewMode"
+  entityName="Order Documents"
+  [actions]="documentsActions"
+  (searchChanged)="onSearch($event)"
+  (sortChanged)="onSort($event)"
+  (pageChanged)="onPage($event)"
+  (viewClicked)="onView($event)"
+  (editClicked)="onRename($event)"
+  (deleteClicked)="onDelete($event)"
+  (printClicked)="onPrint($event)"
+  (emailClicked)="onEmail($event)"
+>
+</app-entity-list>
+
+<div *ngIf="editingInstance" class="mt-3 flex items-center gap-2 p-3 bg-blue-50 border border-blue-200 rounded text-sm">
+  <span class="text-gray-600 font-medium whitespace-nowrap">Rename:</span>
+  <input
+    class="flex-1 border border-gray-300 rounded px-2 py-1"
+    [(ngModel)]="editingTitle"
+    (keydown.enter)="saveRename()"
+    (keydown.escape)="cancelRename()"
+  />
+  <button type="button"
+    class="px-3 py-1 bg-blue-600 text-white rounded disabled:opacity-50"
+    [disabled]="isRenaming || !editingTitle.trim()"
+    (click)="saveRename()">
+    Save
+  </button>
+  <button type="button"
+    class="px-3 py-1 text-gray-600"
+    [disabled]="isRenaming"
+    (click)="cancelRename()">
+    Cancel
+  </button>
+</div>
+
+<!-- Optional empty state if not handled inside entity-list -->
+<div *ngIf="!loading && totalCount === 0" class="mt-4 text-gray-500 text-sm">
+  No documents generated yet.
+</div>

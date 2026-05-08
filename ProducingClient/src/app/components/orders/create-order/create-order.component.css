@@ -1,0 +1,692 @@
+/* --- GLOBAL FORM LAYOUT --- */
+.order-form {
+  width: 100%;
+  padding: 12px 16px;
+  padding-bottom: 90px;
+  box-sizing: border-box;
+}
+
+/* Labels */
+.field-label,
+label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 4px;
+  display: block;
+}
+
+/* Generic input wrap */
+.input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Plus buttons */
+.icon-btn {
+  background: #1e293b;
+  color: white;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.icon-btn:hover {
+  background: #334155;
+}
+
+/* ----------------------------------------
+   FIRST SECTION:
+   3 CUSTOMERS + ORDER STATUS IN ONE LINE
+-----------------------------------------*/
+.order-row-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  /* Put all 4 items in one row */
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.order-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/* Responsive fallback */
+@media (max-width: 900px) {
+  .order-row-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Customer + status field block */
+.field-block {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Responsive (collapse to vertical) */
+@media (max-width: 900px) {
+  .order-row-4 {
+    grid-template-columns: 1fr 1fr;
+    /* 2 per row */
+  }
+}
+
+@media (max-width: 600px) {
+  .order-row-4 {
+    grid-template-columns: 1fr;
+    /* stacked */
+  }
+}
+
+/* ----------------------------------------
+   PRODUCTS
+-----------------------------------------*/
+.products-section,
+.selected-products-section {
+  margin-top: 16px;
+}
+
+.selected-products-section {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fafafa;
+}
+
+/* ----------------------------------------
+   LOCATION SECTION (2 columns)
+-----------------------------------------*/
+.location-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.location-block {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .location-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.section-header {
+  font-size: 45px;
+  /* match siblings */
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.section-header.collapsible {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+}
+
+.section-header.collapsible i {
+  font-size: 16px;
+  color: #6b7280;
+  margin-left: 8px;
+}
+
+.section-header.collapsible:hover {
+  color: #2563eb;
+}
+
+/* ----------------------------------------
+   PICKUP & DELIVERY
+-----------------------------------------*/
+.pickup-delivery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-bottom: 15px;
+}
+
+.form-block label {
+  font-size: 12px;
+  color: #777;
+}
+
+/* ----------------------------------------
+   CARRIER SECTION
+-----------------------------------------*/
+.dropdown-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ----------------------------------------
+   SUBMIT BUTTON
+-----------------------------------------*/
+.form-actions {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+}
+
+.create-order-btn {
+  background: #2563eb;
+  color: white;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.create-order-btn:hover {
+  background: #1e40af;
+}
+
+.create-order-btn:active {
+  transform: scale(0.97);
+}
+
+/* 🚫 Disabled state */
+.create-order-btn:disabled {
+  background-color: #9ca3af;
+  /* gray */
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Optional: prevent hover effects when disabled */
+.create-order-btn:disabled:hover {
+  background-color: #9ca3af;
+}
+
+.balance-warning {
+  margin-top: 8px;
+  color: #dc2626;
+  font-size: 13px;
+}
+
+/* ----------------------------------------
+   OVERRIDES FOR DROPDOWNS / EXPANSION
+-----------------------------------------*/
+
+/* Prevent dropdown clipping */
+.mat-expansion-panel,
+.mat-expansion-panel-body {
+  overflow: visible !important;
+}
+
+/* Ensure dropdown lists appear above panels */
+/* .dropdown-list {
+  z-index: 2000 !important;
+} */
+
+/* Disable animations that cause layout jumps */
+.mat-expansion-panel-body {
+  transition: none !important;
+}
+
+.po-indicator {
+  background: #fef3c7;
+  /* warm yellow */
+  padding: 10px 14px;
+  border-left: 4px solid #f59e0b;
+  /* amber */
+  border-radius: 6px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.po-indicator strong {
+  font-size: 15px;
+  color: #b45309;
+}
+
+.loading {
+  color: #666;
+  font-style: italic;
+}
+
+/* --- GLOBAL FORM LAYOUT --- */
+.order-form {
+  width: 100%;
+  padding: 20px 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Section Title */
+.section-header {
+  margin: 0;
+  margin-top: 12px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e293b;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+/* FIELD BLOCK (label + input) */
+.field-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label,
+label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+}
+
+/* WRAP FOR INPUT + PLUS BUTTON */
+.input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* SELECT / INPUT with border */
+.styled-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #1e293b;
+  background: #fff;
+  cursor: pointer;
+  appearance: auto;
+}
+
+.styled-input:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.15);
+}
+
+/* BUTTON (plus icon etc.) */
+.icon-btn {
+  background: #1e293b;
+  color: white;
+  padding: 7px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+  border: 1px solid transparent;
+}
+
+.icon-btn:hover {
+  background: #334155;
+}
+
+.icon-btn:active {
+  transform: scale(0.95);
+}
+
+/* ----------------------------------------
+   FIRST SECTION: 4 items (buyer, vendor, grower, status)
+-----------------------------------------*/
+.order-row-4 {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .order-row-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .order-row-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ----------------------------------------
+   PRODUCTS
+-----------------------------------------*/
+.products-section label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.selected-products-section {
+  margin-top: 8px;
+  padding: 16px;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* ----------------------------------------
+   LOCATION SECTION (Origin / Destination)
+-----------------------------------------*/
+.location-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.location-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+@media (max-width: 768px) {
+  .location-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ----------------------------------------
+   PICKUP + DELIVERY
+-----------------------------------------*/
+.pickup-delivery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  background: #fefefe;
+  border-radius: 10px;
+}
+
+.form-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-block label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+/* ----------------------------------------
+   CARRIER
+-----------------------------------------*/
+.dropdown-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ----------------------------------------
+   SUBMIT BUTTON
+-----------------------------------------*/
+.form-actions {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+}
+
+.create-order-btn {
+  background: #2563eb;
+  color: white;
+  padding: 14px 32px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+}
+
+.create-order-btn:hover {
+  background: #1d4ed8;
+}
+
+.create-order-btn:active {
+  transform: scale(0.97);
+}
+
+/* ----------------------------------------
+   PO INDICATOR
+-----------------------------------------*/
+.po-indicator {
+  background: #fff7ed;
+  padding: 12px 16px;
+  border-left: 4px solid #fb923c;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.po-indicator strong {
+  font-size: 16px;
+  color: #c2410c;
+}
+
+/* ----------------------------------------
+   DROPDOWN FIXES
+-----------------------------------------*/
+.mat-expansion-panel,
+.mat-expansion-panel-body {
+  overflow: visible !important;
+}
+
+.dropdown-list {
+  z-index: 9999 !important;
+}
+
+.mat-expansion-panel-body {
+  transition: none !important;
+}
+
+/* --- CARRIER + TRANSPORTATION LAYOUT --- */
+.carrier-transport-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 24px;
+  margin-top: 16px;
+  align-items: flex-start;
+}
+
+.carrier-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-small {
+  background: #1e293b;
+  color: #fff;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-small:hover {
+  background: #334155;
+}
+
+.transport-block {
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+/* ----------------------------------------
+   STICKY ORDER FOOTER
+-----------------------------------------*/
+.order-footer {
+  position: sticky;
+  bottom: 0;
+  background: #ffffff;
+  border-top: 1px solid #e5e7eb;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* z-index: 20; */
+  z-index: 5;
+  margin-top: 24px;
+}
+
+.footer-left {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-warning {
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.order-errors {
+  background: #fff5f5;
+  border: 1px solid #fca5a5;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin: 12px 0;
+}
+
+.order-error {
+  color: #b91c1c;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.disabled-input {
+  background-color: #f3f4f6;
+  cursor: not-allowed;
+}
+
+.info-icon {
+  font-size: 12px;
+  margin-left: 4px;
+  color: #6b7280;
+  cursor: help;
+}
+
+/* ----------------------------------------
+   LEGACY PO FIELD
+-----------------------------------------*/
+
+.legacy-po-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  width: 260px;
+  /* makes it compact */
+
+  background: #fff7ed;
+  border: 2px solid #f59e0b;
+  border-radius: 8px;
+
+  padding: 10px 12px;
+}
+
+.legacy-po-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #92400e;
+  letter-spacing: 0.5px;
+}
+
+.legacy-po-input {
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 700;
+  color: #c2410c;
+  outline: none;
+  width: 100%;
+}
+
+.legacy-po-input::-webkit-outer-spin-button,
+.legacy-po-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.legacy-po-input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.legacy-po-status {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.legacy-po-status.hint {
+  color: #78716c;
+}
+
+.legacy-po-status.checking {
+  color: #92400e;
+}
+
+.legacy-po-status.available {
+  color: #15803d;
+}
+
+.legacy-po-status.taken {
+  color: #b91c1c;
+}
+
+.legacy-po-container {
+  box-shadow: 0 2px 6px rgba(245, 158, 11, 0.25);
+}

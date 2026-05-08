@@ -1,0 +1,365 @@
+<div class="credit-wrapper">
+  <div class="editor-hero">
+    <div class="editor-hero-copy">
+      <div class="editor-kicker">Application Editor</div>
+      <h3 class="section-title">Edit Credit Application</h3>
+      <p class="editor-description">
+        Review the business profile, owners, supplier references, authorization,
+        and ACH details in one place.
+      </p>
+    </div>
+  </div>
+
+  <section class="editor-section">
+    <div class="section-heading">
+      <div class="section-eyebrow">Profile</div>
+      <h4 class="sub-title">Business Information</h4>
+      <p class="section-description">
+        Company identity, billing contacts, and requested credit amounts.
+      </p>
+    </div>
+
+    <div class="section-grid">
+      <div class="field-card">
+        <label>Company Name</label>
+        <input
+          [(ngModel)]="model.companyName"
+          (ngModelChange)="onFieldChanged()"
+        />
+      </div>
+
+      <div class="field-card field-card-wide">
+        <label>Business Address</label>
+        <input
+          [(ngModel)]="model.businessAddress"
+          (ngModelChange)="onFieldChanged()"
+        />
+      </div>
+
+      <div class="field-card">
+        <label>City</label>
+        <input [(ngModel)]="model.city" (ngModelChange)="onFieldChanged()" />
+      </div>
+
+      <div class="field-card">
+        <label>State</label>
+        <input [(ngModel)]="model.state" (ngModelChange)="onFieldChanged()" />
+      </div>
+
+      <div class="field-card">
+        <label>Zip Code</label>
+        <input [(ngModel)]="model.zipCode" (ngModelChange)="onFieldChanged()" />
+      </div>
+
+      <div class="field-card">
+        <label>Phone Number</label>
+        <input
+          [(ngModel)]="model.phoneNumber"
+          (ngModelChange)="onFieldChanged()"
+        />
+      </div>
+
+      <div class="field-card">
+        <label>Fax</label>
+        <input [(ngModel)]="model.faxNumber" (ngModelChange)="onFieldChanged()" />
+      </div>
+
+      <div class="field-card">
+        <label>EIN / SSN</label>
+        <input [(ngModel)]="model.ein" (ngModelChange)="onFieldChanged()" />
+      </div>
+
+      <div class="field-card">
+        <label>Business Type</label>
+        <input
+          [(ngModel)]="model.businessType"
+          (ngModelChange)="onFieldChanged()"
+        />
+      </div>
+
+      <div class="field-card">
+        <label>Parent Company</label>
+        <input
+          [(ngModel)]="model.parentCompany"
+          (ngModelChange)="onFieldChanged()"
+        />
+      </div>
+
+      <div class="field-card">
+        <label>Year Established</label>
+        <input
+          type="number"
+          [(ngModel)]="model.yearEstablished"
+          (ngModelChange)="onFieldChanged()"
+          (focus)="onNumericFocus($event)"
+        />
+      </div>
+
+      <div class="field-card">
+        <label>Type of Business</label>
+        <input
+          [(ngModel)]="model.typeOfBusiness"
+          (ngModelChange)="onFieldChanged()"
+        />
+      </div>
+
+      <div class="field-card">
+        <label>Estimated Monthly Purchases</label>
+        <div class="money-input">
+          <input
+            type="text"
+            [ngModel]="formatMoney(model.estimatedMonthlyPurchases)"
+            (ngModelChange)="onMoneyChanged('estimatedMonthlyPurchases', $event)"
+            (focus)="onNumericFocus($event)"
+            inputmode="decimal"
+          />
+          <span class="money-suffix">$</span>
+        </div>
+      </div>
+
+      <div class="field-card">
+        <label>Credit Amount Requested</label>
+        <div class="money-input">
+          <input
+            type="text"
+            [ngModel]="formatMoney(model.creditAmountRequested)"
+            (ngModelChange)="onMoneyChanged('creditAmountRequested', $event)"
+            (focus)="onNumericFocus($event)"
+            inputmode="decimal"
+          />
+          <span class="money-suffix">$</span>
+        </div>
+      </div>
+
+      <div class="field-card">
+        <label>Accounts Payable Contact</label>
+        <input
+          [(ngModel)]="model.accountsPayableContact"
+          (ngModelChange)="onFieldChanged()"
+        />
+      </div>
+
+      <div class="field-card">
+        <label>Invoice Email</label>
+        <input
+          type="email"
+          [(ngModel)]="model.invoiceEmail"
+          (ngModelChange)="onFieldChanged()"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="editor-section">
+    <div class="section-heading">
+      <div class="section-eyebrow">People</div>
+      <h4 class="sub-title">Owners and Officers</h4>
+      <p class="section-description">
+        Leadership and finance contacts tied to the application.
+      </p>
+    </div>
+
+    <div class="section-grid">
+      <div class="field-card">
+        <label>Owner</label>
+        <input [(ngModel)]="model.ownerName" (ngModelChange)="onFieldChanged()" />
+      </div>
+      <div class="field-card">
+        <label>Partner 1</label>
+        <input
+          [(ngModel)]="model.partner1Name"
+          (ngModelChange)="onFieldChanged()"
+        />
+      </div>
+      <div class="field-card">
+        <label>Partner 2</label>
+        <input
+          [(ngModel)]="model.partner2Name"
+          (ngModelChange)="onFieldChanged()"
+        />
+      </div>
+      <div class="field-card">
+        <label>President</label>
+        <input [(ngModel)]="model.president" (ngModelChange)="onFieldChanged()" />
+      </div>
+      <div class="field-card">
+        <label>Vice President</label>
+        <input
+          [(ngModel)]="model.vicePresident"
+          (ngModelChange)="onFieldChanged()"
+        />
+      </div>
+      <div class="field-card">
+        <label>Controller</label>
+        <input
+          [(ngModel)]="model.controller"
+          (ngModelChange)="onFieldChanged()"
+        />
+      </div>
+      <div class="field-card">
+        <label>A/P Supervisor</label>
+        <input
+          [(ngModel)]="model.apSupervisor"
+          (ngModelChange)="onFieldChanged()"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="editor-section">
+    <div class="section-heading">
+      <div class="section-eyebrow">References</div>
+      <h4 class="sub-title">Supplier References</h4>
+      <p class="section-description">
+        Add and review supplier references without leaving the editor.
+      </p>
+    </div>
+
+    <div class="supplier-shell">
+      <app-credit-supplier-editor
+        [suppliers]="model.supplierReferences"
+        (suppliersChange)="onSuppliersChanged($event)"
+      >
+      </app-credit-supplier-editor>
+
+      <app-credit-supplier-list [suppliers]="model.supplierReferences">
+      </app-credit-supplier-list>
+    </div>
+  </section>
+
+  <section class="editor-section">
+    <div class="section-heading">
+      <div class="section-eyebrow">Authorization</div>
+      <h4 class="sub-title">Terms and Authorization</h4>
+      <p class="section-description">
+        Authorized signer information and agreement acknowledgement.
+      </p>
+    </div>
+
+    <div class="section-grid">
+      <div class="field-card">
+        <label>Authorized Name</label>
+        <input
+          [(ngModel)]="model.authorizedName"
+          (ngModelChange)="onFieldChanged()"
+        />
+      </div>
+
+      <div class="field-card">
+        <label>Authorized Title</label>
+        <input
+          [(ngModel)]="model.authorizedTitle"
+          (ngModelChange)="onFieldChanged()"
+        />
+      </div>
+
+      <div class="field-card field-card-wide">
+        <label>Signature</label>
+        <input
+          [(ngModel)]="model.authorizedSignature"
+          (ngModelChange)="onFieldChanged()"
+        />
+      </div>
+
+      <div class="field-card field-card-full">
+        <label class="toggle-card">
+          <input
+            type="checkbox"
+            [(ngModel)]="model.agreedToTerms"
+            (ngModelChange)="onFieldChanged()"
+          />
+          <span class="toggle-copy">
+            <span class="toggle-title">Credit Terms Agreement</span>
+            <span class="toggle-description">I agree to the credit terms.</span>
+          </span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <section class="editor-section">
+    <div class="section-heading">
+      <div class="section-eyebrow">Payments</div>
+      <h4 class="sub-title">ACH Details</h4>
+      <p class="section-description">
+        Payment setup details for ACH authorization and account routing.
+      </p>
+    </div>
+
+    <div class="section-grid">
+      <div class="field-card field-card-full">
+        <label class="toggle-card">
+          <input
+            type="checkbox"
+            [(ngModel)]="model.achEnabled"
+            (ngModelChange)="onFieldChanged()"
+          />
+          <span class="toggle-copy">
+            <span class="toggle-title">Enable ACH Payments</span>
+            <span class="toggle-description">
+              Store ACH contact and bank details for this application.
+            </span>
+          </span>
+        </label>
+      </div>
+
+      <div class="field-card">
+        <label>Contact Name</label>
+        <input
+          [(ngModel)]="model.achContactName"
+          (ngModelChange)="onFieldChanged()"
+        />
+      </div>
+      <div class="field-card">
+        <label>Phone</label>
+        <input
+          [(ngModel)]="model.achContactPhone"
+          (ngModelChange)="onFieldChanged()"
+        />
+      </div>
+      <div class="field-card">
+        <label>Fax</label>
+        <input
+          [(ngModel)]="model.achContactFax"
+          (ngModelChange)="onFieldChanged()"
+        />
+      </div>
+
+      <div class="field-card">
+        <label>Account Type</label>
+        <input
+          [(ngModel)]="model.achAccountType"
+          (ngModelChange)="onFieldChanged()"
+        />
+      </div>
+      <div class="field-card">
+        <label>Bank Name</label>
+        <input
+          [(ngModel)]="model.achBankName"
+          (ngModelChange)="onFieldChanged()"
+        />
+      </div>
+      <div class="field-card field-card-wide">
+        <label>Bank Address</label>
+        <input
+          [(ngModel)]="model.achBankAddress"
+          (ngModelChange)="onFieldChanged()"
+        />
+      </div>
+      <div class="field-card">
+        <label>Routing #</label>
+        <input
+          [(ngModel)]="model.achRoutingNumber"
+          (ngModelChange)="onFieldChanged()"
+        />
+      </div>
+      <div class="field-card">
+        <label>Account #</label>
+        <input
+          [(ngModel)]="model.achAccountNumber"
+          (ngModelChange)="onFieldChanged()"
+        />
+      </div>
+    </div>
+  </section>
+</div>

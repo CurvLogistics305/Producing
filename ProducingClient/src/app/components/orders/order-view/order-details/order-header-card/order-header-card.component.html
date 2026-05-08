@@ -1,0 +1,96 @@
+<div class="header-card">
+  <!-- TOP ROW: identity + actions -->
+  <div class="header-top">
+    <div class="identity">
+      <div class="primary-id">
+        <span class="custom-id">{{ order.customId }}</span>
+        <span class="status-pill"
+          >STATUS: {{ order.orderStatus.name || "Unknown" }}</span
+        >
+      </div>
+      <div class="po-row">
+        <span class="po-chip"
+          >Legacy PO <strong>{{ order.legacyPO || "—" }}</strong></span
+        >
+        <span class="po-sep">·</span>
+        <span class="po-chip"
+          >Counter PO <strong>{{ order.poNumber || "—" }}</strong></span
+        >
+        <span class="po-sep">·</span>
+        <span class="po-chip"
+          >Customer PO
+          <strong>{{ order.customerPONumber || "—" }}</strong></span
+        >
+        <span class="po-sep">·</span>
+        <span class="po-chip"
+          >Shipper PO <strong>{{ order.shipperPONumber || "—" }}</strong></span
+        >
+      </div>
+    </div>
+
+    <div class="actions">
+      <app-order-status-change
+        *ngIf="order"
+        [orderId]="order.orderId"
+        (statusUpdated)="onStatusUpdated()"
+        [class.disabled-control]="!canEditOrder"
+      ></app-order-status-change>
+
+      <button
+        class="edit-btn"
+        (click)="goToEdit()"
+        [disabled]="!canEditOrder"
+        title="This order is posted. Only accountants can edit it."
+      >
+        <i class="fa-solid fa-pen"></i>
+        Edit
+      </button>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- META GRID: dates + payment terms -->
+  <div class="meta-grid">
+    <div class="meta-item">
+      <span class="label">Ship Date</span>
+      <span class="value">{{ order.shipDate | date: "mediumDate" }}</span>
+    </div>
+    <div class="meta-item">
+      <span class="label">Planned Ship</span>
+      <span class="value">{{
+        order.plannedShipDate | date: "mediumDate"
+      }}</span>
+    </div>
+    <div class="meta-item">
+      <span class="label">Actual Ship</span>
+      <span class="value">{{ order.actualShipDate | date: "mediumDate" }}</span>
+    </div>
+    <div class="meta-item">
+      <span class="label">Planned Delivery</span>
+      <span class="value">{{
+        order.plannedDeliveryDate | date: "mediumDate"
+      }}</span>
+    </div>
+    <div class="meta-item">
+      <span class="label">Actual Delivery</span>
+      <span class="value">{{
+        order.actualDeliveryDate | date: "mediumDate"
+      }}</span>
+    </div>
+    <div class="meta-item">
+      <span class="label">Payment Terms</span>
+      <span class="value">{{ order.paymentTerms || "—" }}</span>
+    </div>
+    <div class="meta-item" *ngIf="order.createdBy">
+      <span class="label">Created By</span>
+      <span class="value"
+        >{{ order.createdBy.firstName }} {{ order.createdBy.lastName }}</span
+      >
+    </div>
+    <div class="meta-item">
+      <span class="label">Created</span>
+      <span class="value">{{ order.createdDate | date: "medium" }}</span>
+    </div>
+  </div>
+</div>

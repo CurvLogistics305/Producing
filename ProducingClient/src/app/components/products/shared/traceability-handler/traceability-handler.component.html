@@ -1,0 +1,36 @@
+<div class="traceability-handler">
+    <label for="traceabilitySelect">Select Traceability</label>
+    <select id="traceabilitySelect" class="form-control small-select" [(ngModel)]="selectedTraceabilityId"
+        (change)="onTraceabilityChange()">
+        <option [value]="null">-- Select Traceability --</option>
+        <option *ngFor="let trace of traceabilities" [value]="trace.traceabilityId">
+            {{ trace.baseIdName }} / {{ trace.secondaryIdName }} / {{ trace.tertiaryIdName }}
+        </option>
+    </select>
+
+    <a class="add-link" (click)="toggleCreateNew()">
+        {{ isCreatingNewTraceability ? '- Cancel' : '+ Add New Traceability' }}
+    </a>
+
+    <div *ngIf="isCreatingNewTraceability" class="new-traceability-form">
+        <label>Base ID</label>
+        <input type="text" [(ngModel)]="newTraceability.baseIdName" class="form-control input-small" />
+
+        <label>Alt Base ID</label>
+        <input type="text" [(ngModel)]="newTraceability.altBaseIdName" class="form-control input-small" />
+
+        <label>Secondary ID</label>
+        <input type="text" [(ngModel)]="newTraceability.secondaryIdName" class="form-control input-small" />
+
+        <label>Alt Secondary ID</label>
+        <input type="text" [(ngModel)]="newTraceability.altSecondaryIdName" class="form-control input-small" />
+
+        <label>Tertiary ID</label>
+        <input type="text" [(ngModel)]="newTraceability.tertiaryIdName" class="form-control input-small" />
+
+        <label>Alt Tertiary ID</label>
+        <input type="text" [(ngModel)]="newTraceability.altTertiaryIdName" class="form-control input-small" />
+
+        <button type="button" class="btn btn-success btn-sm mt-2" (click)="createNewTraceability()">Save</button>
+    </div>
+</div>

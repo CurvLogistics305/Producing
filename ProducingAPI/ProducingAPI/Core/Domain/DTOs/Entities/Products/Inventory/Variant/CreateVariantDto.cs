@@ -1,0 +1,10 @@
+﻿namespace ProducingAPI.Core.Domain.DTOs.Entities.Products.Inventory.Variant
+{
+    public class CreateVariantDto
+    {
+        public int Qty { get; set; }
+        public string QtyType { get; set; }
+        public string Type { get; set; }
+        public int? WeightId { get; set; }
+    }
+}

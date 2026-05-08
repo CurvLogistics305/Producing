@@ -1,0 +1,82 @@
+<div class="destination-form">
+  <h2>Create Destination</h2>
+
+  <div class="form-row">
+    <label>Name:</label>
+    <input [(ngModel)]="newDestination.name" required />
+  </div>
+
+  <div class="form-row">
+    <label>Location:</label>
+    <input [(ngModel)]="newDestination.location" required />
+  </div>
+
+  <div class="form-row">
+    <label>Time Zone:</label>
+    <input [(ngModel)]="newDestination.timeZone" required />
+  </div>
+
+  <!-- Last Free Day Dropdown OR Creation -->
+  <div class="form-row">
+    <label>Last Free Day:</label>
+    <div class="dropdown-container">
+      <select [(ngModel)]="newDestination.lastFreeDayId">
+        <option *ngFor="let day of lastFreeDays" [value]="day.lastFreeDayId">
+          {{ day.date | date : "short" }} ({{ day.timeZone }})
+        </option>
+      </select>
+      <button
+        type="button"
+        class="add-button"
+        (click)="openCreateLastFreeDay()"
+      >
+        <i class="fa-solid fa-plus"></i>
+      </button>
+    </div>
+  </div>
+
+  <app-last-free-day-creator
+    *ngIf="isCreatingLastFreeDay"
+    (lastFreeDayCreated)="handleNewLastFreeDay($event)"
+  >
+  </app-last-free-day-creator>
+
+  <!-- Shipment Date Dropdown OR Creation -->
+  <div class="form-row">
+    <label>ETA (Shipment Date):</label>
+    <div class="dropdown-container">
+      <select [(ngModel)]="newDestination.shipmentDateId">
+        <option
+          *ngFor="let shipment of shipmentStartDates"
+          [value]="shipment.shipmentStartDateId"
+        >
+          {{ shipment.type }} - {{ shipment.date | date : "short" }}
+        </option>
+      </select>
+      <button
+        type="button"
+        class="add-button"
+        (click)="openCreateShipmentStartDate()"
+      >
+        <i class="fa-solid fa-plus"></i>
+      </button>
+    </div>
+  </div>
+
+  <app-shipment-start-date-creator
+    *ngIf="isCreatingShipmentStartDate"
+    (shipmentStartDateCreated)="handleNewShipmentStartDate($event)"
+  >
+  </app-shipment-start-date-creator>
+
+  <!-- NOTE: Spo dihet a ekziston -->
+  <!-- Address Creation -->
+  <!-- <app-address-handler
+    *ngIf="!newAddress"
+    (dataPrepared)="handleAddressCreated($event)"
+  ></app-address-handler> -->
+
+  <button class="submit-btn" (click)="createDestination()">
+    <i class="fa-solid fa-check"></i> Create Destination
+  </button>
+</div>

@@ -1,0 +1,373 @@
+<div *ngIf="isFormLocked && isVoided" class="order-lock-banner">
+  This order has been <strong>VOIDED</strong> and is locked for editing.
+  An <strong>Accountant</strong> can change its status from the order summary.
+</div>
+<div *ngIf="isFormLocked && !isVoided" class="order-lock-banner">
+  This order has been <strong>POSTED</strong>. Editing is restricted to
+  <strong>Accountants</strong>.
+</div>
+
+<div class="order-meta-title">Order References</div>
+<div class="order-reference-bar">
+  <div class="order-ref">
+    <span class="ref-label">Legacy PO</span>
+    <span class="ref-value">#{{ order?.legacyPO || "—" }}</span>
+  </div>
+
+  <div class="ref-divider"></div>
+
+  <div class="order-ref">
+    <span class="ref-label">Custom ID</span>
+    <span class="ref-value">{{ order?.customId }}</span>
+  </div>
+
+  <div class="ref-divider"></div>
+
+  <div class="order-ref">
+    <span class="ref-label">Counter PO</span>
+    <span class="ref-value">#{{ order?.poNumber }}</span>
+  </div>
+</div>
+
+<form
+  (keydown.enter)="$event.preventDefault()"
+  class="order-form"
+  *ngIf="orderData"
+  [class.form-locked]="isFormLocked"
+>
+  <h3 class="section-header">Order Details</h3>
+
+  <div class="order-row-4">
+    <!-- Buyer -->
+    <div class="field-block">
+      <label class="field-label">Buyer</label>
+
+      <div class="input-wrap">
+        <app-customer-dropdown
+          label="Buyer"
+          [value]="orderData.buyerCustomerId ?? null"
+          (valueChange)="orderData.buyerCustomerId = $event ?? undefined"
+          [allowedRoles]="[customerRoleTypes.Buyer]"
+        >
+        </app-customer-dropdown>
+
+        <button
+          type="button"
+          class="icon-btn"
+          (click)="openCreateCustomerDialogFor('buyer')"
+        >
+          <i class="fa-solid fa-plus"></i>
+        </button>
+      </div>
+
+      <app-buyer-balance-summary
+        *ngIf="orderData.buyerCustomerId"
+        [customerId]="orderData.buyerCustomerId"
+        [orderTotal]="orderTotalCost"
+        (affordabilityChanged)="onAffordabilityChanged($event)"
+      >
+      </app-buyer-balance-summary>
+    </div>
+
+    <!-- Grower -->
+    <div class="field-block">
+      <label class="field-label">Grower (Optional)</label>
+
+      <div class="input-wrap">
+        <app-customer-dropdown
+          [value]="orderData.growerCustomerId ?? null"
+          (valueChange)="orderData.growerCustomerId = $event ?? undefined"
+          [allowedRoles]="[customerRoleTypes.Grower]"
+        >
+        </app-customer-dropdown>
+
+        <button
+          type="button"
+          class="icon-btn"
+          (click)="openCreateCustomerDialogFor('grower')"
+        >
+          <i class="fa-solid fa-plus"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Order Status -->
+    <div class="field-block">
+      <label class="field-label">Order Status</label>
+
+      <span class="status-pill">
+        STATUS: {{ order.orderStatus.name || "Unknown" }}
+      </span>
+
+      <app-order-status-change
+        [orderId]="orderId"
+        (statusUpdated)="reloadOrder()"
+      ></app-order-status-change>
+    </div>
+
+    <!-- Payment Terms -->
+    <div class="field-block">
+      <label class="field-label">Terms</label>
+      <div class="input-wrap">
+        <select
+          [(ngModel)]="orderData.paymentTerms"
+          name="termsValue"
+          class="styled-input"
+        >
+          <option [ngValue]="''" disabled>Select terms</option>
+          <option value="NET7">NET7</option>
+          <option value="NET10">NET10</option>
+          <option value="NET21">NET21</option>
+          <option value="NET31">NET31</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHIP DATES -->
+
+  <div class="order-row-3">
+    <div class="form-group">
+      <label>Ship Date</label>
+
+      <input
+        type="datetime-local"
+        [(ngModel)]="orderData.shipDate"
+        name="shipDate"
+        class="form-control"
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Planned Ship Date (Loading Date)</label>
+
+      <input
+        type="datetime-local"
+        [ngModel]="orderData.plannedShipDate"
+        (ngModelChange)="onPlannedShipDateChange($event)"
+        name="plannedShipDate"
+        class="form-control"
+      />
+    </div>
+
+    <div class="form-group">
+      <label> Actual Ship Date </label>
+
+      <input
+        type="datetime-local"
+        [(ngModel)]="actualShipDateUI"
+        name="actualShipDate"
+        class="form-control"
+      />
+    </div>
+  </div>
+
+  <!-- DELIVERY DATES -->
+
+  <div class="order-row-3">
+    <div class="form-group">
+      <label>Planned Delivery Date</label>
+
+      <input
+        type="datetime-local"
+        [ngModel]="orderData.plannedDeliveryDate"
+        (ngModelChange)="onPlannedDeliveryDateChange($event)"
+        name="plannedDeliveryDate"
+        class="form-control"
+      />
+    </div>
+
+    <div class="form-group">
+      <label> Actual Delivery Date </label>
+
+      <input
+        type="datetime-local"
+        [(ngModel)]="actualDeliveryDateUI"
+        name="actualDeliveryDate"
+        class="form-control"
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Customer PO Number (Optional)</label>
+
+      <input
+        [(ngModel)]="orderData.customerPONumber"
+        name="customerPoNumber"
+        class="form-control"
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Shipper PO Number (Optional)</label>
+
+      <input
+        [(ngModel)]="orderData.shipperPONumber"
+        name="shipperPoNumber"
+        class="form-control"
+      />
+    </div>
+  </div>
+
+  <!-- ORDER SHARING -->
+
+  <h3 class="section-header">Order Sharing</h3>
+
+  <app-order-sharing
+    [initialUserIds]="existingShareUserIds"
+    (usersChanged)="onSharedUsersChanged($event)"
+  ></app-order-sharing>
+
+  <!-- PRODUCTS -->
+
+  <h3 class="section-header">Commodities - Order Products</h3>
+
+  <div class="products-section">
+    <label>Select Products</label>
+
+    <app-commodities-handler [editMode]="true"></app-commodities-handler>
+  </div>
+
+  <!-- PICKUP / DELIVERY -->
+
+  <h3 class="section-header">Notes</h3>
+
+  <app-order-notes mode="edit" [orderId]="orderId"></app-order-notes>
+
+  <h3
+    class="section-header collapsible"
+    (click)="showPickUpDelivery = !showPickUpDelivery"
+  >
+    <span>Pickup & Delivery (Optional)</span>
+
+    <i
+      class="fa-solid"
+      [ngClass]="showPickUpDelivery ? 'fa-chevron-up' : 'fa-chevron-down'"
+    ></i>
+  </h3>
+
+  <div class="pickup-delivery-grid" *ngIf="showPickUpDelivery">
+    <div class="form-block">
+      <label>Select Pickup</label>
+
+      <app-pick-up-selector
+        (pickUpSelected)="orderData.pickUpId = $event"
+      ></app-pick-up-selector>
+    </div>
+
+    <div class="form-block">
+      <label>Select Delivery</label>
+
+      <app-delivery-selector
+        (deliverySelected)="orderData.deliveryId = $event"
+      ></app-delivery-selector>
+    </div>
+  </div>
+
+  <!-- CARRIER -->
+
+  <h3 class="section-header">Carrier (Optional)</h3>
+
+  <div class="carrier-transport-row">
+    <div class="carrier-block">
+      <label class="field-label">Select Carrier</label>
+
+      <div class="input-row">
+        <app-carrier-dropdown
+          [value]="orderData.carrierId ?? null"
+          (valueChange)="onCarrierSelected($event)"
+        ></app-carrier-dropdown>
+
+        <button
+          type="button"
+          class="btn-small"
+          (click)="openCreateCarrierDialog()"
+        >
+          <i class="fa-solid fa-plus"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="transport-block">
+      <label class="field-label">Select Transportation (Optional)</label>
+
+      <app-transportation-handler
+        [carrierId]="orderData.carrierId ?? null"
+        [carrierName]="selectedCarrier?.name"
+        [carrierEmail]="selectedCarrierMainEmail"
+        [transportation]="transportationData"
+        (transportationChange)="transportationData = $event"
+      ></app-transportation-handler>
+    </div>
+  </div>
+
+  <!-- LOCATIONS -->
+
+  <h3
+    class="section-header collapsible"
+    (click)="showLocations = !showLocations"
+  >
+    <span>Locations (Optional)</span>
+
+    <i
+      class="fa-solid"
+      [ngClass]="showLocations ? 'fa-chevron-up' : 'fa-chevron-down'"
+    ></i>
+  </h3>
+
+  <div class="location-grid" *ngIf="showLocations">
+    <div class="location-block">
+      <label class="field-label">Origin (Optional)</label>
+
+      <app-location-info-selector
+        (locationInfoSelected)="handleOriginSelected($event)"
+      >
+      </app-location-info-selector>
+    </div>
+
+    <div class="location-block">
+      <label class="field-label">Destination (Optional)</label>
+
+      <app-location-info-selector
+        (locationInfoSelected)="handleDestinationSelected($event)"
+      >
+      </app-location-info-selector>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+
+  <div class="order-footer">
+    <div class="footer-left">
+      <strong>Total:</strong>
+      {{ orderTotalCost | currency }}
+    </div>
+
+    <div class="footer-right">
+      <span
+        *ngIf="!canAffordOrder && orderTotalCost > 0"
+        class="footer-warning"
+      >
+        {{ affordabilityMessage || "Insufficient customer credit" }}
+      </span>
+
+      <div *ngIf="validationErrors.length" class="order-errors">
+        <div *ngFor="let e of validationErrors" class="order-error">
+          {{ e }}
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="create-order-btn"
+        (click)="handleSubmit()"
+        [disabled]="isSubmitting || !canAffordOrder"
+      >
+        <i class="fa-solid fa-save" *ngIf="!isSubmitting"></i>
+        <i class="fa-solid fa-spinner fa-spin" *ngIf="isSubmitting"></i>
+
+        {{ isSubmitting ? "Saving..." : "Save Changes" }}
+      </button>
+    </div>
+  </div>
+</form>

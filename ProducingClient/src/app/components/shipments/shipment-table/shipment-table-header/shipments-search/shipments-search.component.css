@@ -1,0 +1,15 @@
+ input[type="text"] {
+    width: 40%;
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    min-width: 350px; 
+}
+i {
+    padding: 10px 20px;
+    color: #ff6b6b;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: -50px;
+}

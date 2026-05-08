@@ -1,0 +1,115 @@
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  height: 100%;
+}
+
+.card-header {
+  margin-bottom: 14px;
+}
+
+.card-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #6b7280;
+  letter-spacing: 0.05em;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.participant {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.role-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #6b7280;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.role-label i {
+  font-size: 10px;
+}
+
+.participant-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.divider {
+  border-top: 1px solid #e5e7eb;
+  margin: 14px 0;
+}
+
+.route-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.route-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.route-box.right {
+  text-align: right;
+}
+
+.route-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.route-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: #111827;
+}
+
+.route-arrow {
+  font-size: 18px;
+  color: #9ca3af;
+  flex-shrink: 0;
+}
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.label {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.value {
+  font-size: 13px;
+  font-weight: 500;
+  color: #111827;
+}

@@ -1,0 +1,37 @@
+<div class="popup-form">
+    <h3>Create Appointment</h3>
+
+    <div class="form-row">
+        <label>Confirmation Number:</label>
+        <input [(ngModel)]="newAppointment.confirmationNumber" required />
+    </div>
+
+    <div class="form-row">
+        <label>Start Date:</label>
+        <input type="datetime-local" [(ngModel)]="newAppointment.startDate" required />
+    </div>
+
+    <div class="form-row">
+        <label>End Date:</label>
+        <input type="datetime-local" [(ngModel)]="newAppointment.endDate" required />
+    </div>
+
+    <div class="form-row">
+        <label>Time Zone:</label>
+        <input [(ngModel)]="newAppointment.timeZone" required />
+    </div>
+
+    <div class="form-row">
+        <label>Include Time?</label>
+        <input type="checkbox" [(ngModel)]="newAppointment.hasTime" />
+    </div>
+
+    <!-- Appointment Attribute Selector -->
+    <!-- <app-appointment-attribute-handler (attributeSelected)="selectedAttributeId = $event">
+    </app-appointment-attribute-handler> -->
+
+    <button type="button" class="submit-btn" (click)="createAppointment()">
+        <i class="fa-solid fa-check"></i> Create Appointment
+    </button>
+    <button type="button" class="cancel-btn" (click)="cancel()">❌ Cancel</button>
+</div>

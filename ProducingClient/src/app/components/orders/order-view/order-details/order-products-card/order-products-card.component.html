@@ -1,0 +1,84 @@
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">Order Lines</span>
+    <span class="line-count"
+      >{{ products.length }} line{{ products.length !== 1 ? "s" : "" }}</span
+    >
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th class="num">Qty</th>
+          <th>Unit</th>
+          <th>UOM</th>
+          <th class="num">Pallets</th>
+          <th class="num">Cost</th>
+          <th class="num">Price</th>
+          <th class="num">Line Total</th>
+          <th>Pickup #</th>
+          <th>Shipper/Vendor</th>
+          <th>Label</th>
+          <th class="center">Organic</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of products">
+          <td class="product-name">{{ p.product?.name || "—" }}</td>
+          <td class="num">{{ p.orderedQuantity }}</td>
+          <td>{{ p.quantityUnit || "—" }}</td>
+          <td>{{ p.uom || "—" }}</td>
+          <td class="num">{{ p.pallets ?? "—" }}</td>
+          <td class="num money muted">
+            {{ p.cost | currency: "USD" : "symbol" : "1.2-2" }}
+          </td>
+          <td class="num money">
+            {{ p.price | currency: "USD" : "symbol" : "1.2-2" }}
+          </td>
+          <td class="num money strong">
+            {{
+              p.price * p.orderedQuantity | currency: "USD" : "symbol" : "1.2-2"
+            }}
+          </td>
+          <td class="subtle">{{ p.pickupNumber || "—" }}</td>
+          <td class="subtle">{{ p.shipperVendorCustomer?.name || "—" }}</td>
+          <td class="subtle">{{ p.label || "—" }}</td>
+          <td class="center">
+            <span
+              *ngIf="p.requiresOrganicCertification"
+              class="badge organic"
+              [class.verified]="p.organicCertificationVerified"
+              [title]="
+                p.organicCertificationVerified
+                  ? 'Certified Organic'
+                  : 'Organic Required — Not Verified'
+              "
+            >
+              ORG
+            </span>
+            <span *ngIf="p.conventional" class="badge conv" title="Conventional"
+              >CONV</span
+            >
+          </td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="5" class="foot-label">Totals</td>
+          <td class="num money muted">
+            {{ totalCostCalc | currency: "USD" : "symbol" : "1.2-2" }}
+          </td>
+          <td class="num money">
+            {{ totalPrice | currency: "USD" : "symbol" : "1.2-2" }}
+          </td>
+          <td class="num money strong">
+            {{ totalCost ?? totalPrice | currency: "USD" : "symbol" : "1.2-2" }}
+          </td>
+          <td colspan="4"></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>

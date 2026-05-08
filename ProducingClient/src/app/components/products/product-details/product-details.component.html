@@ -1,0 +1,115 @@
+<div class="details-stack" *ngIf="product">
+  <div class="section-card">
+    <div class="section-header section-toggle" (click)="toggleSection('overview')">
+      <span><i class="fa-solid fa-box-open"></i> Overview</span>
+      <i class="fa-solid" [class.fa-chevron-up]="sections.overview" [class.fa-chevron-down]="!sections.overview"></i>
+    </div>
+
+    <div class="section-body" *ngIf="sections.overview">
+      <div class="overview-grid">
+        <div class="info-box">
+          <span class="meta-label">Product ID</span>
+          <span class="meta-value">#{{ product.productId }}</span>
+        </div>
+        <div class="info-box">
+          <span class="meta-label">Custom ID</span>
+          <span class="meta-value">{{ getDisplayValue(product.customId) }}</span>
+        </div>
+        <div class="info-box">
+          <span class="meta-label">Category</span>
+          <span class="meta-value">{{ getDisplayValue(product.category?.name) }}</span>
+        </div>
+        <div class="info-box">
+          <span class="meta-label">Country</span>
+          <span class="meta-value">{{ getDisplayValue(product.country?.countryName) }}</span>
+        </div>
+        <div class="info-box">
+          <span class="meta-label">Status</span>
+          <span class="meta-value">{{ getDisplayValue(product.productStatus?.statusName) }}</span>
+        </div>
+        <div class="info-box">
+          <span class="meta-label">Status Notes</span>
+          <span class="meta-value">{{ getDisplayValue(product.productStatus?.notes) }}</span>
+        </div>
+        <div class="info-box">
+          <span class="meta-label">Catch Weight Type</span>
+          <span class="meta-value">{{ getDisplayValue(product.catchWeightType) }}</span>
+        </div>
+        <div class="info-box">
+          <span class="meta-label">Weight</span>
+          <span class="meta-value">{{ getWeightLabel() }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header section-toggle" (click)="toggleSection('description')">
+      <span><i class="fa-solid fa-file-lines"></i> Description</span>
+      <i class="fa-solid" [class.fa-chevron-up]="sections.description" [class.fa-chevron-down]="!sections.description"></i>
+    </div>
+
+    <div class="section-body" *ngIf="sections.description">
+      <div class="description-box">
+        <span class="meta-label">Description</span>
+        <span class="meta-value">{{ getDisplayValue(product.description) }}</span>
+      </div>
+      <div class="description-box">
+        <span class="meta-label">Notes</span>
+        <span class="meta-value">{{ getDisplayValue(product.note) }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header section-toggle" (click)="toggleSection('certifications')">
+      <span><i class="fa-solid fa-certificate"></i> Certifications</span>
+      <i class="fa-solid" [class.fa-chevron-up]="sections.certifications" [class.fa-chevron-down]="!sections.certifications"></i>
+    </div>
+
+    <div class="section-body" *ngIf="sections.certifications">
+      <div class="overview-grid">
+        <div class="info-box">
+          <span class="meta-label">Organic Certified</span>
+          <span class="meta-value">{{ getDisplayValue(product.isOrganicCertified) }}</span>
+        </div>
+        <div class="info-box">
+          <span class="meta-label">Verification Complete</span>
+          <span class="meta-value">{{ getDisplayValue(product.organicCertificationVerified) }}</span>
+        </div>
+        <div class="info-box">
+          <span class="meta-label">Conventional</span>
+          <span class="meta-value">{{ getDisplayValue(product.conventional) }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header section-toggle" (click)="toggleSection('audit')">
+      <span><i class="fa-solid fa-id-card"></i> Audit Trail</span>
+      <i class="fa-solid" [class.fa-chevron-up]="sections.audit" [class.fa-chevron-down]="!sections.audit"></i>
+    </div>
+
+    <div class="section-body" *ngIf="sections.audit">
+      <div class="overview-grid">
+        <div class="info-box">
+          <span class="meta-label">Created By</span>
+          <span class="meta-value">{{ fullUserName(product.createdBy, product.createdById) }}</span>
+        </div>
+        <div class="info-box">
+          <span class="meta-label">Created Date</span>
+          <span class="meta-value">{{ formatDate(product.createdDate) }}</span>
+        </div>
+        <div class="info-box">
+          <span class="meta-label">Updated By</span>
+          <span class="meta-value">{{ fullUserName(product.updatedBy, product.updatedById) }}</span>
+        </div>
+        <div class="info-box">
+          <span class="meta-label">Last Updated</span>
+          <span class="meta-value">{{ formatDate(product.lastUpdatedOn) }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

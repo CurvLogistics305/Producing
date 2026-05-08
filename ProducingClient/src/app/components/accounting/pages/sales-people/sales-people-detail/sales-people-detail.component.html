@@ -1,0 +1,108 @@
+<div class="sp-page">
+
+  <!-- Profile Header -->
+  <div class="sp-header" *ngIf="userLoading">
+    <mat-spinner diameter="32"></mat-spinner>
+  </div>
+
+  <div class="sp-header" *ngIf="!userLoading && user">
+    <div class="sp-avatar">
+      <img *ngIf="user.avatarUrl" [src]="user.avatarUrl" alt="avatar" class="avatar-img" />
+      <div *ngIf="!user.avatarUrl" class="avatar-initials">
+        {{ user.firstName[0] }}{{ user.lastName[0] }}
+      </div>
+    </div>
+
+    <div class="sp-identity">
+      <h1 class="sp-name">{{ user.firstName }} {{ user.lastName }}</h1>
+      <span *ngIf="user.title" class="sp-title">{{ user.title }}</span>
+      <span class="sp-status-pill" [class.active]="user.isActive" [class.inactive]="!user.isActive">
+        {{ user.isActive ? 'Active' : 'Inactive' }}
+      </span>
+    </div>
+
+    <div class="sp-kpi-pills">
+      <div class="sp-kpi-pill">
+        <span class="sp-kpi-pill-label">Total Orders</span>
+        <span class="sp-kpi-pill-value">{{ summary?.totalOrderCount ?? '—' }}</span>
+      </div>
+      <div class="sp-kpi-pill">
+        <span class="sp-kpi-pill-label">Posted Orders</span>
+        <span class="sp-kpi-pill-value">{{ summary?.postedOrderCount ?? '—' }}</span>
+      </div>
+      <div class="sp-kpi-pill">
+        <span class="sp-kpi-pill-label">Shared Orders</span>
+        <span class="sp-kpi-pill-value">{{ summary?.sharedOrderCount ?? '—' }}</span>
+      </div>
+      <div class="sp-kpi-pill" *ngIf="user.commissionRate != null">
+        <span class="sp-kpi-pill-label">Commission Rate</span>
+        <span class="sp-kpi-pill-value">{{ user.commissionRate }}%</span>
+      </div>
+    </div>
+
+    <div class="sp-editor-trigger">
+      <app-commission-editor [user]="user"></app-commission-editor>
+    </div>
+  </div>
+
+  <!-- Period Filter Bar -->
+  <div class="filter-bar">
+    <div class="date-inputs">
+      <label>From</label>
+      <input type="date" class="date-input" [(ngModel)]="dateFrom" />
+      <label>To</label>
+      <input type="date" class="date-input" [(ngModel)]="dateTo" />
+      <button mat-stroked-button (click)="applyDates()">Apply</button>
+    </div>
+    <div class="preset-group">
+      <button mat-stroked-button class="preset-btn" (click)="setThisMonth()">This Month</button>
+      <button mat-stroked-button class="preset-btn" (click)="setLastMonth()">Last Month</button>
+      <button mat-stroked-button class="preset-btn" (click)="setThisQuarter()">This Quarter</button>
+      <button mat-stroked-button class="preset-btn" (click)="setLastQuarter()">Last Quarter</button>
+      <button mat-stroked-button class="preset-btn" (click)="setThisYear()">This Year</button>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <mat-tab-group animationDuration="0ms">
+
+    <mat-tab label="Performance">
+      <div class="tab-content">
+        <app-sp-summary [summary]="summary" [loading]="summaryLoading"></app-sp-summary>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Orders Created">
+      <div class="tab-content">
+        <app-sp-orders-table
+          [userId]="userId"
+          scope="created"
+          [dateFrom]="dateFrom"
+          [dateTo]="dateTo">
+        </app-sp-orders-table>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Shared Orders">
+      <div class="tab-content">
+        <app-sp-orders-table
+          [userId]="userId"
+          scope="shared"
+          [dateFrom]="dateFrom"
+          [dateTo]="dateTo">
+        </app-sp-orders-table>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Customers">
+      <div class="tab-content">
+        <app-sp-customers-table
+          [rows]="summary?.topCustomers ?? []"
+          [loading]="summaryLoading">
+        </app-sp-customers-table>
+      </div>
+    </mat-tab>
+
+  </mat-tab-group>
+
+</div>

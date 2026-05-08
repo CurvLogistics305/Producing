@@ -1,0 +1,23 @@
+/* .sidebar-menu {
+    flex: 1 0 auto;
+}
+
+.sidebar-menu-scroll {
+    position: relative;
+    --scrollbar-space: 0.25rem;
+}
+
+.menu {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+} */
+.menu-container {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}

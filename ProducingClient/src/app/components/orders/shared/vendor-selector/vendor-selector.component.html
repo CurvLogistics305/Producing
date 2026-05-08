@@ -1,0 +1,9 @@
+<!-- vendor-selector.component.html -->
+<div class="vendor-selector">
+    <select [(ngModel)]="selectedVendorId" (change)="selectVendor()">
+        <option [value]="null">Select Vendor</option>
+        <option *ngFor="let vendor of vendors" [value]="vendor.vendorId">
+            {{ vendor.name }}
+        </option>
+    </select>
+</div>

@@ -1,0 +1,37 @@
+.timeline-line .timeline {
+  display: block;
+  content: " ";
+  justify-content: center;
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  top: 38px;
+  bottom: 0;
+  transform: translate(50%);
+  border-left-width: 1px;
+  border-left-style: solid;
+  border-left-color: #dbdfe9;
+  width: 38px;
+  margin-top: 0.35rem;
+  margin-bottom: 0.35rem;
+}
+.timeline-icon {
+  z-index: 1;
+  flex-shrink: 0;
+  margin-right: 1rem;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #dbdfe9;
+  border-radius: 50%;
+}
+.timeline.timeline-border-dashed .timeline-line {
+  border-left-style: dashed !important;
+}
+.timeline .timeline-content {
+  width: 100%;
+  overflow: auto;
+}

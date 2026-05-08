@@ -1,0 +1,217 @@
+<table
+  class="min-w-full table-auto border-collapse text-sm text-left bg-white text-gray-700"
+>
+  <thead class="bg-gray-100 text-xs uppercase text-gray-500">
+    <tr>
+      <th class="p-3">
+        <label class="ios-checkbox red">
+          <input
+            type="checkbox"
+            [(ngModel)]="allSelected"
+            (ngModelChange)="toggleAllSelection()"
+            [indeterminate]="isIndeterminate"
+          />
+          <div class="checkbox-wrapper">
+            <div class="checkbox-bg"></div>
+            <svg class="checkbox-icon" viewBox="0 0 24 24" fill="none">
+              <path
+                class="check-path"
+                d="M4 12L10 18L20 6"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+        </label>
+      </th>
+      <th
+        class="p-3 select-none whitespace-nowrap transition-colors"
+        *ngFor="let col of columns"
+        (click)="onHeaderClick(col.field, !!col.sortable)"
+        [ngClass]="{
+          'cursor-pointer hover:bg-gray-200': col.sortable,
+          'cursor-default': !col.sortable
+        }"
+      >
+        <span class="inline-flex items-center gap-1">
+          <span
+            [class.text-blue-600]="col.sortable && sortField === col.field"
+            [class.font-semibold]="col.sortable && sortField === col.field">
+            {{ col.label }}
+          </span>
+          <span *ngIf="col.sortable" class="text-xs leading-none ml-0.5">
+            <span *ngIf="sortField === col.field" class="text-blue-500">
+              {{ sortDirection === 'asc' ? '↑' : '↓' }}
+            </span>
+            <span *ngIf="sortField !== col.field" class="text-gray-300">↕</span>
+          </span>
+        </span>
+      </th>
+      <th *ngIf="enableRowExpansion" class="w-8"></th>
+    </tr>
+  </thead>
+
+  <tbody class="divide-y divide-gray-200">
+    <ng-container *ngFor="let row of data; trackBy: trackByRow">
+      <!-- ================= MAIN ROW ================= -->
+      <tr class="hover:bg-gray-50">
+        <!-- Checkbox -->
+        <td class="p-3">
+          <label class="ios-checkbox red">
+            <input
+              type="checkbox"
+              [(ngModel)]="row.selected"
+              (ngModelChange)="toggleRowSelection(row)"
+            />
+            <div class="checkbox-wrapper">
+              <div class="checkbox-bg"></div>
+              <svg class="checkbox-icon" viewBox="0 0 24 24">
+                <path class="check-path" d="M4 12L10 18L20 6" />
+              </svg>
+            </div>
+          </label>
+        </td>
+
+        <!-- Columns -->
+        <td *ngFor="let col of columns" class="p-3">
+          <ng-container [ngSwitch]="col.field">
+            <!-- ACTIONS (unchanged) -->
+            <ng-container *ngSwitchCase="'actions'">
+              <div class="flex items-center space-x-2">
+                <button
+                  *ngIf="actions.view !== false"
+                  (click)="viewClicked.emit(row); $event.stopPropagation()"
+                >
+                  <i class="fas fa-eye"></i>
+                </button>
+
+                <button
+                  *ngIf="actions.print"
+                  style="display:none"
+                  (click)="printClicked.emit(row); $event.stopPropagation()"
+                >
+                  <i class="fas fa-print"></i>
+                </button>
+
+                <button
+                  *ngIf="actions.email"
+                  (click)="emailClicked.emit(row); $event.stopPropagation()"
+                  title="Send by email"
+                >
+                  <i class="fas fa-envelope"></i>
+                </button>
+
+                <button
+                  *ngIf="actions.edit !== false"
+                  (click)="editClicked.emit(row); $event.stopPropagation()"
+                >
+                  <i class="fas fa-edit"></i>
+                </button>
+
+                <button
+                  *ngIf="actions.builder"
+                  (click)="builderClicked.emit(row); $event.stopPropagation()"
+                >
+                  <i class="fas fa-code"></i>
+                </button>
+
+                <button
+                  *ngIf="actions.delete"
+                  (click)="deleteClicked.emit(row); $event.stopPropagation()"
+                >
+                  <i class="fas fa-trash text-red-600"></i>
+                </button>
+              </div>
+            </ng-container>
+
+            <!-- DEFAULT CELL -->
+            <ng-container *ngSwitchDefault>
+              <ng-container *ngIf="col.isLink; else normalCell">
+                <span
+                  class="text-blue-600 hover:underline cursor-pointer"
+                  (click)="viewClicked.emit(row); $event.stopPropagation()"
+                >
+                  {{ col.accessor?.(row) ?? row[col.field] }}
+                </span>
+              </ng-container>
+
+              <ng-template #normalCell>
+                <ng-container *ngIf="col.accessor; else plain">
+                  {{ col.accessor(row) }}
+                </ng-container>
+                <ng-template #plain>
+                  {{ row[col.field] }}
+                </ng-template>
+              </ng-template>
+            </ng-container>
+          </ng-container>
+        </td>
+
+        <!-- EXPAND BUTTON -->
+        <!-- *ngIf="getChildren(row).length > 0"              (click)="
+              toggleRowExpansion(row, trackById(0, row));
+              $event.stopPropagation()
+            "-->
+        <td *ngIf="enableRowExpansion" class="text-center p-3">
+          <span
+            *ngIf="hasChildren(row)"
+            class="cursor-pointer"
+            (click)="toggleRowExpansion(row, getRowId(row))"
+          >
+            <i
+              class="fas"
+              [ngClass]="
+                expandedRows.has(getRowId(row))
+                  ? 'fa-chevron-down'
+                  : 'fa-chevron-right'
+              "
+            ></i>
+          </span>
+        </td>
+      </tr>
+
+      <!-- ================= CHILD ROW ================= -->
+      <tr
+        *ngIf="enableRowExpansion && expandedRows.has(getRowId(row))"
+        class="child-row bg-gray-50"
+      >
+        <td [attr.colspan]="columns.length + 2">
+          <div class="pl-10 py-2 space-y-2">
+            <!-- CHILD LIST -->
+            <div
+              *ngFor="let child of getChildren(row)"
+              class="flex items-center justify-between bg-white px-3 py-2 rounded shadow-sm hover:bg-gray-100 cursor-pointer"
+              (click)="childRowConfig?.onChildClick?.(child, row)"
+            >
+              <div class="flex items-center gap-2 min-w-0">
+                <i class="fas fa-file text-gray-400"></i>
+
+                <span class="truncate font-medium text-gray-800">
+                  {{
+                    childRowConfig?.titleAccessor
+                      ? childRowConfig?.titleAccessor?.(child)
+                      : child?.fileName || child?.title || "Item"
+                  }}
+                </span>
+              </div>
+
+              <i class="fas fa-eye text-gray-400"></i>
+            </div>
+          </div>
+        </td>
+      </tr>
+    </ng-container>
+
+    <!-- EMPTY STATE -->
+    <tr *ngIf="!data.length">
+      <td
+        [attr.colspan]="columns.length + 2"
+        class="text-center text-sm text-gray-400 py-4"
+      >
+        No data available
+      </td>
+    </tr>
+  </tbody>
+</table>

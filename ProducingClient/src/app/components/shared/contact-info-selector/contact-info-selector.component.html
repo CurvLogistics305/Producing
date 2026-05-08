@@ -1,0 +1,31 @@
+<div class="contact-info-selector">
+    <!-- Selected Contact Info Display -->
+    <div class="selected-contact-info" *ngIf="selectedContactInfo">
+        <span>{{ selectedContactInfo.name }} ({{ selectedContactInfo.title }})</span>
+        <button type="button" class="remove-btn" (click)="clearSelection()">X</button>
+    </div>
+
+    <!-- Searchable Dropdown -->
+    <div class="dropdown-container" *ngIf="!selectedContactInfo">
+        <div class="dropdown-header" (click)="toggleDropdown()">
+            <input type="text" placeholder="Search contact info..." [(ngModel)]="searchQuery" (input)="onSearch()"
+                [readonly]="!dropdownOpen" class="search-input" />
+            <i class="fa-solid fa-chevron-down dropdown-icon"></i>
+        </div>
+
+        <!-- Dropdown List (Only Visible When Open) -->
+        <ul *ngIf="dropdownOpen && filteredContactInfos.length > 0" class="dropdown-list">
+            <li *ngFor="let contactInfo of filteredContactInfos" (click)="onSelect(contactInfo)">
+                <span>{{ contactInfo.name }} ({{ contactInfo.title }})</span>
+            </li>
+        </ul>
+
+        <p *ngIf="dropdownOpen && filteredContactInfos.length === 0" class="no-contacts">No contacts found.</p>
+    </div>
+
+    <!-- Create New Link -->
+    <div class="create-link">
+        <span>Don't see your contact info?</span>
+        <a (click)="openContactInfoManager()">Create It</a>
+    </div>
+</div>

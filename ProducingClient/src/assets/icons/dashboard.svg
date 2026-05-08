@@ -1,0 +1,13 @@
+<svg id="General" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px">
+  <defs>
+    <style>
+      .cls-1 { opacity: 0.8; }
+    </style>
+  </defs>
+  <g id="dashboard">
+    <rect x="2" y="2" width="9" height="9" rx="1" fill="#ff6b6b"/> <!-- White fill -->
+    <rect x="13" y="2" width="9" height="9" rx="1" fill="#f8f8f8" class="cls-1"/> <!-- White fill with opacity -->
+    <rect x="2" y="13" width="9" height="9" rx="1" fill="#f8f8f8" class="cls-1"/> <!-- White fill with opacity -->
+    <rect x="13" y="13" width="9" height="9" rx="1" fill="#f8f8f8" class="cls-1"/> <!-- White fill with opacity -->
+  </g>
+</svg>

@@ -1,0 +1,429 @@
+<!-- =========================
+     VIEW MODE (read-only)
+     ========================= -->
+<div *ngIf="!loading && !editing && creditApp" class="credit-details">
+  <!-- ===== HEADER ===== -->
+  <div class="card header-box">
+    <div class="flex flex-col gap-2">
+      <div class="flex items-center gap-3">
+        <h2 class="text-xl font-bold text-gray-900">
+          Credit Application #{{ creditApp.customerCreditApplicationId }}
+        </h2>
+        <app-customer-credit-status-badge
+          [statusId]="creditApp.customerCreditStatusId!"
+          [statusList]="statusList"
+          [updatedOn]="creditApp.lastUpdatedOn"
+        ></app-customer-credit-status-badge>
+      </div>
+
+      <div class="flex items-center gap-2 text-sm text-gray-600">
+        <i class="fa fa-user text-gray-400 text-xs"></i>
+        <span class="font-medium text-gray-500">Customer:</span>
+        <span class="text-gray-800 font-semibold">{{
+          creditApp.customer?.name ?? "No customer linked"
+        }}</span>
+      </div>
+
+      <div class="flex gap-4 text-xs text-gray-400 mt-1">
+        <span
+          ><strong class="text-gray-500">Created:</strong>
+          {{ creditApp.createdDate | date: "short" }}</span
+        >
+        <span
+          ><strong class="text-gray-500">Updated:</strong>
+          {{ creditApp.lastUpdatedOn | date: "short" }}</span
+        >
+      </div>
+    </div>
+
+    <div class="header-actions flex gap-2 items-start">
+        <button
+          class="primary-header-btn inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-colors shadow-sm"
+          (click)="enableEdit()"
+        >
+          <i class="fa-solid fa-pen text-xs"></i>
+          <span class="primary-header-label">Edit Application</span>
+        </button>
+        <button
+          class="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-lg border border-gray-200 bg-white text-gray-700 hover:bg-gray-50 transition-colors"
+          (click)="generateCreditApplication()"
+        >
+          <i class="fa-solid fa-file-lines text-gray-400 text-xs"></i> Generate
+          Credit App PDF
+        </button>
+        <button
+          class="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-lg border border-gray-200 bg-white text-gray-700 hover:bg-gray-50 transition-colors"
+          (click)="generateAch()"
+        >
+          <i class="fa-solid fa-credit-card text-gray-400 text-xs"></i> Generate
+          ACH PDF
+        </button>
+    </div>
+  </div>
+
+  <!-- ===== BUSINESS INFORMATION ===== -->
+  <div class="card">
+    <div class="section-header">
+      <i class="fa fa-building mr-2 text-blue-500"></i> Business Information
+    </div>
+    <div class="info-grid">
+      <div class="flex flex-col gap-0.5">
+        <label>Company</label
+        ><span>{{ creditApp.companyName || "Not provided" }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>Address</label
+        ><span>{{ creditApp.businessAddress || "Not provided" }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>City</label><span>{{ creditApp.city || "Not provided" }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>State</label><span>{{ creditApp.state || "Not provided" }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>Zip</label><span>{{ creditApp.zipCode || "Not provided" }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>Phone</label
+        ><span>{{ creditApp.phoneNumber || "Not provided" }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>Fax</label
+        ><span>{{ creditApp.faxNumber || "Not provided" }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>EIN</label><span>{{ creditApp.ein || "Not provided" }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>Est. Monthly Purchases</label
+        ><span>{{ creditApp.estimatedMonthlyPurchases | number }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>Credit Requested</label
+        ><span>{{ creditApp.creditAmountRequested | number }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>AP Contact</label
+        ><span>{{ creditApp.accountsPayableContact || "Not provided" }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>Invoice Email</label
+        ><span>{{ creditApp.invoiceEmail || "Not provided" }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== OWNERS ===== -->
+  <div class="card">
+    <div class="section-header">
+      <i class="fa fa-users mr-2 text-blue-500"></i> Owners &amp; Officers
+    </div>
+    <div class="info-grid">
+      <div class="flex flex-col gap-0.5">
+        <label>Owner</label
+        ><span>{{ creditApp.ownerName || "Not provided" }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>Partner 1</label
+        ><span>{{ creditApp.partner1Name || "Not provided" }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>Partner 2</label
+        ><span>{{ creditApp.partner2Name || "Not provided" }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>President</label
+        ><span>{{ creditApp.president || "Not provided" }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>Vice President</label
+        ><span>{{ creditApp.vicePresident || "Not provided" }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>Controller</label
+        ><span>{{ creditApp.controller || "Not provided" }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>A/P Supervisor</label
+        ><span>{{ creditApp.apSupervisor || "Not provided" }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== BANK REFERENCE ===== -->
+  <div class="card">
+    <div class="section-header">
+      <i class="fa fa-landmark mr-2 text-blue-500"></i> Bank Reference
+    </div>
+    <div class="info-grid">
+      <div class="flex flex-col gap-0.5">
+        <label>Bank</label
+        ><span>{{ creditApp.bankName || "Not provided" }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>Address</label
+        ><span>{{ creditApp.bankAddress || "Not provided" }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>City</label
+        ><span>{{ creditApp.bankCity || "Not provided" }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>State</label
+        ><span>{{ creditApp.bankState || "Not provided" }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>Phone</label
+        ><span>{{ creditApp.bankPhone || "Not provided" }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>Contact Person</label
+        ><span>{{ creditApp.bankContactPerson || "Not provided" }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>Account #</label
+        ><span>{{ creditApp.bankAccountNumber || "Not provided" }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SUPPLIER REFERENCES ===== -->
+  <div class="card">
+    <div class="section-header">
+      <i class="fa fa-box mr-2 text-blue-500"></i> Supplier References
+    </div>
+
+    <app-credit-supplier-list
+      [suppliers]="creditApp.supplierReferences"
+    ></app-credit-supplier-list>
+
+    <div *ngIf="creditApp.supplierReferences.length === 0" class="empty-hint">
+      No suppliers added yet.
+    </div>
+  </div>
+
+  <!-- ===== TERMS ===== -->
+  <div class="card">
+    <div class="section-header">
+      <i class="fa fa-signature mr-2 text-blue-500"></i> Terms &amp;
+      Authorization
+    </div>
+    <div class="info-grid">
+      <div class="flex flex-col gap-0.5">
+        <label>Authorized Name</label
+        ><span>{{ creditApp.authorizedName || "Not provided" }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>Title</label
+        ><span>{{ creditApp.authorizedTitle || "Not provided" }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>Signature</label
+        ><span>{{ creditApp.authorizedSignature || "Not provided" }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>Agreed to Terms</label>
+        <span>
+          <span
+            *ngIf="creditApp.agreedToTerms"
+            class="inline-flex items-center gap-1 text-green-700 font-semibold"
+          >
+            <i class="fa fa-check-circle text-green-500 text-xs"></i> Yes
+          </span>
+          <span
+            *ngIf="!creditApp.agreedToTerms"
+            class="inline-flex items-center gap-1 text-gray-400"
+          >
+            <i class="fa fa-times-circle text-gray-300 text-xs"></i> No
+          </span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ACH DETAILS ===== -->
+  <div class="card">
+    <div class="section-header">
+      <i class="fa fa-money-bill-transfer mr-2 text-blue-500"></i> ACH Details
+    </div>
+    <div class="info-grid">
+      <div class="flex flex-col gap-0.5">
+        <label>ACH Enabled</label>
+        <span>
+          <span
+            *ngIf="creditApp.achEnabled"
+            class="inline-flex items-center gap-1 text-green-700 font-semibold"
+          >
+            <i class="fa fa-check-circle text-green-500 text-xs"></i> Yes
+          </span>
+          <span
+            *ngIf="!creditApp.achEnabled"
+            class="inline-flex items-center gap-1 text-gray-400"
+          >
+            <i class="fa fa-times-circle text-gray-300 text-xs"></i> No
+          </span>
+        </span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>Contact</label
+        ><span>{{ creditApp.achContactName || "Not provided" }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>Phone</label
+        ><span>{{ creditApp.achContactPhone || "Not provided" }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>Fax</label
+        ><span>{{ creditApp.achContactFax || "Not provided" }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>Account Type</label
+        ><span>{{ creditApp.achAccountType || "Not provided" }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>Bank</label
+        ><span>{{ creditApp.achBankName || "Not provided" }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>Address</label
+        ><span>{{ creditApp.achBankAddress || "Not provided" }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>Routing #</label
+        ><span>{{ creditApp.achRoutingNumber || "Not provided" }}</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <label>Account #</label
+        ><span>{{ creditApp.achAccountNumber || "Not provided" }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =========================
+     EDIT MODE
+     ========================= -->
+<div *ngIf="!loading && editing && editable" class="credit-details">
+  <!-- Header card in edit mode -->
+  <div class="card header-box">
+    <div class="flex flex-col gap-2">
+      <div class="flex items-center gap-3">
+        <h2 class="text-xl font-bold text-gray-900">
+          Credit Application #{{ editable.customerCreditApplicationId }}
+        </h2>
+
+        <div class="status-edit" *ngIf="editing && editable">
+          <span class="status-badge" [ngClass]="editableStatusClass">
+            {{ editableStatusName }}
+          </span>
+          <select
+            class="status-select"
+            [(ngModel)]="editable.customerCreditStatusId"
+            (ngModelChange)="onEditableChanged()"
+          >
+            <option
+              *ngFor="let s of statusList"
+              [value]="s.customerCreditStatusId"
+            >
+              {{ s.name }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div
+        class="flex items-center gap-2 text-sm text-gray-600"
+        *ngIf="creditApp"
+      >
+        <i class="fa fa-user text-gray-400 text-xs"></i>
+        <span class="font-medium text-gray-500">Customer:</span>
+        <span class="text-gray-800 font-semibold">{{
+          creditApp.customer?.name ?? "No customer linked"
+        }}</span>
+      </div>
+    </div>
+
+    <div class="header-actions flex gap-2 items-start">
+      <button
+        class="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-lg border border-gray-200 bg-white text-gray-700 hover:bg-gray-50 transition-colors"
+        (click)="generateCreditApplication()"
+      >
+        <i class="fa-solid fa-file-lines text-gray-400 text-xs"></i> Generate
+        Credit App PDF
+      </button>
+      <button
+        class="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-lg border border-gray-200 bg-white text-gray-700 hover:bg-gray-50 transition-colors"
+        (click)="generateAch()"
+      >
+        <i class="fa-solid fa-credit-card text-gray-400 text-xs"></i> Generate
+        ACH PDF
+      </button>
+    </div>
+  </div>
+
+  <app-credit-application-editor
+    *ngIf="editing && editable"
+    [model]="editable"
+    (modelChange)="onEditableChanged()"
+  ></app-credit-application-editor>
+</div>
+
+<!-- =========================
+     Sticky Footer
+     ========================= -->
+<div class="footer" *ngIf="editing && hasChanges">
+  <span class="warning">Unsaved changes</span>
+
+  <div class="actions">
+    <button class="btn secondary" (click)="cancelEdit()">Cancel</button>
+    <button class="btn primary" (click)="saveEdit()">Save Changes</button>
+  </div>
+</div>
+
+<!-- =========================
+     GENERATED DOCUMENTS (always visible)
+     ========================= -->
+<div class="card" [class.mt-6]="!editing">
+  <div class="section-header">
+    <i class="fa fa-file-lines mr-2 text-blue-500"></i> Generated Documents
+  </div>
+
+  <div
+    *ngIf="documentsLoading$ | async"
+    class="flex items-center gap-2 py-4 text-sm text-gray-500"
+  >
+    <i class="fa fa-spinner fa-spin text-blue-400"></i> Loading documents...
+  </div>
+
+  <ng-container *ngIf="!(documentsLoading$ | async)">
+    <ng-container *ngIf="documents$ | async as documents">
+      <div *ngIf="documents.length === 0" class="empty-hint">
+        No documents generated yet.
+      </div>
+
+      <div *ngIf="documents.length > 0" class="doc-list">
+        <div class="doc-row" *ngFor="let d of documents">
+          <div class="flex items-center gap-2">
+            <i class="fa fa-file-pdf text-red-400 text-sm"></i>
+            <span class="doc-title">{{ d.title }}</span>
+          </div>
+          <div class="doc-actions flex gap-2">
+            <button
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border border-gray-200 bg-white text-gray-600 hover:bg-gray-50 transition-colors"
+              (click)="viewDocument(d)"
+            >
+              <i class="fa fa-eye text-gray-400"></i> View
+            </button>
+            <button
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border border-gray-200 bg-white text-gray-600 hover:bg-gray-50 transition-colors"
+              (click)="downloadDocument(d)"
+            >
+              <i class="fa fa-download text-gray-400"></i> Download
+            </button>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </ng-container>
+</div>

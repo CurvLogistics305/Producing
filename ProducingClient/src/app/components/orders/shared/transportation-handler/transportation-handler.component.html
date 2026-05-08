@@ -1,0 +1,124 @@
+<div class="transportation-handler">
+  <!-- EMPTY STATE: show Add button -->
+  <ng-container *ngIf="!transportation && !isEditing">
+    <button type="button" class="btn-add-transport" (click)="startCreate()">
+      + Add Transportation
+    </button>
+  </ng-container>
+
+  <!-- SUMMARY VIEW -->
+  <ng-container *ngIf="displayTransportation && !isEditing">
+    <div class="summary-card">
+      <div class="summary-header">
+        <div class="summary-heading">
+          <h4>Transportation</h4>
+          <p>Review the saved transportation details below.</p>
+        </div>
+
+        <button type="button" class="btn-edit" (click)="startEdit()">
+          <span class="btn-edit__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zm2.92 2.33H5v-.92l8.06-8.06.92.92-8.06 8.06zM20.71 7.04a1.003 1.003 0 0 0 0-1.42l-2.34-2.34a1.003 1.003 0 0 0-1.42 0l-1.13 1.13 3.75 3.75 1.14-1.12z"/>
+            </svg>
+          </span>
+          Edit
+        </button>
+      </div>
+
+      <div class="summary-money-grid">
+        <div class="money-card">
+          <span class="summary-label">Freight Cost</span>
+          <span class="money-value" [class.is-empty]="displayTransportation.freightCost == null">
+            {{ displayTransportation.freightCost != null ? (displayTransportation.freightCost | currency:'USD':'symbol':'1.2-2') : 'Not set' }}
+          </span>
+        </div>
+
+        <div class="money-card">
+          <span class="summary-label">Freight Price</span>
+          <span class="money-value" [class.is-empty]="displayTransportation.freightPrice == null">
+            {{ displayTransportation.freightPrice != null ? (displayTransportation.freightPrice | currency:'USD':'symbol':'1.2-2') : 'Not set' }}
+          </span>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-column">
+          <div class="summary-item">
+            <span class="summary-label">Transport Code</span>
+            <span class="summary-value" [class.is-empty]="!displayTransportation.transportCode">
+              {{ displayTransportation.transportCode || 'Not set' }}
+            </span>
+          </div>
+
+          <div class="summary-item">
+            <span class="summary-label">Freight UOM</span>
+            <span class="summary-value" [class.is-empty]="!displayTransportation.freightUOM">
+              {{ displayTransportation.freightUOM || 'Not set' }}
+            </span>
+          </div>
+
+          <div class="summary-item">
+            <span class="summary-label">Freight Billing</span>
+            <span class="summary-value" [class.is-empty]="!displayTransportation.freightBilling">
+              {{ displayTransportation.freightBilling || 'Not set' }}
+            </span>
+          </div>
+
+          <div class="summary-item">
+            <span class="summary-label">Temperature</span>
+            <span class="summary-value" [class.is-empty]="displayTransportation.temperature == null">
+              {{ displayTransportation.temperature != null ? displayTransportation.temperature : 'Not set' }}
+            </span>
+          </div>
+        </div>
+
+        <div class="summary-column">
+          <div class="summary-item">
+            <span class="summary-label">Vehicle Number</span>
+            <span class="summary-value" [class.is-empty]="!displayTransportation.vehicleNumber">
+              {{ displayTransportation.vehicleNumber || 'Not set' }}
+            </span>
+          </div>
+
+          <div class="summary-item">
+            <span class="summary-label">Invoice Number</span>
+            <span class="summary-value" [class.is-empty]="!displayTransportation.invoiceNumber">
+              {{ displayTransportation.invoiceNumber || 'Not set' }}
+            </span>
+          </div>
+
+          <div class="summary-item">
+            <span class="summary-label">Trailer Number</span>
+            <span class="summary-value" [class.is-empty]="!displayTransportation.trailerNumber">
+              {{ displayTransportation.trailerNumber || 'Not set' }}
+            </span>
+          </div>
+
+          <div class="summary-item">
+            <span class="summary-label">Recorder Number</span>
+            <span class="summary-value" [class.is-empty]="!displayTransportation.recorderNumber">
+              {{ displayTransportation.recorderNumber || 'Not set' }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-flags" *ngIf="displayTransportation.accountingHold || displayTransportation.hideCarrier">
+        <span class="flag-pill" *ngIf="displayTransportation.accountingHold">Accounting Hold</span>
+        <span class="flag-pill" *ngIf="displayTransportation.hideCarrier">Hidden Carrier</span>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- EDITOR -->
+  <ng-container *ngIf="isEditing">
+    <app-transportation-creator
+      [initialValue]="mappedTransportation"
+      [carrierId]="carrierId"
+      [carrierName]="carrierName"
+      [carrierEmail]="carrierEmail"
+      (cancel)="onCancel()"
+      (save)="onSave($event)"
+    ></app-transportation-creator>
+  </ng-container>
+</div>

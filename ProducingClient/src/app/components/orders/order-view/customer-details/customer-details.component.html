@@ -1,0 +1,160 @@
+<div class="customer-card">
+
+  <div class="header">
+    <h2>Customer Details</h2>
+  </div>
+
+  <!-- BUYER -->
+  <div *ngIf="buyer" class="customer-section">
+    <div class="section-title">
+      <i class="fa-solid fa-user"></i>
+      Buyer
+    </div>
+
+    <div class="customer-name">
+      {{ buyer.name }}
+      <span class="roles" *ngIf="getRoles(buyer)">
+        ({{ getRoles(buyer) }})
+      </span>
+    </div>
+
+    <div class="meta">
+      <div>
+        <i class="fa-solid fa-envelope"></i>
+        {{ getPrimaryEmail(buyer) }}
+      </div>
+
+      <div>
+        <i class="fa-solid fa-phone"></i>
+        {{ getPrimaryPhone(buyer) }}
+      </div>
+    </div>
+
+    <div class="address">
+      <i class="fa-solid fa-location-dot"></i>
+      {{ getPrimaryAddress(buyer) }}
+    </div>
+  </div>
+
+  <!-- SHIPPER -->
+  <div *ngIf="shipper" class="customer-section">
+    <div class="section-title">
+      <i class="fa-solid fa-truck"></i>
+      Shipper / Vendor
+    </div>
+
+    <div class="customer-name">
+      {{ shipper.name }}
+      <span class="roles" *ngIf="getRoles(shipper)">
+        ({{ getRoles(shipper) }})
+      </span>
+    </div>
+
+    <div class="meta">
+      <div>
+        <i class="fa-solid fa-envelope"></i>
+        {{ getPrimaryEmail(shipper) }}
+      </div>
+
+      <div>
+        <i class="fa-solid fa-phone"></i>
+        {{ getPrimaryPhone(shipper) }}
+      </div>
+    </div>
+
+    <div class="address">
+      <i class="fa-solid fa-location-dot"></i>
+      {{ getPrimaryAddress(shipper) }}
+    </div>
+  </div>
+
+  <!-- GROWER -->
+  <div *ngIf="grower" class="customer-section">
+    <div class="section-title">
+      <i class="fa-solid fa-seedling"></i>
+      Grower
+    </div>
+
+    <div class="customer-name">
+      {{ grower.name }}
+    </div>
+
+    <div class="meta">
+      <div>
+        <i class="fa-solid fa-envelope"></i>
+        {{ getPrimaryEmail(grower) }}
+      </div>
+
+      <div>
+        <i class="fa-solid fa-phone"></i>
+        {{ getPrimaryPhone(grower) }}
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- <div class="bg-white shadow-md rounded-lg p-6 min-w-[400px]">
+  <div class="border-b pb-4 mb-4">
+    <h2 class="text-xl font-medium">Customer Details</h2>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-[#99a1b7]">
+      <tbody>
+        <tr class="border-b">
+          <td class="py-3 text-[#99a1b7] font-medium flex items-center gap-2">
+            <i class="fa-solid fa-user"></i> Customer
+          </td>
+          <td class="py-3 text-right font-medium">Customer A</td>
+        </tr>
+        <tr class="border-b">
+          <td class="py-3 text-[#99a1b7] flex items-center gap-2">
+            <i class="fa-solid fa-envelope"></i>Email
+          </td>
+          <td class="py-3 text-right font-medium">mail.curvlogistics.com</td>
+        </tr>
+        <tr>
+          <td class="py-3 text-[#99a1b7] font-medium flex items-center gap-2">
+            <i class="fa-solid fa-phone"></i>
+            Phone
+          </td>
+          <td class="py-3 text-right font-medium">+130594962</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div> -->
+
+<!-- NOTE: PERDORE KTO -->
+<!-- <div class="bg-white shadow-md rounded-lg p-6 min-w-[400px]">
+  <div class="border-b pb-4 mb-4">
+    <h2 class="text-xl font-medium">Customer Details</h2>
+  </div>
+
+  <table class="w-full text-[#99a1b7]">
+    <tbody>
+      <tr class="border-b" *ngIf="buyer">
+        <td class="py-3 flex gap-2 items-center">
+          <i class="fa-solid fa-user"></i> Buyer
+        </td>
+        <td class="py-3 text-right font-medium">{{ buyer.name }}</td>
+      </tr>
+
+      <tr class="border-b" *ngIf="shipper">
+        <td class="py-3 flex gap-2 items-center">
+          <i class="fa-solid fa-user"></i> Shipper Vendor
+        </td>
+        <td class="py-3 text-right font-medium">{{ shipper.name }}</td>
+      </tr>
+
+      <tr class="border-b" *ngIf="grower">
+        <td class="py-3 flex gap-2 items-center">
+          <i class="fa-solid fa-user"></i> Grower
+        </td>
+        <td class="py-3 text-right font-medium">{{ grower.name }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div> -->

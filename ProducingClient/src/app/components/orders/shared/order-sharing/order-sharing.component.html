@@ -1,0 +1,53 @@
+<!-- TOGGLE -->
+<div class="sharing-toggle" (click)="toggleSharing()">
+  <span *ngIf="!isExpanded">+ Sharing this order?</span>
+  <span *ngIf="isExpanded">− Sharing this order</span>
+</div>
+
+<!-- CONTENT -->
+<div *ngIf="isExpanded" class="sharing-container">
+  <!-- SEARCH -->
+  <div class="search-box">
+    <input
+      type="text"
+      [(ngModel)]="searchText"
+      (input)="onSearch()"
+      (focus)="openDropdown()"
+      placeholder="Search sales people..."
+    />
+
+    <!-- DROPDOWN -->
+    <div class="dropdown" *ngIf="isDropdownOpen && filteredUsers.length">
+      <div
+        class="option"
+        *ngFor="let user of filteredUsers"
+        (click)="selectUser(user)"
+      >
+        {{ user.firstName }} {{ user.lastName }}
+      </div>
+    </div>
+    
+  </div>
+
+  <!-- SELECTED USERS -->
+  <div class="selected-users" *ngIf="selectedUsers.length">
+    <div class="user-card" *ngFor="let user of selectedUsers">
+      <div class="user-header">
+        <span class="user-name">
+          {{ user.firstName }} {{ user.lastName }}
+        </span>
+
+        <button
+          type="button"
+          class="remove-btn"
+          (click)="removeUser(user.userId)"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Commission -->
+      <!-- <app-commission-editor [user]="user"></app-commission-editor> -->
+    </div>
+  </div>
+</div>

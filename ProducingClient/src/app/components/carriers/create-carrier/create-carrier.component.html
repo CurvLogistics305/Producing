@@ -1,0 +1,467 @@
+<div class="carrier-create-shell">
+  <div class="create-header">
+    <div>
+      <span class="section-kicker">Carrier Create</span>
+      <h1>Build a new carrier profile</h1>
+      <p>{{ stepDescription }}</p>
+    </div>
+  </div>
+
+  <div class="create-grid">
+    <aside class="step-rail">
+      <div class="step-rail-card">
+        <div class="rail-title">Progress</div>
+
+        <button type="button" class="step-pill" [class.active]="currentStep === 1" (click)="currentStep = 1">
+          <span class="step-number">1</span>
+          <span class="step-copy">
+            <strong>Carrier Details</strong>
+            <small>Identity and communication</small>
+          </span>
+        </button>
+
+        <button type="button" class="step-pill" [class.active]="currentStep === 2" (click)="currentStep = 2">
+          <span class="step-number">2</span>
+          <span class="step-copy">
+            <strong>Contacts</strong>
+            <small>Link carrier contacts</small>
+          </span>
+        </button>
+
+        <button type="button" class="step-pill" [class.active]="currentStep === 3" (click)="currentStep = 3">
+          <span class="step-number">3</span>
+          <span class="step-copy">
+            <strong>Claim</strong>
+            <small>Business claim details</small>
+          </span>
+        </button>
+
+        <button type="button" class="step-pill" [class.active]="currentStep === 4" (click)="currentStep = 4">
+          <span class="step-number">4</span>
+          <span class="step-copy">
+            <strong>Hierarchy</strong>
+            <small>Account and authority</small>
+          </span>
+        </button>
+
+        <button type="button" class="step-pill" [class.active]="currentStep === 5" (click)="currentStep = 5">
+          <span class="step-number">5</span>
+          <span class="step-copy">
+            <strong>Review</strong>
+            <small>Final check and submit</small>
+          </span>
+        </button>
+      </div>
+
+      <div class="step-rail-card preview-card">
+        <div class="preview-top">
+          <div class="avatar-frame">
+            <img *ngIf="imagePreviewUrl; else avatarFallback" [src]="imagePreviewUrl" alt="Carrier preview" />
+            <ng-template #avatarFallback>
+              <div class="avatar-fallback">{{ carrierBasicInfo.name?.charAt(0) || 'C' }}</div>
+            </ng-template>
+          </div>
+
+          <div>
+            <div class="preview-title">{{ getDisplayValue(carrierBasicInfo.name, 'New Carrier') }}</div>
+            <div class="preview-subtitle">{{ getDisplayValue(getSelectedStatusName, 'Unassigned') }}</div>
+          </div>
+        </div>
+
+        <div class="preview-meta">
+          <div>
+            <span class="meta-label">Contacts</span>
+            <span class="meta-value">{{ selectedContactInfos.length }}</span>
+          </div>
+          <div>
+            <span class="meta-label">Addresses</span>
+            <span class="meta-value">{{ addresses.length }}</span>
+          </div>
+          <div>
+            <span class="meta-label">Emails</span>
+            <span class="meta-value">{{ emails.length }}</span>
+          </div>
+          <div>
+            <span class="meta-label">Phones</span>
+            <span class="meta-value">{{ phones.length }}</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <form class="create-stage" (ngSubmit)="submitCarrier()" #carrierForm="ngForm">
+      <div class="stage-card">
+        <div class="stage-header">
+          <span>{{ stepTitle }}</span>
+          <span>Step {{ currentStep }} of 5</span>
+        </div>
+
+        <div class="stage-body" *ngIf="currentStep === 1">
+          <div class="form-grid form-grid-core">
+            <div class="form-field form-field-span-2">
+              <label for="carrierName">
+                Carrier Name <span class="required-copy">Required</span>
+              </label>
+              <input
+                type="text"
+                id="carrierName"
+                [(ngModel)]="carrierBasicInfo.name"
+                name="carrierName"
+                required
+                #carrierNameModel="ngModel"
+                placeholder="Carrier name"
+                [class.input-invalid]="carrierNameModel.invalid && (carrierNameModel.dirty || carrierNameModel.touched)"
+              />
+              <span class="field-error" *ngIf="carrierNameModel.invalid && carrierNameModel.touched">
+                Carrier name is required.
+              </span>
+            </div>
+
+            <div class="form-field form-field-span-2">
+              <label for="carrierStatus">Carrier Status</label>
+              <select
+                id="carrierStatus"
+                [(ngModel)]="carrierBasicInfo.carrierStatusId"
+                name="carrierStatus"
+                [disabled]="editingStatus || creatingNewStatus"
+              >
+                <option [ngValue]="undefined">Unassigned</option>
+                <option *ngFor="let status of carrierStatuses" [ngValue]="status.carrierStatusId">
+                  {{ status.statusName }}
+                </option>
+              </select>
+
+              <div class="status-actions" *ngIf="canManageStatuses">
+                <button
+                  *ngIf="carrierBasicInfo.carrierStatusId && !editingStatus && !creatingNewStatus"
+                  type="button"
+                  class="status-action-btn"
+                  (click)="startEditStatus()"
+                >
+                  Edit selected status
+                </button>
+
+                <button
+                  *ngIf="!creatingNewStatus && !editingStatus"
+                  type="button"
+                  class="status-action-btn status-action-btn-secondary"
+                  (click)="toggleCreateStatus($event)"
+                >
+                  Create a new status
+                </button>
+              </div>
+
+              <div class="status-inline-panel" *ngIf="editingStatus && canManageStatuses && !creatingNewStatus">
+                <div class="embed-header">Edit Status</div>
+                <div class="detail-grid detail-grid-two">
+                  <div>
+                    <label>Status Name</label>
+                    <input type="text" [(ngModel)]="editStatus.statusName" name="editStatusName" />
+                  </div>
+                  <div>
+                    <label>Notes</label>
+                    <input type="text" [(ngModel)]="editStatus.notes" name="editStatusNotes" />
+                  </div>
+                </div>
+                <div class="inline-actions">
+                  <button type="button" class="primary-btn" (click)="updateCarrierStatus()">Save Status</button>
+                  <button type="button" class="ghost-btn" (click)="cancelEditStatus()">Cancel</button>
+                </div>
+              </div>
+
+              <div class="status-inline-panel" *ngIf="creatingNewStatus && canManageStatuses">
+                <div class="embed-header">Create Status</div>
+                <div class="detail-grid detail-grid-two">
+                  <div>
+                    <label>Status Name</label>
+                    <input type="text" [(ngModel)]="newStatus.statusName" name="newStatusName" />
+                  </div>
+                  <div>
+                    <label>Notes</label>
+                    <input type="text" [(ngModel)]="newStatus.notes" name="newStatusNotes" />
+                  </div>
+                </div>
+                <div class="inline-actions">
+                  <button type="button" class="primary-btn" (click)="createCarrierStatus()">Save Status</button>
+                  <button type="button" class="ghost-btn" (click)="cancelCreateStatus($event)">Cancel</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label>Federal EIN</label>
+              <input type="text" [(ngModel)]="carrierBasicInfo.federalEIN" name="federalEIN" placeholder="Federal EIN" />
+            </div>
+
+            <div class="form-field">
+              <label>ARB</label>
+              <input type="text" [(ngModel)]="carrierBasicInfo.arb" name="arb" placeholder="ARB" />
+            </div>
+
+            <div class="form-field">
+              <label>Type</label>
+              <input type="text" [(ngModel)]="carrierBasicInfo.type" name="type" placeholder="Carrier type" />
+            </div>
+
+            <div class="form-field">
+              <label>MC Number</label>
+              <input type="text" [(ngModel)]="carrierBasicInfo.mcNumber" name="mcNumber" placeholder="MC Number" />
+            </div>
+
+            <div class="form-field">
+              <label>DOT Number</label>
+              <input type="text" [(ngModel)]="carrierBasicInfo.dotNumber" name="dotNumber" placeholder="DOT Number" />
+            </div>
+
+            <div class="form-field">
+              <label>VAT Number</label>
+              <input type="text" [(ngModel)]="carrierBasicInfo.vatNumber" name="vatNumber" placeholder="VAT Number" />
+            </div>
+          </div>
+
+          <div class="profile-upload-card">
+            <div class="upload-copy">
+              <span class="embed-header">Carrier Image</span>
+              <p>Add a recognizable logo or leave the default placeholder.</p>
+            </div>
+
+            <div class="upload-actions">
+              <div class="avatar-frame large">
+                <img *ngIf="imagePreviewUrl; else uploadFallback" [src]="imagePreviewUrl" alt="Carrier image preview" />
+                <ng-template #uploadFallback>
+                  <div class="avatar-fallback large">{{ carrierBasicInfo.name?.charAt(0) || 'C' }}</div>
+                </ng-template>
+              </div>
+
+              <button type="button" class="ghost-btn" (click)="triggerFileInput()">Upload Image</button>
+              <input
+                type="file"
+                #fileInput
+                accept="image/*"
+                (change)="onImageSelect($event)"
+                hidden
+              />
+            </div>
+          </div>
+
+          <div class="section-subcard">
+            <div class="embed-header">Carrier Addresses</div>
+            <app-create-contact-address-form [(ngModel)]="addresses" name="carrierAddresses"></app-create-contact-address-form>
+          </div>
+
+          <div class="section-subcard">
+            <div class="embed-header">Carrier Emails</div>
+            <app-create-contact-email-form [(ngModel)]="emails" name="carrierEmails"></app-create-contact-email-form>
+          </div>
+
+          <div class="section-subcard">
+            <div class="embed-header">Carrier Phones</div>
+            <app-create-contact-phone-form [(ngModel)]="phones" name="carrierPhones"></app-create-contact-phone-form>
+          </div>
+        </div>
+
+        <div class="stage-body" *ngIf="currentStep === 2">
+          <div class="section-subcard" *ngIf="selectedContactInfos.length > 0">
+            <div class="embed-header">Selected Contacts</div>
+            <div class="collection-grid">
+              <div class="collection-card" *ngFor="let contact of selectedContactInfos">
+                <div class="collection-card-header">
+                  <span class="pill">Contact</span>
+                  <button type="button" class="icon-btn danger" (click)="removeContact(contact.contactInfoId)">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </div>
+
+                <div class="detail-grid detail-grid-two">
+                  <div>
+                    <span class="meta-label">Name</span>
+                    <span class="meta-value">{{ getDisplayValue(contact.name) }}</span>
+                  </div>
+                  <div>
+                    <span class="meta-label">Details</span>
+                    <span class="meta-value">{{ getDisplayValue(contact.title) }}</span>
+                  </div>
+                  <div>
+                    <span class="meta-label">Nickname</span>
+                    <span class="meta-value">{{ getDisplayValue(contact.nickName) }}</span>
+                  </div>
+                  <div>
+                    <span class="meta-label">Date of Birth</span>
+                    <span class="meta-value">{{ getDisplayValue(contact.dateOfBirth | date:'mediumDate') }}</span>
+                  </div>
+                  <div class="detail-span-wide">
+                    <span class="meta-label">Emails</span>
+                    <span class="meta-value">{{ getContactEmails(contact) }}</span>
+                  </div>
+                  <div class="detail-span-wide">
+                    <span class="meta-label">Phones</span>
+                    <span class="meta-value">{{ getContactPhones(contact) }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-subcard" *ngIf="!creatingInlineContact">
+            <div class="embed-header">Link Existing Contact</div>
+            <app-contact-info-dropdown (valueChange)="onContactSelected($event)"></app-contact-info-dropdown>
+            <div class="inline-note">
+              Need a new person?
+              <button type="button" class="status-action-btn status-action-btn-secondary" (click)="toggleInlineContact($event)">
+                Create contact inline
+              </button>
+            </div>
+          </div>
+
+          <div class="section-subcard" *ngIf="creatingInlineContact">
+            <div class="embed-header">Create Contact Inline</div>
+            <app-contact-info-inline-form (contactCreated)="onContactCreated($event)"></app-contact-info-inline-form>
+            <div class="inline-actions">
+              <button type="button" class="ghost-btn" (click)="cancelInlineContact()">Cancel</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-body" *ngIf="currentStep === 3">
+          <div class="section-subcard">
+            <div class="embed-header">Business Claim</div>
+            <app-business-claim-selector (claimSelected)="onClaimSelected($event)"></app-business-claim-selector>
+          </div>
+        </div>
+
+        <div class="stage-body" *ngIf="currentStep === 4">
+          <div class="section-subcard">
+            <div class="embed-header">Parent Account</div>
+            <app-account-selector (accountSelected)="onParentAccountSelected($event)"></app-account-selector>
+          </div>
+
+          <div class="section-subcard">
+            <div class="embed-header">Authority</div>
+            <app-authority-selector (authoritySelected)="onAuthoritySelected($event)"></app-authority-selector>
+          </div>
+        </div>
+
+        <div class="stage-body" *ngIf="currentStep === 5">
+          <div class="review-grid">
+            <div class="review-card">
+              <div class="review-header">Carrier Snapshot</div>
+              <div class="review-details">
+                <div>
+                  <span class="meta-label">Name</span>
+                  <span class="meta-value">{{ getDisplayValue(carrierBasicInfo.name) }}</span>
+                </div>
+                <div>
+                  <span class="meta-label">Status</span>
+                  <span class="meta-value">{{ getDisplayValue(getSelectedStatusName) }}</span>
+                </div>
+                <div>
+                  <span class="meta-label">Federal EIN</span>
+                  <span class="meta-value">{{ getDisplayValue(carrierBasicInfo.federalEIN) }}</span>
+                </div>
+                <div>
+                  <span class="meta-label">Type</span>
+                  <span class="meta-value">{{ getDisplayValue(carrierBasicInfo.type) }}</span>
+                </div>
+                <div>
+                  <span class="meta-label">MC Number</span>
+                  <span class="meta-value">{{ getDisplayValue(carrierBasicInfo.mcNumber) }}</span>
+                </div>
+                <div>
+                  <span class="meta-label">DOT Number</span>
+                  <span class="meta-value">{{ getDisplayValue(carrierBasicInfo.dotNumber) }}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-card">
+              <div class="review-header">Linked Contacts</div>
+              <div class="review-list" *ngIf="selectedContactInfos.length; else noReviewContacts">
+                <div class="review-item" *ngFor="let contact of selectedContactInfos">
+                  <strong>{{ getDisplayValue(contact.name) }}</strong>
+                  <span>{{ getContactEmails(contact) }}</span>
+                  <span>{{ getContactPhones(contact) }}</span>
+                </div>
+              </div>
+              <ng-template #noReviewContacts>
+                <div class="empty-inline">No contacts selected.</div>
+              </ng-template>
+            </div>
+
+            <div class="review-card">
+              <div class="review-header">Carrier Addresses</div>
+              <div class="review-list" *ngIf="addresses.length; else noReviewAddresses">
+                <div class="review-item" *ngFor="let address of addresses">
+                  <strong>{{ address.isPrimary ? 'Primary Address' : getDisplayValue(address.type, 'Address') }}</strong>
+                  <span>{{ getAddressSummary(address) }}</span>
+                </div>
+              </div>
+              <ng-template #noReviewAddresses>
+                <div class="empty-inline">No addresses added.</div>
+              </ng-template>
+            </div>
+
+            <div class="review-card">
+              <div class="review-header">Communication</div>
+              <div class="review-details">
+                <div>
+                  <span class="meta-label">Emails</span>
+                  <span class="meta-value">{{ emails.length }}</span>
+                </div>
+                <div>
+                  <span class="meta-label">Phones</span>
+                  <span class="meta-value">{{ phones.length }}</span>
+                </div>
+                <div>
+                  <span class="meta-label">Claim</span>
+                  <span class="meta-value">{{ getDisplayValue(selectedBusinessClaim?.claimName) }}</span>
+                </div>
+                <div>
+                  <span class="meta-label">Parent Account</span>
+                  <span class="meta-value">{{ getDisplayValue(selectedParentAccountDisplay?.name) }}</span>
+                </div>
+                <div>
+                  <span class="meta-label">Authority Common</span>
+                  <span class="meta-value">{{ getDisplayValue(selectedAuthorityDisplay?.commonAuthority) }}</span>
+                </div>
+                <div>
+                  <span class="meta-label">Authority Contract</span>
+                  <span class="meta-value">{{ getDisplayValue(selectedAuthorityDisplay?.contractAuthority) }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sticky-actions">
+        <button
+          type="button"
+          class="ghost-btn"
+          (click)="previousStep()"
+          [disabled]="currentStep === 1 || isLoading"
+        >
+          Previous
+        </button>
+
+        <button
+          *ngIf="currentStep < 5"
+          type="button"
+          class="primary-btn"
+          (click)="nextStep()"
+          [disabled]="currentStep === 2 && selectedContactInfos.length === 0"
+        >
+          Next
+        </button>
+
+        <button
+          *ngIf="currentStep === 5"
+          type="submit"
+          class="primary-btn"
+          [disabled]="carrierForm.invalid || isLoading"
+        >
+          {{ isLoading ? 'Submitting...' : 'Create Carrier' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

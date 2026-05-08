@@ -1,0 +1,56 @@
+<div class="header-container">
+  <div class="header-content">
+    <div class="header-title">
+      <span>Shipments</span>
+      <img
+        src="../../../../../assets/icons/refresh_icon.svg"
+        alt="Refresh Icon"
+      />
+    </div>
+    <div class="header-right">
+      <button class="saved-filters-btn">
+        Saved filters
+        <span
+          ><svg
+            fill="none"
+            height="18px"
+            stroke-width="1.5"
+            viewBox="0 0 24 24"
+            width="24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M6 9L12 15L18 9"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            /></svg
+        ></span>
+      </button>
+      <div class="icon-buttons">
+        <button class="icon-btn filter-settings">
+          <i class="fa-solid fa-filter" style="color: #6a7081"></i>
+        </button>
+        <button class="icon-btn sort-by">
+          <svg
+            height="20"
+            viewBox="0 0 24 24"
+            width="24"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="#6a7081"
+          >
+            <path d="M8 16H4l6 6V2H8zm6-11v17h2V8h4l-6-6z" />
+          </svg>
+        </button>
+      </div>
+      <div class="view-toggle">
+        <!-- Toggle View Button -->
+        <app-toggle-view
+          [showTable]="showTable"
+          (toggleView)="onViewChanged($event)"
+        ></app-toggle-view>
+      </div>
+    </div>
+  </div>
+  <app-filter-view></app-filter-view>
+</div>

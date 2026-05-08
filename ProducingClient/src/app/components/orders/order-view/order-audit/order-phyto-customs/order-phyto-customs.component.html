@@ -1,0 +1,114 @@
+<div class="phyto-card">
+
+  <div class="saved-banner" *ngIf="lastSavedAt">
+    Last saved: {{ lastSavedAt | date: 'MM/dd/yyyy HH:mm' }}
+  </div>
+
+  <!-- Phytosanitary Certificate -->
+  <div class="cert-section">
+    <div class="section-title">Phytosanitary Certificate</div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Inspection Date</label>
+        <input type="date" [(ngModel)]="inspectionDate" />
+      </div>
+
+      <div class="form-group">
+        <label>Inspection Time</label>
+        <input type="text" [(ngModel)]="inspectionTime" placeholder="e.g. 08:30 AM" />
+      </div>
+
+      <div class="form-group">
+        <label>Transport Method</label>
+        <input type="text" [(ngModel)]="transportMethod" placeholder="e.g. Truck" />
+      </div>
+
+      <div class="form-group">
+        <label>Loading Port</label>
+        <input type="text" [(ngModel)]="loadingPort" />
+      </div>
+
+      <div class="form-group">
+        <label>Country of Dest.</label>
+        <input type="text" [(ngModel)]="countryOfDest" />
+      </div>
+
+      <div class="form-group">
+        <label>Port of Entry</label>
+        <input type="text" [(ngModel)]="portOfEntry" />
+      </div>
+    </div>
+
+    <div class="form-group full-width">
+      <label>Inspection Co.</label>
+      <textarea [(ngModel)]="inspectionCo" rows="2"></textarea>
+    </div>
+
+    <div class="form-group full-width">
+      <label>Comments &amp; Custom Description</label>
+      <textarea [(ngModel)]="commentsAndCustomDescription" rows="3"></textarea>
+    </div>
+  </div>
+
+  <!-- Customs Certificate -->
+  <div class="cert-section">
+    <div class="section-title">Customs Certificate</div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Origin</label>
+        <input type="text" [(ngModel)]="origin" />
+      </div>
+
+      <div class="form-group">
+        <label>FDA #</label>
+        <input type="text" [(ngModel)]="fda" />
+      </div>
+
+      <div class="form-group">
+        <label>Export Carrier</label>
+        <input type="text" [(ngModel)]="exportCarrier" />
+      </div>
+
+      <div class="form-group">
+        <label>Flight #</label>
+        <input type="text" [(ngModel)]="flightNumber" />
+      </div>
+
+      <div class="form-group">
+        <label>IRS #</label>
+        <input type="text" [(ngModel)]="irsNumber" />
+      </div>
+
+      <div class="form-group">
+        <label>Port of Entry</label>
+        <input type="text" [(ngModel)]="portOfEntryCustoms" />
+      </div>
+
+      <div class="form-group">
+        <label>Customs</label>
+        <input type="text" [(ngModel)]="customs" />
+      </div>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button class="btn-save" (click)="onSave()" [disabled]="isSaving">
+      {{ isSaving ? 'Saving...' : isNew ? 'Save' : 'Update' }}
+    </button>
+  </div>
+
+  <!-- Save History -->
+  <div class="history-section" *ngIf="saveHistory.length > 0">
+    <div class="section-title">Save History</div>
+    <div class="history-list">
+      <div class="history-row" *ngFor="let entry of saveHistory">
+        <span class="history-user">{{ entry.user?.firstName }} {{ entry.user?.lastName }}</span>
+        <span class="history-action">saved</span>
+        <span class="history-date">{{ entry.createdAt | date: 'MM/dd/yyyy HH:mm' }}</span>
+      </div>
+    </div>
+  </div>
+
+</div>

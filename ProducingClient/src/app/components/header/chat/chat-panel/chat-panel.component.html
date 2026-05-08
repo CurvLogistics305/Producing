@@ -1,0 +1,22 @@
+<div class="chat-panel">
+  <app-chat-header
+    [currentUser]="currentUser"
+    [selectedChatRoom]="selectedChatRoom"
+    [users]="users"
+    [avatarMap]="avatarMap"
+    (closePanel)="closePanel()"
+  ></app-chat-header>
+  <app-chat-body
+    class="chat-body"
+    [messages]="messages"
+    [currentUser]="currentUser"
+    [users]="users"
+    [selectedChatRoomId]="selectedChatRoomId"
+    [selectedChatRoom]="selectedChatRoom"
+    [avatarMap]="avatarMap"
+  ></app-chat-body>
+  <app-chat-footer
+    [currentUser]="currentUser"
+    [selectedChatRoomId]="selectedChatRoomId"
+  ></app-chat-footer>
+</div>

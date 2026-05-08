@@ -1,0 +1,25 @@
+.form-section {
+    border: 1px solid #ddd;
+    padding: 16px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    background-color: #fff;
+}
+
+/* 🔥 FIXED: perfect spacing for the 3 inputs */
+.form-row {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 16px !important;
+}
+
+.form-row input {
+    width: 100%;
+}
+
+.form-actions {
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}

@@ -1,0 +1,24 @@
+.special-conditions-handler .add-link {
+    color: #007bff;
+    text-decoration: underline;
+    cursor: pointer;
+    margin-top: 10px;
+    display: inline-block;
+}
+
+.special-conditions-handler .add-link:hover {
+    text-decoration: none;
+}
+
+.special-conditions-handler .new-condition-form {
+    margin-top: 10px;
+}
+
+.special-conditions-handler .checkbox-group label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.small-select {
+    max-width: 220px;
+}

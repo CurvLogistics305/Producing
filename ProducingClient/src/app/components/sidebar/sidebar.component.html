@@ -1,0 +1,11 @@
+<!-- <div class="sidebar-container" #sidebarRef [class.collapsed]="isCollapsed"> -->
+
+<div class="sidebar-container" #sidebarRef [class.collapsed]="isCollapsed" (mouseenter)="onMouseEnter()"
+  (mouseleave)="onMouseLeave()">
+  <app-sidebar-logo [collapsed]="isCollapsed" (toggle)="toggleSidebar()">
+  </app-sidebar-logo>
+
+  <div class="sidebar-scroll">
+    <app-sidebar-menu [collapsed]="isCollapsed"></app-sidebar-menu>
+  </div>
+</div>

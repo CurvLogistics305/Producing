@@ -1,0 +1,36 @@
+<div class="behalf-selector">
+  <!-- Selected state -->
+  <div *ngIf="selectedUser; else searchInput" class="selected-row">
+    <span class="selected-name">{{ selectedUser.firstName }} {{ selectedUser.lastName }}</span>
+    <button type="button" class="clear-btn" (click)="clearSelection()">✕</button>
+  </div>
+
+  <!-- Search input -->
+  <ng-template #searchInput>
+    <div class="search-wrap">
+      <input
+        type="text"
+        class="behalf-input"
+        [(ngModel)]="searchText"
+        (input)="onSearch()"
+        (focus)="onFocus()"
+        placeholder="Search salesperson by name or email..."
+      />
+
+      <div class="dropdown" *ngIf="isDropdownOpen && filteredUsers.length">
+        <div
+          class="option"
+          *ngFor="let user of filteredUsers"
+          (mousedown)="selectUser(user)"
+        >
+          <span class="option-name">{{ user.firstName }} {{ user.lastName }}</span>
+          <span class="option-email" *ngIf="user.email">{{ user.email }}</span>
+        </div>
+      </div>
+
+      <div class="dropdown empty-hint" *ngIf="isDropdownOpen && !filteredUsers.length && searchText.trim()">
+        No salesperson found.
+      </div>
+    </div>
+  </ng-template>
+</div>

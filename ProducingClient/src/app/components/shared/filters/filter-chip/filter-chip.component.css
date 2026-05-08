@@ -1,0 +1,12 @@
+.chip {
+  transition: background-color 0.2s;
+  background-color: #ffffff;
+  border-width: 3px;
+  border-image: linear-gradient(to right, #116399, #38caef);
+  border-image-slice: 1;
+  border-radius: 16px;
+}
+
+/* .chip:hover {
+  background-color: #e2e8f0;
+} */

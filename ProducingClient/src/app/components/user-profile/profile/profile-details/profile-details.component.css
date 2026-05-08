@@ -1,0 +1,33 @@
+.profile-details {
+    max-width: 800px;
+    margin: 20px auto;
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    /* Spacing between components */
+}
+
+/* Ensures child components fill the space properly */
+.profile-details>* {
+    width: 100%;
+}
+
+/* Keep button styles in case they are used inside child components */
+button {
+    border: 2px solid #007bff;
+    background-color: #ffffff;
+    color: #007bff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: #007bff;
+    color: #ffffff;
+}

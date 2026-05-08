@@ -1,0 +1,20 @@
+.dimension-form {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background: #f9f9f9;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.form-group {
+  flex: 1 1 calc(50% - 10px);
+  /* Makes two columns */
+  min-width: 120px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 5px;
+}

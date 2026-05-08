@@ -1,0 +1,31 @@
+<div *ngIf="isLoading" class="loading">Loading shipments...</div>
+
+<div *ngIf="error" class="error">
+  {{ error }}
+</div>
+
+<div *ngIf="!isLoading && shipments.length === 0" class="no-shipments">
+  No shipments found for this customer.
+</div>
+
+<div *ngIf="!isLoading && shipments.length > 0" class="shipments-list">
+  <div *ngFor="let shipment of shipments" class="shipment-card">
+    <div><strong>Shipment ID:</strong> {{ shipment.id }}</div>
+    <div>
+      <strong>Status:</strong>
+      <span [ngClass]="getStatusBadgeColor(shipment.status)">
+        {{ shipment.status }}
+      </span>
+    </div>
+    <div><strong>Date:</strong> {{ shipment.date }}</div>
+    <div>
+      <div class="progress-bar">
+        <div
+          class="progress"
+          [style.width.%]="getProgress(shipment.status)"
+          [ngClass]="getStatusBadgeColor(shipment.status)"
+        ></div>
+      </div>
+    </div>
+  </div>
+</div>

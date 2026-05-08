@@ -1,0 +1,38 @@
+.supplier-list table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+    font-size: 14px;
+}
+
+.supplier-list th {
+    text-align: left;
+    font-weight: 600;
+    color: #374151;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.supplier-list td {
+    padding: 8px 4px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.btn-link {
+    background: none;
+    border: none;
+    color: #dc2626;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0;
+}
+
+.btn-link:hover {
+    text-decoration: underline;
+}
+
+.empty-hint {
+    color: #6b7280;
+    font-style: italic;
+    margin-top: 8px;
+}

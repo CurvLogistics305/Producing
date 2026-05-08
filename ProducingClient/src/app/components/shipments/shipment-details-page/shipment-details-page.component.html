@@ -1,0 +1,446 @@
+<div class="shipment-container">
+  <div class="shipment-header-card">
+    <div class="status-card">
+      <app-shipment-card-header></app-shipment-card-header>
+
+      <div class="container py-3">
+        <div class="row">
+          <div class="col-md-12 col-lg-12">
+            <div id="tracking-pre"></div>
+            <div id="tracking">
+              <div class="tracking-list">
+                <div class="tracking-item">
+                  <div class="tracking-icon status-intransit">
+                    <svg
+                      class="svg-inline--fa fa-circle fa-w-16"
+                      aria-hidden="true"
+                      data-prefix="fas"
+                      data-icon="circle"
+                      role="img"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 512 512"
+                      data-fa-i2svg=""
+                    >
+                      <path
+                        fill="currentColor"
+                        d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"
+                      ></path>
+                    </svg>
+                  </div>
+                  <div class="tracking-date">
+                    <div class="pickup-date">
+                      <span>
+                        <svg
+                          matTooltip="At PickUp"
+                          matTooltipPosition="above"
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 24 24"
+                          height="16px"
+                        >
+                          <defs>
+                            <style>
+                              .cls-1 {
+                                opacity: 0.3;
+                              }
+                            </style>
+                          </defs>
+                          <g id="arrived" data-name="At-pickup">
+                            <g id="map001-010">
+                              <g id="map008">
+                                <path
+                                  class="cls-1"
+                                  d="M18,15.33,13.1,20.77a1.47,1.47,0,0,1-2.2,0L6,15.33a7.94,7.94,0,0,1-2-6.39A8,8,0,0,1,20,10,7.94,7.94,0,0,1,18,15.33ZM13,10a1,1,0,0,0-1-1h0a1,1,0,0,0-1,1v3h2Z"
+                                />
+                                <path
+                                  d="M12.62,5.46a1.05,1.05,0,0,0-1.24,0L8,8v4a1,1,0,0,0,1,1h2V10a1,1,0,0,1,2,0v3h2a1,1,0,0,0,1-1V8Z"
+                                />
+                              </g>
+                            </g>
+                          </g></svg
+                      ></span>
+                      <span class="date-time-atpickup border-bottom"
+                        ><span>Aug 28</span><span>18:33</span></span
+                      >
+                    </div>
+                    <div class="pickup-date">
+                      <span>
+                        <i
+                          class="fa-solid fa-dolly"
+                          matTooltip="PickedUp"
+                          matTooltipPosition="above"
+                        ></i
+                      ></span>
+                      <span class="date-time-atpickup"
+                        ><span>Aug 28</span><span>18:33</span></span
+                      >
+                    </div>
+                  </div>
+                  <div class="tracking-content">
+                    PAPPAS PRODUCE
+                    <span>09 Aug 2025, 10:00am</span>
+                  </div>
+                </div>
+                <div class="tracking-item">
+                  <div class="tracking-icon status-current blinker">
+                    <svg
+                      class="svg-inline--fa fa-circle fa-w-16"
+                      aria-hidden="true"
+                      data-prefix="fas"
+                      data-icon="circle"
+                      role="img"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 512 512"
+                      data-fa-i2svg=""
+                    >
+                      <path
+                        fill="currentColor"
+                        d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"
+                      ></path>
+                    </svg>
+                  </div>
+                  <div class="tracking-date">
+                    <div class="pickup-date">
+                      <span>
+                        <svg
+                          matTooltip="At Pickup"
+                          matTooltipPosition="above"
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 24 24"
+                          height="16px"
+                        >
+                          <defs>
+                            <style>
+                              .cls-1 {
+                                opacity: 0.3;
+                              }
+                            </style>
+                          </defs>
+                          <g id="arrived" data-name="At-pickup">
+                            <g id="map001-010">
+                              <g id="map008">
+                                <path
+                                  class="cls-1"
+                                  d="M18,15.33,13.1,20.77a1.47,1.47,0,0,1-2.2,0L6,15.33a7.94,7.94,0,0,1-2-6.39A8,8,0,0,1,20,10,7.94,7.94,0,0,1,18,15.33ZM13,10a1,1,0,0,0-1-1h0a1,1,0,0,0-1,1v3h2Z"
+                                />
+                                <path
+                                  d="M12.62,5.46a1.05,1.05,0,0,0-1.24,0L8,8v4a1,1,0,0,0,1,1h2V10a1,1,0,0,1,2,0v3h2a1,1,0,0,0,1-1V8Z"
+                                />
+                              </g>
+                            </g>
+                          </g></svg
+                      ></span>
+                      <span class="date-time-atpickup border-bottom"
+                        ><span>Aug 28</span><span>18:33</span></span
+                      >
+                    </div>
+                    <div class="pickup-date">
+                      <span>
+                        <i
+                          class="fa-solid fa-dolly"
+                          matTooltip="Picked Up"
+                          matTooltipPosition="above"
+                        ></i>
+                      </span>
+                      <span class="date-time-atpickup"
+                        ><span>Aug 28</span><span>18:33</span></span
+                      >
+                    </div>
+                  </div>
+                  <div class="tracking-content">
+                    Bronx, NY<span>09 Aug 2025, 10:30am</span>
+                  </div>
+                </div>
+                <div class="tracking-item-pending">
+                  <div class="tracking-icon status-intransit">
+                    <svg
+                      class="svg-inline--fa fa-circle fa-w-16"
+                      aria-hidden="true"
+                      data-prefix="fas"
+                      data-icon="circle"
+                      role="img"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 512 512"
+                      data-fa-i2svg=""
+                    >
+                      <path
+                        fill="currentColor"
+                        d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"
+                      ></path>
+                    </svg>
+                  </div>
+                  <div class="tracking-date">
+                    <div class="pickup-date">
+                      <span>
+                        <svg
+                          matTooltip="At Delivery"
+                          matTooltipPosition="above"
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 24 24"
+                          height="16px"
+                        >
+                          <defs>
+                            <style>
+                              .cls-1 {
+                                opacity: 0.3;
+                              }
+                            </style>
+                          </defs>
+                          <g id="arrived" data-name="At-pickup">
+                            <g id="map001-010">
+                              <g id="map008">
+                                <path
+                                  class="cls-1"
+                                  d="M18,15.33,13.1,20.77a1.47,1.47,0,0,1-2.2,0L6,15.33a7.94,7.94,0,0,1-2-6.39A8,8,0,0,1,20,10,7.94,7.94,0,0,1,18,15.33ZM13,10a1,1,0,0,0-1-1h0a1,1,0,0,0-1,1v3h2Z"
+                                />
+                                <path
+                                  d="M12.62,5.46a1.05,1.05,0,0,0-1.24,0L8,8v4a1,1,0,0,0,1,1h2V10a1,1,0,0,1,2,0v3h2a1,1,0,0,0,1-1V8Z"
+                                />
+                              </g>
+                            </g>
+                          </g></svg
+                      ></span>
+                      <span class="date-time-atpickup border-bottom"
+                        ><span>Aug 28</span><span>18:33</span></span
+                      >
+                    </div>
+                    <div class="pickup-date">
+                      <span
+                        ><i
+                          class="fa-solid fa-dolly"
+                          matTooltip="Delivered"
+                          matTooltipPosition="above"
+                        ></i>
+                      </span>
+                      <span class="date-time-atpickup"
+                        ><span>Aug 28</span><span>18:33</span></span
+                      >
+                    </div>
+                  </div>
+                  <div class="tracking-content">
+                    KATZMAN PRODUCE BRONX<span>09 Aug 2025, 12:00pm</span
+                    ><span>18 Pallets Pickup 2111111</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- <div class="card-header">
+        <h6>
+          Route
+          <span class="me-2"
+            ><i class="fa-regular fa-circle-question"></i
+          ></span>
+        </h6>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="dot"></div>
+          <div class="content">
+            <div class="">
+              <h3>Customs Declaration</h3>
+              <p>Milan</p>
+            </div>
+            <span>Tue 01/21 04:30 PM</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="dot"></div>
+          <div class="content">
+            <h3>Arrived at sort-facility</h3>
+            <p>Milan</p>
+            <span>Tue 01/21 05:00 PM</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="dot"></div>
+          <div class="content">
+            <h3>Departed by sort-facility</h3>
+            <p>Milan</p>
+            <span>Tue 01/21 08:00 PM</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="dot"></div>
+          <div class="content">
+            <h3>In transit</h3>
+            <p>Locarno</p>
+            <span>Tue 01/21 10:00 PM</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="dot"></div>
+          <div class="content">
+            <h3>In transit</h3>
+            <p>Thun</p>
+            <span>Fri 01/22 04:30 AM</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="dot"></div>
+          <div class="content">
+            <h3>In transit</h3>
+            <p>Bern</p>
+            <span>Fri 01/22 06:30 AM</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="dot"></div>
+          <div class="content">
+            <h3>Customs Declaration</h3>
+            <p>Bern</p>
+            <span>Fri 01/22 07:00 AM</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="dot" style="background-color: green"></div>
+          <div class="content">
+            <h3>Delivered with carrier</h3>
+            <p>Bern</p>
+            <span>Fri 01/22 08:30 AM</span>
+          </div>
+        </div>
+      </div> -->
+
+      <!-- <div class="cards-row stop pickup">
+        <div class="text-right">
+          <div>Aug 30</div>
+          <div class="body-small">At p/u 14:18</div>
+          <div class="body-small">P/u 16:33 CDT</div>
+        </div>
+        <div class="route">
+          <div class="marker">
+            <div class="completed-icon">
+              <i class="fa-regular fa-circle-check"></i>
+            </div>
+          </div>
+        </div>
+      </div> -->
+    </div>
+
+    <div class="card map-card">
+      <app-shipment-details-map></app-shipment-details-map>
+      <app-shipment-details-status
+        [shipmentData]="shipmentData"
+      ></app-shipment-details-status>
+      <div class="map-details bottom">
+        <!-- Additional content below the map -->
+        <div>
+          <div class="container-title">Driver</div>
+          <div class="driver">
+            <div class="driver-container">
+              <span
+                ><img
+                  src="../../../../assets/avatar/avatar.jpg"
+                  alt="driver avatar"
+                  class="driver-avatar"
+              /></span>
+              <span class="driver-name"><span>Roberto Esposito</span></span>
+              <!-- <div class="wheel1"><i class="fa fa-info-circle"></i></div>
+
+              <div class="wheel2"><i class="fa fa-info-circle"></i></div> -->
+            </div>
+            <div class="driver-contact">
+              <span class="driver-message"
+                ><i class="fa-solid fa-message" style="font-size: 12px"></i
+              ></span>
+              <span class="driver-call"
+                ><i class="fa-solid fa-phone" style="font-size: 12px"></i
+              ></span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="container-title">
+            <div class="container-title">Customer</div>
+            <div class="customer">
+              <div class="customer-container">
+                <span
+                  ><img
+                    src="../../../../assets/avatar/avatar.jpg"
+                    alt="driver avatar"
+                    class="driver-avatar"
+                /></span>
+                <span class="customer-name"
+                  ><span>KATZMAN PRODUCE CORP </span></span
+                >
+              </div>
+              <div class="customer-contact">
+                <span class="customer-message"
+                  ><i class="fa-solid fa-message" style="font-size: 12px"></i
+                ></span>
+                <span class="customer-call"
+                  ><i class="fa-solid fa-phone" style="font-size: 12px"></i
+                ></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <mat-tab-group class="shipment-tabs">
+    <mat-tab label="Summary">
+      <!-- Content for Summary tab -->
+      <div class="tab-content">
+        <div class="content-card">Shipment summary</div>
+      </div>
+    </mat-tab>
+    <mat-tab label="Details">
+      <!-- Content for Details tab -->
+      <div class="tab-content">
+        <div class="content-card">Shipment details</div>
+      </div>
+    </mat-tab>
+    <mat-tab label="Timeline">
+      <!-- Content for Timeline tab -->
+      <div class="tab-content">
+        <div class="content-card">Shipment tracking timeline</div>
+      </div>
+    </mat-tab>
+    <mat-tab label="Messenger">
+      <!-- Content for Messenger tab -->
+      <div class="tab-content">
+        <div class="content-card">Shipment Chat</div>
+      </div>
+    </mat-tab>
+    <mat-tab label="Documents">
+      <!-- Content for Documents tab -->
+      <div class="tab-content">
+        <div class="content-card">Shipment Documents</div>
+      </div>
+    </mat-tab>
+    <mat-tab label="Notes">
+      <!-- Content for Notes tab -->
+      <div class="tab-content">
+        <div class="content-card">Shipment Notes</div>
+      </div>
+    </mat-tab>
+    <mat-tab label="Contacts">
+      <!-- Content for Contacts tab -->
+      <div class="tab-content">
+        <div class="content-card">Shipment Contacts</div>
+      </div>
+    </mat-tab>
+    <mat-tab label="Temperature">
+      <!-- Content for Temperature tab -->
+      <div class="tab-content">
+        <div class="content-card">Shipment Temperature</div>
+      </div>
+    </mat-tab>
+    <mat-tab label="Carriers">
+      <!-- Content for Carriers tab -->
+      <div class="tab-content">
+        <div class="content-card">Shipment Carrier</div>
+      </div>
+    </mat-tab>
+    <mat-tab label="Tasks">
+      <!-- Content for Tasks tab -->
+      <div class="tab-content">
+        <div class="content-card">Shipment Tasks</div>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

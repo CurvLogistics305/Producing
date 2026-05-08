@@ -1,0 +1,17 @@
+﻿namespace ProducingAPI.Core.Domain.DTOs.Entities.Payments.Invoice
+{
+    public class CreateInvoiceDto
+    {
+        public string Status { get; set; }
+        public string InvoiceNumber { get; set; }
+        public decimal Amount { get; set; }
+        public decimal DeductionAmount { get; set; }
+        public int OrderId { get; set; }
+        public decimal SalesCostWeight { get; set; }
+        public decimal GrossNetPallet { get; set; }
+        public decimal MarginProfitCartons { get; set; }
+        public DateTime InvoiceDate { get; set; }
+        public DateTime DueDate { get; set; }
+        public int DocumentId { get; set; }
+    }
+}

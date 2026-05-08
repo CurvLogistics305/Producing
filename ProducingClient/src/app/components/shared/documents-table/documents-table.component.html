@@ -1,0 +1,72 @@
+<!-- NOTE -->
+
+<!-- NOTE -->
+
+<!-- NOTE -->
+
+<!-- NOTE -->
+
+<!-- NOTE -->
+<!-- MOS E PERDOR TE ORDERS KJO OSHT VEQ DOCUMENTS -->
+<!-- NOTE -->
+
+<!-- NOTE -->
+
+<!-- NOTE -->
+
+<!-- NOTE -->
+
+<!-- NOTE -->
+
+<!-- NOTE -->
+
+
+<div class="bg-white shadow-md rounded-lg p-6 w-full min-w-[400px]">
+  <!-- HEADER -->
+  <div class="border-b pb-4 mb-4 flex justify-between items-center">
+    <h2 class="text-xl font-medium">Documents</h2>
+
+    <div class="flex gap-2">
+      <button class="px-3 py-2 bg-blue-600 text-white rounded" type="button" (click)="openBol()">
+        + BOL
+      </button>
+
+      <button class="px-3 py-2 bg-green-600 text-white rounded" type="button" (click)="openInvoice()">
+        + Invoice
+      </button>
+
+      <button class="px-3 py-2 bg-purple-600 text-white rounded" type="button" (click)="openPassing()">
+        + Passing
+      </button>
+    </div>
+  </div>
+
+  <!-- EMPTY STATE (if your entity-list doesn't show one) -->
+  <div *ngIf="!loading && totalCount === 0" class="mt-4 text-gray-500 text-sm">
+    No documents generated yet.
+  </div>
+
+  <!-- GENERATOR FORMS -->
+  <div class="mt-6">
+    <app-bol-generator *ngIf="mode === 'bol'" [model]="prefilledBol" [orderId]="orderId" (cancelled)="cancelGenerator()"
+      (generated)="handleGenerated()"></app-bol-generator>
+
+    <app-invoice-generator *ngIf="mode === 'invoice'" [model]="prefilledInvoice" [orderId]="orderId"
+      (cancelled)="cancelGenerator()" (generated)="handleGenerated()"></app-invoice-generator>
+
+    <app-passing-generator *ngIf="mode === 'passing'" (cancelled)="cancelGenerator()"
+      (generated)="handleGenerated()"></app-passing-generator>
+
+    <!-- future:
+    <app-shipper-confirmation *ngIf="mode === 'shipperConfirmation'">...</app-shipper-confirmation>
+    etc.
+    -->
+  </div>
+</div>
+
+<!-- ENTITY LIST TABLE (per-order instances) -->
+<app-entity-list [columns]="columns" [data]="instances" [totalCount]="totalCount" [pageIndex]="query.pageNumber - 1"
+  [pageSize]="query.pageSize" [loading]="loading" [viewMode]="viewMode" entityName="Order Documents"
+  (viewClicked)="onViewClicked($event)" (searchChanged)="onSearch($event)" (sortChanged)="onSortChanged($event)"
+  (pageChanged)="onPageChanged($event)">
+</app-entity-list>

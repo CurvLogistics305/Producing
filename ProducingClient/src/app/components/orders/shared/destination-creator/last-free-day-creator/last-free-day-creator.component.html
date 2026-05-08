@@ -1,0 +1,23 @@
+<div class="popup-form">
+    <h3>Create Last Free Day</h3>
+
+    <div class="form-row">
+        <label>Date:</label>
+        <input type="datetime-local" [(ngModel)]="newLastFreeDay.date" required />
+    </div>
+
+    <div class="form-row">
+        <label>Time Zone:</label>
+        <input [(ngModel)]="newLastFreeDay.timeZone" required />
+    </div>
+
+    <div class="form-row">
+        <label>Include Time?</label>
+        <input type="checkbox" [(ngModel)]="newLastFreeDay.hasTime" />
+    </div>
+
+    <button class="submit-btn" (click)="createLastFreeDay()">
+        <i class="fa-solid fa-check"></i> Create
+    </button>
+    <button class="cancel-btn" (click)="cancel()">❌ Cancel</button>
+</div>

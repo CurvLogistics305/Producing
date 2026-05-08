@@ -1,0 +1,76 @@
+<div class="product-status-selector">
+  <select id="statusSelect" class="form-control" [(ngModel)]="selectedStatusId" (ngModelChange)="emitSelection()"
+    [disabled]="editingStatus || creatingNewStatus">
+
+    <option [ngValue]="undefined">Select Product Status</option>
+
+    <option *ngFor="let status of productStatuses" [ngValue]="status.productStatusId">
+      {{ status.statusName }}
+    </option>
+  </select>
+
+  <!-- ACTIONS (only when idle) -->
+  <div class="mt-2" *ngIf="canManageStatuses && selectedStatusId && !editingStatus && !creatingNewStatus">
+
+    <button type="button" class="btn btn-link p-0 text-sm" (click)="startEditStatus()">
+      Edit selected status
+    </button>
+  </div>
+
+  <div class="create-link mt-2" *ngIf="canManageStatuses && !editingStatus && !creatingNewStatus">
+
+    Don’t see your status?
+    <a href="#" (click)="toggleCreateStatus($event)">Create it</a>
+  </div>
+
+  <!-- EDIT FORM -->
+  <div class="mt-2" *ngIf="editingStatus && canManageStatuses">
+    <label>Edit Status Name</label>
+    <input class="form-control" [(ngModel)]="editStatus.statusName" name="editStatusName" />
+
+    <label class="mt-2">Notes</label>
+    <input class="form-control" [(ngModel)]="editStatus.notes" name="editStatusNotes" />
+
+    <div class="mt-2">
+      <button type="button" class="btn btn-success btn-sm" (click)="updateProductStatus()">Save</button>
+      <button type="button" class="btn btn-secondary btn-sm" (click)="cancelEditStatus()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- CREATE FORM -->
+  <div class="mt-2" *ngIf="creatingNewStatus && canManageStatuses">
+    <label>New Status Name</label>
+    <input class="form-control" [(ngModel)]="newStatus.statusName" name="newStatusName" />
+
+    <label class="mt-2">Notes</label>
+    <input class="form-control" [(ngModel)]="newStatus.notes" name="newStatusNotes" />
+
+    <div class="mt-2">
+      <button type="button" class="btn btn-success btn-sm" (click)="createProductStatus()">Save</button>
+      <button type="button" class="btn btn-secondary btn-sm" (click)="cancelCreateStatus($event)">Cancel</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- <div class="product-status-selector">
+  <select id="statusSelect" class="form-control" [(ngModel)]="selectedStatusId" (change)="emitSelection()">
+    <option *ngFor="let status of productStatuses" [value]="status.productStatusId">
+      {{ status.statusName }}
+    </option>
+  </select>
+</div> -->
+
+<!-- <a (click)="toggleCreate()" class="text-blue-600 cursor-pointer text-sm">
+        + Add New Product Status
+    </a>
+
+    <div *ngIf="isCreatingNew" class="new-status-form mt-2">
+        <input type="text" class="form-control mb-2" [(ngModel)]="newStatusName"
+            placeholder="Enter new product status" />
+
+        <input type="text" class="form-control mb-2" [(ngModel)]="newStatusNotes"
+            placeholder="Enter new product status notes" />
+        <button type="button" class="btn btn-sm btn-primary mr-2" (click)="createProductStatus()">Create</button>
+        <button type="button" class="btn btn-sm btn-secondary" (click)="toggleCreate()">Cancel</button>
+    </div> -->

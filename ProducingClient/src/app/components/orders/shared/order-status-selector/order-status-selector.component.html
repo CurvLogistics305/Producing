@@ -1,0 +1,56 @@
+<div class="order-status-selector">
+    <select class="form-control" [(ngModel)]="selectedStatusId" (ngModelChange)="emitSelection()"
+        [disabled]="creatingNewStatus || editingStatus">
+        <option *ngFor="let status of orderStatuses" [ngValue]="status.orderStatusId">
+            {{ status.name }}
+        </option>
+    </select>
+
+    <div class="mt-2" *ngIf="canManageStatuses && selectedStatusId && !creatingNewStatus && !editingStatus">
+
+        <button type="button" class="btn btn-link p-0 text-sm" (click)="startEditStatus()">
+            Edit selected status
+        </button>
+    </div>
+
+    <!-- CREATE LINK -->
+    <div class="create-link mt-2" *ngIf="canManageStatuses && selectedStatusId && !creatingNewStatus && !editingStatus">
+
+        Don’t see your status?
+        <a href="#" class="text-blue-600 underline cursor-pointer" (click)="toggleCreateStatus($event)">
+            Create it
+        </a>
+    </div>
+
+    <!-- CREATE FORM -->
+    <div class="mt-2" *ngIf="creatingNewStatus && canManageStatuses">
+        <label>New Order Status</label>
+        <input class="form-control" [(ngModel)]="newStatusName" placeholder="Status name" />
+
+        <div class="mt-2">
+            <button type="button" class="btn btn-success btn-sm" (click)="createOrderStatus()">
+                Save
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" (click)="cancelCreateStatus($event)">
+                Cancel
+            </button>
+        </div>
+    </div>
+
+    <!-- EDIT FORM -->
+    <div class="mt-2" *ngIf="editingStatus && canManageStatuses">
+        <label>Edit Status Name</label>
+        <input class="form-control" [(ngModel)]="editStatusName" />
+
+        <div class="mt-2">
+            <button type="button" class="btn btn-success btn-sm" (click)="updateOrderStatus()">
+                Save
+            </button>
+
+            <button type="button" class="btn btn-secondary btn-sm" (click)="cancelEditStatus()">
+                Cancel
+            </button>
+        </div>
+    </div>
+
+</div>

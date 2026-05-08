@@ -1,0 +1,371 @@
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+  <ng-container *ngFor="let vm of vms; let i = index; trackBy: trackVm">
+    <!-- Custom template mode -->
+    <ng-container *ngIf="itemTemplate; else declarative">
+      <ng-container
+        *ngTemplateOutlet="itemTemplate; context: { $implicit: vm.item }"
+      ></ng-container>
+    </ng-container>
+
+    <!-- Declarative card -->
+    <ng-template #declarative>
+      <div [class]="cardClass" (click)="onShellClick(vm)">
+        <!-- ================= HEADER CONTENT (optional) ================= -->
+        <div *ngIf="vm.header.length && showHeaderContent" class="mb-3">
+          <div class="flex flex-col items-center gap-2">
+            <ng-container *ngFor="let section of vm.header">
+              <!-- existing header rendering stays exactly the same -->
+              <ng-container *ngIf="section.content?.length; else flatHeader">
+                <ng-container *ngFor="let sub of section.content">
+                  <img
+                    *ngIf="sub.type === 'image'"
+                    [src]="sub.text || defaultImage"
+                    (error)="onImageError($event)"
+                    [alt]="sub.label || 'Image'"
+                    [class]="
+                      sub.cls ||
+                      'w-20 h-20 rounded-md object-cover border shadow-sm'
+                    "
+                  />
+                  <div
+                    *ngIf="sub.type === 'text'"
+                    [class]="sub.cls || 'text-base font-medium text-gray-800'"
+                  >
+                    {{ sub.text }}
+                  </div>
+                  <span
+                    *ngIf="sub.type === 'badge'"
+                    [class]="
+                      sub.cls ||
+                      'text-xs bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full'
+                    "
+                  >
+                    {{ sub.text }}
+                  </span>
+                </ng-container>
+              </ng-container>
+
+              <ng-template #flatHeader>
+                <ng-container [ngSwitch]="section.type">
+                  <img
+                    *ngSwitchCase="'image'"
+                    [src]="section.text || defaultImage"
+                    (error)="onImageError($event)"
+                    [alt]="section.label || 'Image'"
+                    [class]="
+                      section.cls ||
+                      'w-20 h-20 rounded-md object-cover border shadow-sm'
+                    "
+                  />
+                  <div
+                    *ngSwitchCase="'text'"
+                    [class]="
+                      section.cls || 'text-base font-medium text-gray-800'
+                    "
+                  >
+                    {{ section.text }}
+                  </div>
+                  <span
+                    *ngSwitchCase="'badge'"
+                    [class]="
+                      section.cls ||
+                      'text-xs bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full'
+                    "
+                  >
+                    {{ section.text }}
+                  </span>
+                  <div *ngSwitchDefault>{{ section.text }}</div>
+                </ng-container>
+              </ng-template>
+            </ng-container>
+          </div>
+        </div>
+
+        <!-- ================= CLICKABLE TITLE (always if present) ================= -->
+        <div *ngIf="vm.childTitle" class="mb-3">
+          <button
+            type="button"
+            class="w-full text-center font-semibold text-base md:text-lg leading-tight text-gray-900 cursor-pointer rounded px-2 py-1 hover:bg-blue-50 hover:text-blue-700 transition focus:outline-none focus:ring-2 focus:ring-blue-300"
+            (click)="onView(vm, $event)"
+            [title]="vm.childTitle"
+            [attr.aria-label]="'Open ' + vm.childTitle"
+          >
+            {{ vm.childTitle }}
+          </button>
+        </div>
+        <!-- ================= END HEADER ================= -->
+
+        <!-- ================= SUBHEADER ================= -->
+        <div *ngIf="vm.subheader.length" class="text-sm text-gray-500 mb-2">
+          <ng-container *ngFor="let s of vm.subheader">{{
+            s.text
+          }}</ng-container>
+        </div>
+
+        <!-- ================= BADGES ================= -->
+        <div *ngIf="vm.badge.length" class="mb-3 flex flex-wrap gap-1">
+          <span
+            *ngFor="let s of vm.badge"
+            class="text-[11px] px-2 py-0.5 rounded-full inline-flex items-center gap-1"
+            [ngClass]="s.cls"
+          >
+            <i *ngIf="s.icon" class="fa" [ngClass]="s.icon"></i>
+            {{ s.text }}
+          </span>
+        </div>
+
+        <!-- ================= BODY ================= -->
+        <div *ngIf="vm.body.length" class="space-y-1 text-sm text-gray-700">
+          <ng-container *ngFor="let section of vm.body">
+            <ng-container
+              *ngTemplateOutlet="renderSection; context: { section: section }"
+            ></ng-container>
+          </ng-container>
+        </div>
+
+        <!-- Recursive section renderer -->
+        <ng-template #renderSection let-section="section">
+          <div class="flex flex-col" *ngIf="section">
+            <ng-container [ngSwitch]="section.type">
+              <!-- 🖼 Image -->
+              <img
+                *ngSwitchCase="'image'"
+                [src]="section.text || defaultImage"
+                (error)="onImageError($event)"
+                alt="thumbnail"
+                [ngClass]="
+                  section.cls || 'w-20 h-20 rounded-md object-cover border'
+                "
+              />
+
+              <!-- 🎯 Badge -->
+              <span
+                *ngSwitchCase="'badge'"
+                [ngClass]="
+                  section.cls ||
+                  'text-xs bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full inline-flex items-center gap-1'
+                "
+              >
+                <i *ngIf="section.icon" class="fa" [ngClass]="section.icon"></i>
+                {{ section.text }}
+              </span>
+
+              <!-- 🧾 Pair -->
+              <div
+                *ngSwitchCase="'pair'"
+                class="flex justify-between items-center"
+              >
+                <span class="text-gray-500">{{ section.label }}</span>
+                <span>{{ section.text }}</span>
+              </div>
+
+              <!-- 🪶 Icons -->
+              <div *ngSwitchCase="'icons'" class="flex items-center gap-2">
+                <i
+                  *ngFor="let ic of section.text"
+                  class="fa"
+                  [ngClass]="ic"
+                ></i>
+              </div>
+
+              <!-- Default -->
+              <div *ngSwitchDefault class="flex items-start gap-2">
+                <i
+                  *ngIf="section.icon"
+                  class="fa mt-0.5"
+                  [ngClass]="section.icon"
+                ></i>
+                <span class="font-medium" *ngIf="section.label">
+                  {{ section.label }}:
+                </span>
+                <span>{{ section.text }}</span>
+              </div>
+            </ng-container>
+
+            <!-- Recursive content -->
+            <div
+              *ngIf="section.content?.length"
+              class="ml-4 mt-1 border-l border-gray-200 pl-3 space-y-1"
+            >
+              <ng-container *ngFor="let sub of section.content">
+                <ng-container
+                  *ngTemplateOutlet="renderSection; context: { section: sub }"
+                ></ng-container>
+              </ng-container>
+            </div>
+          </div>
+        </ng-template>
+        <!-- ================= END BODY ================= -->
+
+        <!-- Divider -->
+        <div class="border-t mt-3 pt-3"></div>
+
+        <!-- ================= FOOTER + ACTIONS ================= -->
+        <div class="text-xs text-gray-600 flex items-center gap-2">
+          <div class="grow space-y-1">
+            <p *ngFor="let s of vm.footer" class="flex items-start gap-2">
+              <i *ngIf="s.icon" class="fa mt-0.5" [ngClass]="s.icon"></i>
+              <span>{{ s.text }}</span>
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <!-- View -->
+            <button
+              *ngIf="actions.view !== false"
+              class="px-2 py-1 text-xs bg-gray-100 rounded"
+              (click)="onView(vm, $event)"
+            >
+              <i class="fa fa-eye"></i>
+            </button>
+
+            <!-- Edit -->
+            <button
+              *ngIf="actions.edit !== false"
+              class="px-2 py-1 text-xs bg-gray-100 rounded"
+              (click)="editClicked.emit(vm.item); $event.stopPropagation()"
+            >
+              <i class="fa fa-edit"></i>
+            </button>
+
+            <!-- Delete -->
+            <button
+              *ngIf="actions.delete"
+              class="px-2 py-1 text-xs bg-red-100 text-red-600 rounded"
+              (click)="deleteClicked.emit(vm.item); $event.stopPropagation()"
+            >
+              <i class="fa fa-trash"></i>
+            </button>
+
+            <!-- Builder -->
+            <button
+              *ngIf="actions.builder"
+              class="px-2 py-1 text-xs bg-gray-200 rounded"
+              (click)="builderClicked.emit(vm.item); $event.stopPropagation()"
+            >
+              <i class="fa fa-code"></i>
+            </button>
+
+            <!-- Print -->
+            <button
+              *ngIf="actions.print"
+              class="px-2 py-1 text-xs bg-gray-200 rounded"
+              (click)="printClicked.emit(vm.item); $event.stopPropagation()"
+            >
+              <i class="fa fa-print"></i>
+            </button>
+          </div>
+
+          <!-- Expand chevron -->
+          <div *ngIf="vm.hasChildren" class="flex items-center gap-2">
+            <span
+              *ngIf="!vm.expanded && vm.expandHint"
+              class="text-gray-400 hidden sm:inline"
+            >
+              {{ vm.expandHint }}
+            </span>
+            <button
+              type="button"
+              class="shrink-0 rounded p-1 text-gray-700 hover:bg-gray-100"
+              (click)="toggle(vm, $event)"
+              [attr.aria-expanded]="vm.expanded"
+              [attr.aria-label]="vm.expanded ? 'Collapse' : 'Expand'"
+              [title]="vm.expanded ? 'Collapse' : vm.expandHint || 'Expand'"
+            >
+              <i
+                class="fa"
+                [ngClass]="vm.expanded ? 'fa-chevron-down' : 'fa-chevron-right'"
+              ></i>
+            </button>
+          </div>
+        </div>
+        <!-- ================= END FOOTER ================= -->
+
+        <!-- ================= META ================= -->
+        <div
+          *ngIf="vm.meta as m"
+          class="mt-3 pt-3 border-t flex items-center gap-3"
+        >
+          <div *ngIf="m.author as a" class="flex items-center gap-2 min-w-0">
+            <img
+              *ngIf="a.avatarUrl"
+              [src]="a.avatarUrl"
+              alt=""
+              class="w-6 h-6 rounded-full object-cover ring-1 ring-gray-200"
+            />
+
+            <a
+              *ngIf="a.href; else plainAuthor"
+              [href]="a.href"
+              rel="noopener noreferrer"
+              class="text-sm font-medium text-blue-700 hover:underline truncate"
+            >
+              {{ a.name }}
+            </a>
+
+            <ng-template #plainAuthor>
+              <span class="text-sm font-medium text-gray-700 truncate">
+                {{ a.name }}
+              </span>
+            </ng-template>
+          </div>
+
+          <div class="text-xs text-gray-600 ml-auto flex items-center gap-4">
+            <span *ngIf="m.created && !isMinDate(m.created)">
+              <i class="fa fa-calendar-plus mr-1"></i>
+              Created: {{ format(m.created) }}
+            </span>
+            <span *ngIf="m.updated && !isMinDate(m.updated)">
+              <i class="fa fa-clock mr-1"></i>
+              Updated: {{ format(m.updated) }}
+            </span>
+          </div>
+        </div>
+        <!-- ================= END META ================= -->
+      </div>
+    </ng-template>
+
+    <!-- ================= CHILD PANEL ================= -->
+    <div
+      *ngIf="vm.hasChildren && vm.expanded"
+      class="col-span-full bg-gray-50 rounded border p-3 space-y-2"
+      style="grid-column: 1 / -1"
+    >
+      <div
+        class="flex items-center justify-between text-xs uppercase tracking-wide text-gray-500 mb-1"
+      >
+        <span>
+          Child records of
+          <span class="font-semibold normal-case text-gray-700">
+            {{ vm.childTitle }}
+          </span>
+        </span>
+        <button
+          class="text-blue-600 px-2 py-1 rounded hover:bg-blue-50"
+          type="button"
+          (click)="toggle(vm, $event)"
+        >
+          Collapse
+        </button>
+      </div>
+
+      <div
+        *ngFor="let c of vm.children"
+        class="flex items-center justify-between bg-white rounded px-3 py-2 shadow-sm"
+      >
+        <div class="flex items-center gap-2 min-w-0">
+          <i class="fa fa-level-up-alt rotate-90 text-gray-400"></i>
+          <div class="font-semibold text-gray-800 truncate">
+            {{ c.title }}
+          </div>
+        </div>
+        <button
+          class="text-blue-600 text-sm px-2 py-1 rounded hover:bg-blue-50"
+          (click)="viewClicked.emit(c.item)"
+        >
+          View
+        </button>
+      </div>
+    </div>
+  </ng-container>
+</div>

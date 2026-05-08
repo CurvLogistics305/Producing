@@ -1,0 +1,28 @@
+<div class="confirm-dialog">
+
+  <!-- Icon + Title -->
+  <div class="confirm-header">
+    <div class="confirm-icon">
+      <i class="fas fa-lock"></i>
+    </div>
+    <h2 class="confirm-title">Post this order?</h2>
+    <p class="confirm-body">
+      Setting the status to <strong>POSTED</strong> will
+      <strong>lock editing</strong> for all users except Accountants.
+      <br />
+      This action cannot be undone without an Accountant.
+    </p>
+  </div>
+
+  <!-- Actions -->
+  <div class="confirm-actions">
+    <button type="button" class="btn-cancel" (click)="cancel()">
+      Cancel
+    </button>
+    <button type="button" class="btn-confirm" (click)="confirm()">
+      <i class="fas fa-lock"></i>
+      Yes, post it
+    </button>
+  </div>
+
+</div>

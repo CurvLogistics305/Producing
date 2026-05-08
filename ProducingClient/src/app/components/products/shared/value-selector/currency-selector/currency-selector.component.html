@@ -1,0 +1,52 @@
+<div class="currency-selector">
+  <div *ngIf="!isCreatingNew">
+    <label>Select Currency</label>
+    <select
+      class="form-control"
+      [(ngModel)]="selectedCurrency"
+      (change)="onCurrencyChange()"
+    >
+      <option [ngValue]="null" disabled>Select Currency</option>
+      <option *ngFor="let currency of currencies" [ngValue]="currency">
+        {{ currency.key }} - {{ currency.value }}
+      </option>
+    </select>
+    <button class="btn btn-link" (click)="isCreatingNew = true">
+      + Create New Currency
+    </button>
+  </div>
+
+  <div *ngIf="isCreatingNew">
+    <div class="form-group">
+      <label>Currency Code</label>
+      <input
+        [(ngModel)]="newCurrency.key"
+        class="form-control"
+        placeholder="USD"
+      />
+    </div>
+    <div class="form-group">
+      <label>Currency Name</label>
+      <input
+        [(ngModel)]="newCurrency.value"
+        class="form-control"
+        placeholder="US Dollar"
+      />
+    </div>
+    <button
+      type="button"
+      class="btn btn-primary"
+      (click)="createNewCurrency()"
+      [disabled]="!newCurrency.key || !newCurrency.value"
+    >
+      Save Currency
+    </button>
+    <button
+      type="button"
+      class="btn btn-secondary"
+      (click)="isCreatingNew = false"
+    >
+      Cancel
+    </button>
+  </div>
+</div>

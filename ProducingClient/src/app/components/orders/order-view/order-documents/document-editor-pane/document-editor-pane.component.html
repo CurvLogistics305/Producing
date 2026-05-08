@@ -1,0 +1,41 @@
+<div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
+    <ng-container [ngSwitch]="mode">
+        <!-- BOL -->
+        <app-bol-generator *ngSwitchCase="'bol'" [model]="prefill" [orderId]="orderId" (cancelled)="onCancel()"
+            (generated)="onGenerated()"></app-bol-generator>
+
+        <!-- Invoice -->
+        <app-invoice-generator *ngSwitchCase="'invoice'" [model]="prefill" [orderId]="orderId" (cancelled)="onCancel()"
+            (generated)="onGenerated()"></app-invoice-generator>
+
+        <!-- Passing -->
+        <app-passing-generator *ngSwitchCase="'passing'" [model]="prefill" [orderId]="orderId" (cancelled)="onCancel()"
+            (generated)="onGenerated()"></app-passing-generator>
+
+        <!-- Shipper Confirmation -->
+        <app-shipper-confirmation-generator *ngSwitchCase="'shipperConfirmation'" [models]="prefill" [orderId]="orderId"
+            (cancelled)="onCancel()" (generated)="onGenerated()"></app-shipper-confirmation-generator>
+
+        <!-- Truck Manifest -->
+        <app-truck-manifest-generator *ngSwitchCase="'truckManifest'" [model]="prefill" [orderId]="orderId"
+            (cancelled)="onCancel()" (generated)="onGenerated()"></app-truck-manifest-generator>
+
+        <!-- Buyer Confirmation -->
+        <app-buyer-confirmation-generator *ngSwitchCase="'buyerConfirmation'" [model]="prefill" [orderId]="orderId"
+            (cancelled)="onCancel()" (generated)="onGenerated()"></app-buyer-confirmation-generator>
+
+        <!-- Delivery Confirmation -->
+        <app-delivery-confirmation-generator *ngSwitchCase="'deliveryConfirmation'" [model]="prefill"
+            [orderId]="orderId" (cancelled)="onCancel()"
+            (generated)="onGenerated()"></app-delivery-confirmation-generator>
+
+        <!-- Canadian Confirmation -->
+        <app-canadian-confirmation-generator *ngSwitchCase="'canadianConfirmation'" [model]="prefill"
+            [orderId]="orderId" (cancelled)="onCancel()"
+            (generated)="onGenerated()"></app-canadian-confirmation-generator>
+
+        <!-- File Jacket -->
+        <app-file-jacket-generator *ngSwitchCase="'fileJacket'" [model]="prefill" [orderId]="orderId"
+            (cancelled)="onCancel()" (generated)="onGenerated()"></app-file-jacket-generator>
+    </ng-container>
+</div>

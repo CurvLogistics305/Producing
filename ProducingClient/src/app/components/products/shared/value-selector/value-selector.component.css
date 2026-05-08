@@ -1,0 +1,17 @@
+.selected-currency {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+  
+  .currency-display {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .btn-sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+  }

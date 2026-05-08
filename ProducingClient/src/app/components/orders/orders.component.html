@@ -1,0 +1,31 @@
+<app-entity-list
+  [filters]="filters"
+  [initialFilterValues]="initialFilters"
+  [columns]="columns"
+  [data]="orders"
+  [enableRowExpansion]="true"
+  [expandedRows]="expandedRows"
+  [totalCount]="totalCount"
+  [pageIndex]="pageIndex"
+  [pageSize]="pageSize"
+  [loading]="loading"
+  [viewMode]="viewMode"
+  [cardSections]="cardSections"
+  [idSelector]="orderIdSelector"
+  (filterChanged)="onFilterChanged($event)"
+  (sortChanged)="onSortChanged($event)"
+  (pageChanged)="onPageChanged($event)"
+  (createClicked)="onCreateClicked()"
+  (searchChanged)="onSearchChanged($event)"
+  [showToggleView]="true"
+  (toggleView)="onToggleView($event)"
+  (viewClicked)="onOrderClick($event.orderId, $event.customId)"
+  (editClicked)="onEditOrder($event.orderId)"
+  (deleteClicked)="onDeleteOrder($event)"
+  [actions]="orderActions"
+  (selectionChanged)="onSelectionChanged($event)"
+>
+</app-entity-list>
+
+<!-- 
+[childRowSelector]="getChildOrders" [includePredicate]="parentOnly" -->

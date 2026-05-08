@@ -1,0 +1,488 @@
+<div class="carrier-edit-shell" *ngIf="!isLoading; else loadingTpl">
+  <div class="carrier-edit-header">
+    <button type="button" class="ghost-btn" (click)="goBack()">
+      <i class="fa-solid fa-arrow-left"></i>
+      Back to Carrier
+    </button>
+  </div>
+
+  <div class="profile-card">
+    <div class="profile-top">
+      <div class="profile-main">
+        <span class="section-kicker">Carrier Edit</span>
+        <h1>{{ updateDto.name || carrier.name }}</h1>
+        <p>
+          Status: {{ getSelectedStatusName() }}
+          <span class="divider-dot">&middot;</span>
+          MC: {{ getDisplayValue(updateDto.mcNumber || carrier.mcNumber) }}
+          <span class="divider-dot">&middot;</span>
+          DOT: {{ getDisplayValue(updateDto.dotNumber || carrier.dotNumber) }}
+        </p>
+      </div>
+
+      <div class="profile-side">
+        <div class="avatar-frame">
+          <img
+            [src]="imagePreviewUrl || updateDto.imageUrl || carrier.imageUrl || defaultAvatar"
+            (error)="onAvatarError($event)"
+            [alt]="carrier.name"
+          />
+          <button type="button" class="avatar-edit" (click)="triggerFileInput($event)">
+            <i class="fa-solid fa-pen"></i>
+          </button>
+        </div>
+
+        <input
+          type="file"
+          #fileInput
+          hidden
+          accept="image/*"
+          (change)="onAvatarSelected($event)"
+        />
+
+        <span class="status-badge">{{ getSelectedStatusName() }}</span>
+      </div>
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-box">
+        <span class="meta-label">Primary Email</span>
+        <span class="meta-value">{{ getPrimaryEmail() }}</span>
+      </div>
+      <div class="meta-box">
+        <span class="meta-label">Primary Phone</span>
+        <span class="meta-value">{{ getPrimaryPhone() }}</span>
+      </div>
+      <div class="meta-box">
+        <span class="meta-label">Federal EIN</span>
+        <span class="meta-value">{{ getDisplayValue(updateDto.federalEIN || carrier.federalEIN) }}</span>
+      </div>
+      <div class="meta-box">
+        <span class="meta-label">Carrier ID</span>
+        <span class="meta-value">#{{ carrier.carrierId }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header">
+      <span><i class="fa-solid fa-pen-to-square"></i> Core Details</span>
+    </div>
+
+    <div class="section-body">
+      <div class="form-grid form-grid-core">
+        <div class="form-field">
+          <label>Carrier Name</label>
+          <input
+            type="text"
+            [(ngModel)]="updateDto.name"
+            (ngModelChange)="markDirty()"
+            placeholder="Carrier name"
+          />
+        </div>
+
+        <div class="form-field">
+          <label>VAT Number</label>
+          <input
+            type="text"
+            [(ngModel)]="updateDto.vatNumber"
+            (ngModelChange)="markDirty()"
+            placeholder="VAT Number"
+          />
+        </div>
+
+        <div class="form-field">
+          <label>Status</label>
+          <select
+            [(ngModel)]="updateDto.carrierStatusId"
+            (ngModelChange)="markDirty()"
+          >
+            <option [ngValue]="undefined">Unassigned</option>
+            <option *ngFor="let status of carrierStatuses" [ngValue]="status.carrierStatusId">
+              {{ status.statusName }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label>Type</label>
+          <input
+            type="text"
+            [(ngModel)]="updateDto.type"
+            (ngModelChange)="markDirty()"
+            placeholder="Carrier type"
+          />
+        </div>
+
+        <div class="form-field">
+          <label>Federal EIN</label>
+          <input
+            type="text"
+            [(ngModel)]="updateDto.federalEIN"
+            (ngModelChange)="markDirty()"
+            placeholder="Federal EIN"
+          />
+        </div>
+
+        <div class="form-field">
+          <label>ARB</label>
+          <input
+            type="text"
+            [(ngModel)]="updateDto.arb"
+            (ngModelChange)="markDirty()"
+            placeholder="ARB"
+          />
+        </div>
+
+        <div class="form-field">
+          <label>MC Number</label>
+          <input
+            type="text"
+            [(ngModel)]="updateDto.mcNumber"
+            (ngModelChange)="markDirty()"
+            placeholder="MC Number"
+          />
+        </div>
+
+        <div class="form-field">
+          <label>DOT Number</label>
+          <input
+            type="text"
+            [(ngModel)]="updateDto.dotNumber"
+            (ngModelChange)="markDirty()"
+            placeholder="DOT Number"
+          />
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header section-toggle" (click)="toggleSection('relationships')">
+      <span><i class="fa-solid fa-diagram-project"></i> Relationships</span>
+      <i class="fa-solid" [class.fa-chevron-up]="sections.relationships" [class.fa-chevron-down]="!sections.relationships"></i>
+    </div>
+
+    <div class="section-body" *ngIf="sections.relationships">
+      <div class="overview-grid">
+        <div class="audit-row">
+          <span class="meta-label">Claim</span>
+          <span class="meta-value">{{ getDisplayValue(selectedBusinessClaim?.claimName || carrier.claim?.claimName) }}</span>
+        </div>
+        <div class="audit-row">
+          <span class="meta-label">Parent Account</span>
+          <span class="meta-value">{{ getDisplayValue(selectedParentAccountDisplay?.name || carrier.parentAccount?.name) }}</span>
+        </div>
+        <div class="audit-row">
+          <span class="meta-label">Authority Common</span>
+          <span class="meta-value">{{ getDisplayValue(selectedAuthorityDisplay?.commonAuthority || carrier.authority?.commonAuthority) }}</span>
+        </div>
+        <div class="audit-row">
+          <span class="meta-label">Authority Contract</span>
+          <span class="meta-value">{{ getDisplayValue(selectedAuthorityDisplay?.contractAuthority || carrier.authority?.contractAuthority) }}</span>
+        </div>
+      </div>
+
+      <div class="relationship-grid">
+        <div class="form-embed-card">
+          <div class="embed-header">Update Claim</div>
+          <app-business-claim-selector (claimSelected)="onClaimSelected($event)"></app-business-claim-selector>
+        </div>
+
+        <div class="form-embed-card">
+          <div class="embed-header">Update Parent Account</div>
+          <app-account-selector (accountSelected)="onParentAccountSelected($event)"></app-account-selector>
+        </div>
+
+        <div class="form-embed-card">
+          <div class="embed-header">Update Authority</div>
+          <app-authority-selector (authoritySelected)="onAuthoritySelected($event)"></app-authority-selector>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header section-toggle" (click)="toggleSection('contacts')">
+      <span><i class="fa-solid fa-users"></i> Contact Links ({{ carrier.carrierContacts.length }})</span>
+      <i class="fa-solid" [class.fa-chevron-up]="sections.contacts" [class.fa-chevron-down]="!sections.contacts"></i>
+    </div>
+
+    <div class="section-body" *ngIf="sections.contacts">
+      <div class="collection-grid" *ngIf="carrier.carrierContacts.length; else noContacts">
+        <div class="collection-card" *ngFor="let contact of carrier.carrierContacts">
+          <div class="collection-card-header">
+            <span class="pill">Contact</span>
+            <div class="collection-actions">
+              <span class="collection-type">{{ getDisplayValue(contact.contactInfo.name || contact.name) }}</span>
+              <button type="button" class="icon-btn" (click)="editContact(contact.contactInfoId)">
+                <i class="fa-solid fa-pen"></i>
+              </button>
+              <button type="button" class="icon-btn danger" (click)="removeContact(contact.contactInfoId)">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="detail-grid detail-grid-contact">
+            <div>
+              <label>Title</label>
+              <span class="meta-value">{{ getDisplayValue(contact.contactInfo.title) }}</span>
+            </div>
+            <div>
+              <label>Nickname</label>
+              <span class="meta-value">{{ getDisplayValue(contact.contactInfo.nickName) }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #noContacts>
+        <div class="empty-inline">No linked contacts available.</div>
+      </ng-template>
+
+      <div class="form-embed-card" *ngIf="showContactSelector">
+        <div class="embed-header">Link Existing Contact</div>
+
+        <div *ngIf="!creatingInlineContact">
+          <app-contact-info-dropdown
+            [contactInfoId]="null"
+            (valueChange)="onContactSelected($event)"
+          ></app-contact-info-dropdown>
+
+          <div class="inline-actions contact-link-actions">
+            <button type="button" class="primary-btn" (click)="toggleInlineContact($event)">
+              Create Contact Inline
+            </button>
+          </div>
+        </div>
+
+        <div *ngIf="creatingInlineContact">
+          <app-contact-info-inline-form (contactCreated)="onContactCreated($event)"></app-contact-info-inline-form>
+
+          <div class="inline-actions">
+            <button type="button" class="ghost-btn" (click)="cancelInlineContact()">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="inline-actions" *ngIf="!showContactSelector">
+        <button type="button" class="primary-btn" (click)="addAnotherContact()">
+          Link Another Contact
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header section-toggle" (click)="toggleSection('addresses')">
+      <span><i class="fa-solid fa-location-dot"></i> Addresses ({{ carrier.addresses.length }})</span>
+      <i class="fa-solid" [class.fa-chevron-up]="sections.addresses" [class.fa-chevron-down]="!sections.addresses"></i>
+    </div>
+
+    <div class="section-body" *ngIf="sections.addresses">
+      <div class="collection-grid" *ngIf="carrier.addresses.length; else noAddresses">
+        <div class="collection-card" *ngFor="let address of carrier.addresses; trackBy: trackByAddress">
+          <div class="collection-card-header">
+            <span class="pill" [class.pill-primary]="address.isPrimary">{{ address.isPrimary ? 'Primary' : 'Address' }}</span>
+            <button type="button" class="icon-btn danger" (click)="removeAddress(address)">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+
+          <div class="detail-grid detail-grid-address">
+            <div>
+              <label>Line 1</label>
+              <input type="text" [(ngModel)]="address.line1" (ngModelChange)="onAddressChanged(address)" placeholder="Line 1" />
+            </div>
+            <div>
+              <label>Line 2</label>
+              <input type="text" [(ngModel)]="address.line2" (ngModelChange)="onAddressChanged(address)" placeholder="Line 2" />
+            </div>
+            <div>
+              <label>City</label>
+              <input type="text" [(ngModel)]="address.city" (ngModelChange)="onAddressChanged(address)" placeholder="City" />
+            </div>
+            <div>
+              <label>State</label>
+              <input type="text" [(ngModel)]="address.state" (ngModelChange)="onAddressChanged(address)" placeholder="State" />
+            </div>
+            <div>
+              <label>ZIP</label>
+              <input type="text" [(ngModel)]="address.zip" (ngModelChange)="onAddressChanged(address)" placeholder="ZIP" />
+            </div>
+            <div class="inline-meta">
+              <label class="primary-toggle">
+                <input type="radio" name="primaryCarrierAddress" [checked]="address.isPrimary" (change)="setPrimaryAddress(address)" />
+                Primary
+              </label>
+              <span class="collection-type">{{ getDisplayValue(address.type) }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #noAddresses>
+        <div class="empty-inline">No addresses added.</div>
+      </ng-template>
+
+      <div class="form-embed-card">
+        <div class="embed-header">Add New Address</div>
+        <app-create-contact-address-form
+          [(ngModel)]="newAddresses"
+          (ngModelChange)="onNewAddressesChanged()"
+          name="newCarrierAddresses"
+        ></app-create-contact-address-form>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header section-toggle" (click)="toggleSection('emails')">
+      <span><i class="fa-solid fa-envelope"></i> Emails ({{ carrier.emails.length }})</span>
+      <i class="fa-solid" [class.fa-chevron-up]="sections.emails" [class.fa-chevron-down]="!sections.emails"></i>
+    </div>
+
+    <div class="section-body" *ngIf="sections.emails">
+      <div class="collection-grid" *ngIf="carrier.emails.length; else noEmails">
+        <div class="collection-card" *ngFor="let email of carrier.emails; trackBy: trackByEmail">
+          <div class="collection-card-header">
+            <span class="pill" [class.pill-primary]="email.isPrimary">{{ email.isPrimary ? 'Primary' : 'Email' }}</span>
+            <button type="button" class="icon-btn danger" (click)="removeEmail(email)">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+
+          <div class="detail-grid detail-grid-email">
+            <div class="detail-span-wide">
+              <label>Email Address</label>
+              <input type="email" [(ngModel)]="email.emailAddress" (ngModelChange)="onEmailChanged(email)" placeholder="Email address" />
+            </div>
+            <div>
+              <label>Type</label>
+              <input type="text" [(ngModel)]="email.type" (ngModelChange)="onEmailChanged(email)" placeholder="Type" />
+            </div>
+            <div class="inline-meta">
+              <label class="primary-toggle">
+                <input type="radio" name="primaryCarrierEmail" [checked]="email.isPrimary" (change)="setPrimaryEmail(email)" />
+                Primary
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #noEmails>
+        <div class="empty-inline">No emails added.</div>
+      </ng-template>
+
+      <div class="form-embed-card">
+        <div class="embed-header">Add New Email</div>
+        <app-create-contact-email-form
+          [(ngModel)]="newEmails"
+          (ngModelChange)="onNewEmailsChanged()"
+          name="newCarrierEmails"
+        ></app-create-contact-email-form>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header section-toggle" (click)="toggleSection('phones')">
+      <span><i class="fa-solid fa-phone"></i> Phones ({{ carrier.phones.length }})</span>
+      <i class="fa-solid" [class.fa-chevron-up]="sections.phones" [class.fa-chevron-down]="!sections.phones"></i>
+    </div>
+
+    <div class="section-body" *ngIf="sections.phones">
+      <div class="collection-grid" *ngIf="carrier.phones.length; else noPhones">
+        <div class="collection-card" *ngFor="let phone of carrier.phones; trackBy: trackByPhone">
+          <div class="collection-card-header">
+            <span class="pill" [class.pill-primary]="phone.isPrimary">{{ phone.isPrimary ? 'Primary' : 'Phone' }}</span>
+            <button type="button" class="icon-btn danger" (click)="removePhone(phone)">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+
+          <div class="detail-grid detail-grid-phone">
+            <div>
+              <label>Number</label>
+              <input type="text" [(ngModel)]="phone.number" (ngModelChange)="onPhoneChanged(phone)" placeholder="Phone number" />
+            </div>
+            <div>
+              <label>Extension</label>
+              <input type="text" [(ngModel)]="phone.extension" (ngModelChange)="onPhoneChanged(phone)" placeholder="Extension" />
+            </div>
+            <div>
+              <label>Type</label>
+              <input type="text" [(ngModel)]="phone.type" (ngModelChange)="onPhoneChanged(phone)" placeholder="Type" />
+            </div>
+            <div class="inline-meta detail-span-wide">
+              <label class="primary-toggle">
+                <input type="radio" name="primaryCarrierPhone" [checked]="phone.isPrimary" (change)="setPrimaryPhone(phone)" />
+                Primary
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #noPhones>
+        <div class="empty-inline">No phones added.</div>
+      </ng-template>
+
+      <div class="form-embed-card">
+        <div class="embed-header">Add New Phone</div>
+        <app-create-contact-phone-form
+          [(ngModel)]="newPhones"
+          (ngModelChange)="onNewPhonesChanged()"
+          name="newCarrierPhones"
+        ></app-create-contact-phone-form>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header">
+      <span><i class="fa-solid fa-id-card"></i> Audit Trail</span>
+    </div>
+
+    <div class="section-body">
+      <div class="overview-grid">
+        <div class="audit-row">
+          <span class="meta-label">Created By</span>
+          <span class="meta-value">{{ fullUserName(carrier.createdBy, carrier.createdById) }}</span>
+        </div>
+        <div class="audit-row">
+          <span class="meta-label">Created Date</span>
+          <span class="meta-value">{{ formatDate(carrier.createdDate) }}</span>
+        </div>
+        <div class="audit-row">
+          <span class="meta-label">Updated By</span>
+          <span class="meta-value">{{ fullUserName(carrier.updatedBy, carrier.updatedById) }}</span>
+        </div>
+        <div class="audit-row">
+          <span class="meta-label">Last Updated</span>
+          <span class="meta-value">{{ formatDate(carrier.lastUpdatedOn) }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sticky-actions">
+    <button type="button" class="ghost-btn" (click)="cancel()" [disabled]="isSaving">
+      Cancel
+    </button>
+    <button type="button" class="primary-btn" (click)="save()" [disabled]="isSaving || !hasChanges">
+      <i class="fa-solid fa-floppy-disk"></i>
+      {{ isSaving ? 'Saving...' : 'Save Changes' }}
+    </button>
+  </div>
+</div>
+
+<ng-template #loadingTpl>
+  <div class="loading-state">
+    <i class="fa-solid fa-circle-notch fa-spin"></i>
+    Loading carrier...
+  </div>
+</ng-template>

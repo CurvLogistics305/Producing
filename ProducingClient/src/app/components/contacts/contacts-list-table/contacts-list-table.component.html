@@ -1,0 +1,33 @@
+<div class="p-4">
+  <table class="min-w-full border border-gray-300 rounded">
+    <thead>
+      <tr class="bg-gray-100 text-left">
+        <th class="p-2 border-b">Name</th>
+        <th class="p-2 border-b">Title</th>
+        <th class="p-2 border-b">NickName</th>
+        <th class="p-2 border-b">Primary Email</th>
+        <th class="p-2 border-b">Primary Phone</th>
+        <th class="p-2 border-b">Primary Address</th>
+        <th class="p-2 border-b">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let contact of contacts" class="hover:bg-gray-50">
+        <td class="p-2 border-b">{{ contact.name }}</td>
+        <td class="p-2 border-b">{{ contact.title }}</td>
+        <td class="p-2 border-b">{{ contact.nickName }}</td>
+        <td class="p-2 border-b">{{ getPrimaryEmail(contact.emails) }}</td>
+        <td class="p-2 border-b">{{ getPrimaryPhone(contact.phones) }}</td>
+        <td class="p-2 border-b">{{ getPrimaryAddress(contact.addresses) }}</td>
+        <td class="p-2 border-b">
+          <button
+            class="hover:text-red-600"
+            (click)="onDeleteClick(contact.contactInfoId)"
+          >
+            <i class="fa fa-trash" aria-hidden="true"></i>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

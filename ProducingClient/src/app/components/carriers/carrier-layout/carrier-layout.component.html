@@ -1,0 +1,71 @@
+<div class="carrier-layout-shell">
+  <div class="carrier-layout-header">
+    <button type="button" class="ghost-btn" (click)="goBack()">
+      <i class="fa-solid fa-arrow-left"></i>
+      Back to Carriers
+    </button>
+
+    <button *ngIf="!loading && carrier" type="button" class="primary-btn" (click)="goToEdit()">
+      <i class="fa-solid fa-pen"></i>
+      Edit Carrier
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="state-card">
+    <i class="fa-solid fa-circle-notch fa-spin"></i>
+    Loading carrier...
+  </div>
+
+  <div *ngIf="!loading && errorMessage" class="state-card error-card">
+    {{ errorMessage }}
+  </div>
+
+  <ng-container *ngIf="!loading && !errorMessage && carrier">
+    <div class="profile-card">
+      <div class="profile-top">
+        <div class="profile-main">
+          <span class="section-kicker">Carrier Profile</span>
+          <h1>{{ getDisplayValue(carrier.name) }}</h1>
+          <p>
+            Status: {{ getStatusLabel() }}
+            <span class="divider-dot">&middot;</span>
+            MC: {{ getDisplayValue(carrier.mcNumber) }}
+            <span class="divider-dot">&middot;</span>
+            DOT: {{ getDisplayValue(carrier.dotNumber) }}
+          </p>
+        </div>
+
+        <div class="profile-side">
+          <div class="avatar-frame">
+            <img [src]="carrier.imageUrl || 'assets/avatar/customer.png'" [alt]="carrier.name" />
+          </div>
+          <span class="status-badge">{{ getStatusLabel() }}</span>
+        </div>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-box">
+          <span class="meta-label">Primary Email</span>
+          <span class="meta-value">{{ getPrimaryEmail() }}</span>
+        </div>
+        <div class="meta-box">
+          <span class="meta-label">Primary Phone</span>
+          <span class="meta-value">{{ getPrimaryPhone() }}</span>
+        </div>
+        <div class="meta-box">
+          <span class="meta-label">Primary Country</span>
+          <span class="meta-value">{{ getPrimaryCountry() }}</span>
+        </div>
+        <div class="meta-box">
+          <span class="meta-label">Type</span>
+          <span class="meta-value">{{ getDisplayValue(carrier.type) }}</span>
+        </div>
+      </div>
+    </div>
+
+    <app-carrier-details
+      [carrier]="carrier"
+      [countriesById]="countriesById"
+    ></app-carrier-details>
+  </ng-container>
+</div>

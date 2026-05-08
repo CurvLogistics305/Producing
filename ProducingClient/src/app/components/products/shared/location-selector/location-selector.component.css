@@ -1,0 +1,126 @@
+.location-selector {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    position: relative;
+}
+
+.selected-location {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 8px;
+    background: white;
+}
+
+.remove-btn {
+    background: transparent;
+    border: none;
+    color: red;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.dropdown-container {
+    position: relative;
+    width: 100%;
+}
+
+.dropdown-container,
+.selected-location {
+    border: 1px solid #ddd;
+}
+
+.dropdown-header {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 8px;
+    background: white;
+    cursor: pointer;
+}
+
+.search-input {
+    width: 100%;
+    border: none;
+    outline: none;
+    padding: 8px;
+}
+
+.dropdown-icon {
+    margin-left: auto;
+    font-size: 14px;
+    color: gray;
+}
+
+.dropdown-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 10;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.dropdown-list li {
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.dropdown-list li:hover {
+    background-color: #f1f1f1;
+}
+
+.no-locations {
+    color: red;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.location-form-wrapper {
+    margin-top: 10px;
+    padding-left: 5px;
+    border-left: 2px solid #ddd;
+}
+
+.create-location-link {
+    margin-top: 10px;
+}
+
+.create-link {
+    color: #007bff;
+    font-weight: bold;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.create-link:hover {
+    color: #0056b3;
+}
+
+.back-to-search {
+    margin-top: 10px;
+}
+
+.back-to-search a {
+    font-size: 14px;
+    color: #007bff;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.back-to-search a:hover {
+    color: #0056b3;
+}

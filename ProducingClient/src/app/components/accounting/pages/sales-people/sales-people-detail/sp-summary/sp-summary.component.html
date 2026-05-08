@@ -1,0 +1,88 @@
+<div *ngIf="loading" class="loading-overlay">
+  <mat-spinner diameter="36"></mat-spinner>
+</div>
+
+<ng-container *ngIf="!loading && summary">
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Revenue</div>
+      <div class="kpi-value">{{ summary.revenue | currency }}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">COGS</div>
+      <div class="kpi-value">{{ summary.cogs | currency }}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Gross Profit</div>
+      <div class="kpi-value profit">{{ summary.grossProfit | currency }}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Margin</div>
+      <div class="kpi-value">
+        <span [class]="marginClass(summary.grossMarginPct)" class="margin-badge">
+          {{ summary.grossMarginPct | number:'1.1-1' }}%
+        </span>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Commission Earned</div>
+      <div class="kpi-value profit">{{ summary.commissionEarned | currency }}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Posted Orders</div>
+      <div class="kpi-value">{{ summary.postedOrderCount }}</div>
+    </div>
+  </div>
+
+  <ng-container *ngIf="summary.periodBreakdown.length > 0">
+    <div class="section-title">Monthly Breakdown</div>
+    <div class="period-table-wrapper">
+      <table class="period-table">
+        <thead>
+          <tr>
+            <th>Period</th>
+            <th class="text-right">Orders</th>
+            <th class="text-right">Revenue</th>
+            <th class="text-right">COGS</th>
+            <th class="text-right">Gross Profit</th>
+            <th class="text-right">Margin%</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of summary.periodBreakdown">
+            <td class="period-name">{{ row.period }}</td>
+            <td class="text-right">{{ row.orderCount }}</td>
+            <td class="text-right">{{ row.revenue | currency }}</td>
+            <td class="text-right">{{ row.cogs | currency }}</td>
+            <td class="text-right">{{ row.grossProfit | currency }}</td>
+            <td class="text-right">
+              <span [class]="marginClass(row.grossMarginPct)" class="margin-badge">
+                {{ row.grossMarginPct | number:'1.1-1' }}%
+              </span>
+            </td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td class="period-name">Total</td>
+            <td class="text-right">{{ summary.postedOrderCount }}</td>
+            <td class="text-right">{{ summary.revenue | currency }}</td>
+            <td class="text-right">{{ summary.cogs | currency }}</td>
+            <td class="text-right">{{ summary.grossProfit | currency }}</td>
+            <td class="text-right">
+              <span [class]="marginClass(summary.grossMarginPct)" class="margin-badge">
+                {{ summary.grossMarginPct | number:'1.1-1' }}%
+              </span>
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </ng-container>
+
+  <div *ngIf="summary.periodBreakdown.length === 0" class="empty-state">
+    No posted orders in the selected period.
+  </div>
+</ng-container>
+
+<div *ngIf="!loading && !summary" class="empty-state">No data available.</div>

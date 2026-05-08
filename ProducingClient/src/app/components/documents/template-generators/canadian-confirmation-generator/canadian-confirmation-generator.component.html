@@ -1,0 +1,431 @@
+<div *ngIf="model" class="cc-wrapper">
+
+  <h3 class="cc-title">Canadian Confirmation of Sale (Editor)</h3>
+
+  <form (ngSubmit)="submit()" class="cc-form">
+
+    <!-- SECTION 1 -->
+    <div class="cc-section">
+      <div class="cc-section-header">
+        <div class="cc-section-number">1</div>
+        <div class="cc-section-text">Vendor</div>
+      </div>
+
+      <div class="cc-row">
+        <div class="cc-field">
+          <label>Name</label>
+          <input [(ngModel)]="model.vendorName" name="vendorName" />
+        </div>
+
+        <div class="cc-field full">
+          <label>Address</label>
+          <textarea rows="2" [(ngModel)]="model.vendorAddress" name="vendorAddress"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="cc-section">
+      <div class="cc-section-header">
+        <div class="cc-section-number">2</div>
+        <div class="cc-section-text">Purchaser</div>
+      </div>
+
+      <div class="cc-row">
+        <div class="cc-field">
+          <label>Name</label>
+          <input [(ngModel)]="model.purchaserName" name="purchaserName" />
+        </div>
+
+        <div class="cc-field full">
+          <label>Address</label>
+          <textarea rows="2" [(ngModel)]="model.purchaserAddress" name="purchaserAddress"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3 -->
+    <div class="cc-section">
+      <div class="cc-section-header">
+        <div class="cc-section-number">3</div>
+        <div class="cc-section-text">Exporter</div>
+      </div>
+
+      <div class="cc-row">
+        <div class="cc-field">
+          <label>Name</label>
+          <input [(ngModel)]="model.exporterName" name="exporterName" />
+        </div>
+
+        <div class="cc-field full">
+          <label>Address</label>
+          <textarea rows="2" [(ngModel)]="model.exporterAddress" name="exporterAddress"></textarea>
+        </div>
+
+        <!-- <div class="cc-field full">
+          <label>Exporter Note</label>
+          <input [(ngModel)]="model.exporterNote" name="exporterNote" />
+        </div> -->
+      </div>
+    </div>
+
+    <!-- SECTION 4 -->
+    <div class="cc-section">
+      <div class="cc-section-header">
+        <div class="cc-section-number">4</div>
+        <div class="cc-section-text">Consignee</div>
+      </div>
+
+      <div class="cc-row">
+        <div class="cc-field full">
+          <!-- <input [(ngModel)]="model.consignee" name="consignee" /> -->
+          <input [(ngModel)]="model.consigneeName" name="consigneeName" placeholder="Consignee Name" />
+          <textarea rows="2" [(ngModel)]="model.consigneeAddress" name="consigneeAddress"
+            placeholder="Address"></textarea>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 5 -->
+    <div class="cc-section">
+      <div class="cc-section-header">
+        <div class="cc-section-number">5</div>
+        <div class="cc-section-text">Carrier Information</div>
+      </div>
+
+      <div class="cc-row">
+        <div class="cc-field">
+          <label>Carrier Name (5a)</label>
+          <input [(ngModel)]="model.carrierName" name="carrierName" />
+        </div>
+
+        <div class="cc-field">
+          <label>Place of Direct Shipment to Canada (5b)</label>
+          <!-- <input [(ngModel)]="model.placeOfDirectShipment" name="placeOfDirectShipment" /> -->
+          <input [(ngModel)]="model.placeOfDirectShipmentToCanada" name="placeOfDirectShipmentToCanada" />
+        </div>
+
+        <div class="cc-field">
+          <label>Conveyance Identification No. (5c)</label>
+          <!-- <input [(ngModel)]="model.conveyanceId" name="conveyanceId" /> -->
+          <input [(ngModel)]="model.conveyanceIdentificationNo" name="conveyanceIdentificationNo" />
+        </div>
+
+        <div class="cc-field">
+          <label>Transportation Mode (5d)</label>
+          <input [(ngModel)]="model.transportationMode" name="transportationMode" />
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 6 -->
+    <div class="cc-section">
+      <div class="cc-section-header">
+        <div class="cc-section-number">6</div>
+        <div class="cc-section-text">Dates</div>
+      </div>
+
+      <div class="cc-row">
+        <div class="cc-field">
+          <label>6a. Date of Direct Shipment to Canada</label>
+          <!-- <input type="date" [(ngModel)]="model.dateDirectShipment" name="dateDirectShipment" /> -->
+          <input type="date" [(ngModel)]="model.dateDirectShipmentToCanada" name="dateDirectShipmentToCanada" />
+        </div>
+
+        <div class="cc-field">
+          <label>6b. Date Purchased</label>
+          <input type="date" [(ngModel)]="model.datePurchased" name="datePurchased" />
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 7–10 -->
+    <div class="cc-section">
+      <div class="cc-section-header">
+        <div class="cc-section-number">7–10</div>
+        <div class="cc-section-text">Additional Details</div>
+      </div>
+
+      <div class="cc-row">
+        <div class="cc-field">
+          <label>7. Country of Transshipment</label>
+          <!-- <input [(ngModel)]="model.countryOfTransshipment" name="countryOfTransshipment" /> -->
+          <input [(ngModel)]="model.countryOfTranshipment" name="countryOfTranshipment" />
+        </div>
+
+        <div class="cc-field">
+          <label>8. How Sold</label>
+          <input [(ngModel)]="model.howSold" name="howSold" placeholder="e.g. Telephone" />
+        </div>
+
+        <div class="cc-field">
+          <label>9. Sale Made</label>
+          <input [(ngModel)]="model.saleMade" name="saleMade" placeholder="e.g. F.O.B." />
+        </div>
+
+        <div class="cc-field">
+          <label>10. Currency of Settlement</label>
+          <!-- <input [(ngModel)]="model.currency" name="currency" placeholder="e.g. U.S. Dollars" /> -->
+          <input [(ngModel)]="model.currencyOfSettlement" name="currencyOfSettlement" />
+        </div>
+
+        <!-- <div class="cc-field">
+          <label>Currency Note</label>
+          <input [(ngModel)]="model.currencyNote" name="currencyNote" />
+        </div> -->
+      </div>
+
+      <!-- Check How Sold row (visual checkboxes, not bound yet) -->
+      <div class="cc-how-sold-row">
+        <span class="cc-how-sold-label">8. Check how sold</span>
+
+        <label class="cc-checkbox-label">
+          <input type="checkbox" />
+          telephone
+        </label>
+
+        <label class="cc-checkbox-label">
+          <input type="checkbox" />
+          letter
+        </label>
+
+        <label class="cc-checkbox-label">
+          <input type="checkbox" />
+          facsimile
+        </label>
+
+        <label class="cc-checkbox-label">
+          <input type="checkbox" />
+          in person
+        </label>
+
+        <label class="cc-checkbox-label">
+          <input type="checkbox" />
+          other
+        </label>
+      </div>
+    </div>
+
+    <!-- COMMODITIES TABLE -->
+    <div class="cc-section">
+      <div class="cc-section-header">
+        <div class="cc-section-number">11–17</div>
+        <div class="cc-section-text">Commodities</div>
+      </div>
+
+      <!-- Table header -->
+      <div class="cc-item-header">
+        <div>11. Harmonized System</div>
+        <div>12. Specification of Commodities</div>
+        <div>13. Country of Origin by Commodity</div>
+        <div>14. Net Weight</div>
+        <div>15. No. of Pkgs</div>
+        <div>16. Price per pkg</div>
+        <div>17. Total cost per commodity</div>
+        <div></div>
+      </div>
+
+      <!-- Rows -->
+      <div *ngFor="let item of model.items; let i = index" class="cc-item-row">
+
+        <!-- Column 1 - 90px -->
+        <input class="cc-w-90" placeholder="HS Code" [(ngModel)]="item.harmonizedCode" name="hs{{i}}" />
+
+        <!-- Column 2 - flex (1fr) -->
+        <input class="cc-w-flex" placeholder="Specification" [(ngModel)]="item.specification" name="spec{{i}}" />
+
+        <!-- Column 3 - 110px -->
+        <input class="cc-w-110" placeholder="Origin" [(ngModel)]="item.countryOfOrigin" name="origin{{i}}" />
+
+        <!-- Column 4 - 80px -->
+        <input type="number" class="cc-w-80" placeholder="Net Wt" [(ngModel)]="item.netWeight" name="wt{{i}}"
+          (input)="updateTotals()" />
+
+        <!-- Column 5 - 80px -->
+        <input type="number" class="cc-w-80" placeholder="Pkgs" [(ngModel)]="item.numberOfPackages" name="pkgs{{i}}"
+          (input)="updateTotals()" />
+
+        <!-- Column 6 - 100px -->
+        <input type="number" class="cc-w-100" placeholder="Price/Pkg" [(ngModel)]="item.pricePerPackage"
+          name="price{{i}}" (input)="updateTotals()" />
+
+        <!-- Column 7 - 120px -->
+        <div class="ext cc-w-120">
+          {{ item.totalCost | number: '1.2-2' }}
+        </div>
+
+        <!-- Column 8 - 40px -->
+        <button type="button" class="cc-remove">
+          🗑
+        </button>
+      </div>
+
+      <button type="button" class="cc-add" (click)="addItem()">+ Add Item</button>
+    </div>
+
+    <!-- CHARGES -->
+    <div class="cc-section">
+      <div class="cc-section-header">
+        <div class="cc-section-number">18–22</div>
+        <div class="cc-section-text">Charges & Totals</div>
+      </div>
+
+      <div class="cc-row">
+        <div class="cc-field">
+          <label>18. Purchaser's Order No.</label>
+          <input [(ngModel)]="model.purchaserOrderNumber" name="purchaserOrderNumber" />
+        </div>
+
+        <div class="cc-field">
+          <label>19. Commercial Invoice No.</label>
+          <input [(ngModel)]="model.commercialInvoiceNumber" name="commercialInvoiceNumber" />
+        </div>
+
+        <div class="cc-field">
+          <label>20. Total Weight (Net)</label>
+          <!-- <input type="number" [(ngModel)]="model.totalWeight" name="totalWeight" /> -->
+          <input type="number" [(ngModel)]="model.totalNetWeight" name="totalNetWeight" />
+        </div>
+
+        <div class="cc-field">
+          <label>21. Total cost all commodities</label>
+          <!-- <input type="number" [(ngModel)]="model.totalCost" name="totalCost" /> -->
+          <input type="number" [(ngModel)]="model.totalCostAllCommodities" name="totalCostAllCommodities" />
+        </div>
+
+        <div class="cc-field">
+          <label>22. Special Agreements / Other Charges</label>
+          <!-- <input type="number" [(ngModel)]="model.otherCharges" name="otherCharges" /> -->
+          <div class="cc-field">
+            <label>Pallet Count</label>
+            <input type="number" [(ngModel)]="model.palletCount" name="palletCount" />
+          </div>
+
+          <div class="cc-field">
+            <label>Pallets Charge</label>
+            <input type="number" [(ngModel)]="model.palletsCharge" name="palletsCharge" />
+          </div>
+
+          <div class="cc-field">
+            <label>Brokerage</label>
+            <input type="number" [(ngModel)]="model.brokerage" name="brokerage" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DELIVERY & CROSS-OVER -->
+    <div class="cc-section">
+      <div class="cc-section-header">
+        <div class="cc-section-number">23–26</div>
+        <div class="cc-section-text">Delivery & Cross-Over Declaration</div>
+      </div>
+
+      <div class="cc-row">
+
+        <!-- 23 -->
+        <div class="cc-field">
+          <label>23. Date of delivery (if delivered sale)</label>
+          <input type="date" [(ngModel)]="model.dateOfDeliveryIfDeliveredSale" name="dateOfDeliveryIfDeliveredSale" />
+        </div>
+
+        <!-- 24 -->
+        <div class="cc-field full">
+          <label>24. Transportation charges, expenses and insurance from the place of direct shipment to Canada</label>
+
+          <div class="cc-inline">
+            <span class="cc-sub">Indicate amount:</span>
+            <input type="number" [(ngModel)]="model.transportFromAmount" name="transportFromAmount" />
+          </div>
+
+          <div class="cc-inline-options">
+            <label>
+              <input type="checkbox" [(ngModel)]="model.transportFromIncludedIn21" name="transportFromIncludedIn21" />
+              Included in field 21
+            </label>
+
+            <label>
+              <input type="checkbox" [(ngModel)]="model.transportFromNotIncludedIn21"
+                name="transportFromNotIncludedIn21" />
+              Not included in field 21
+            </label>
+          </div>
+        </div>
+
+        <!-- 25 -->
+        <div class="cc-field full">
+          <label>25. Transportation charges, expenses and insurance to the place of direct shipment to Canada</label>
+
+          <div class="cc-inline">
+            <span class="cc-sub">Indicate amount:</span>
+            <input type="number" [(ngModel)]="model.transportToAmount" name="transportToAmount" />
+          </div>
+
+          <div class="cc-inline-options">
+            <label>
+              <input type="checkbox" [(ngModel)]="model.transportToIncludedIn21" name="transportToIncludedIn21" />
+              Included in field 21
+            </label>
+
+            <label>
+              <input type="checkbox" [(ngModel)]="model.transportToNotIncludedIn21" name="transportToNotIncludedIn21" />
+              Not included in field 21
+            </label>
+          </div>
+        </div>
+
+        <!-- 26 -->
+        <div class="cc-field full">
+          <label>26. CROSS-OVER DECLARATION</label>
+
+          <div class="cc-inline">
+            <span class="cc-sub">Amount:</span>
+            <input type="number" [(ngModel)]="model.crossOverAmount" name="crossOverAmount" />
+          </div>
+
+          <div class="cc-inline-options">
+            <label>
+              <input type="checkbox" [(ngModel)]="model.crossOverIncludedIn21" name="crossOverIncludedIn21" />
+              Broker to Dealer
+            </label>
+
+            <label>
+              <input type="checkbox" [(ngModel)]="model.crossOverNotIncludedIn21" name="crossOverNotIncludedIn21" />
+              Dealer to Broker
+            </label>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SIGNATURES -->
+    <div class="cc-section">
+      <div class="cc-section-header">
+        <div class="cc-section-number">27</div>
+        <div class="cc-section-text">Signatures</div>
+      </div>
+
+      <div class="cc-row">
+        <!-- <div class="cc-field">
+          <label>Signature</label>
+          <input [(ngModel)]="model.signature" name="signature" />
+        </div> -->
+
+        <div class="cc-field">
+          <label>Representing</label>
+          <input [(ngModel)]="model.representing" name="representing" />
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="cc-actions">
+      <button type="button" class="btn-secondary" (click)="cancel()">Cancel</button>
+      <button type="submit" class="btn-primary" [disabled]="loading">
+        {{ loading ? 'Generating…' : 'Generate' }}
+      </button>
+    </div>
+  </form>
+</div>

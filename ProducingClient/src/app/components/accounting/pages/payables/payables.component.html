@@ -1,0 +1,378 @@
+<div class="page-header">
+  <h1>Payables</h1>
+  <p>Track amounts owed to vendors for commodity line items on posted orders.</p>
+</div>
+
+<!-- FILTERS -->
+<div class="filters-container">
+  <div class="filters">
+    <mat-form-field appearance="outline">
+      <mat-label>Vendor</mat-label>
+      <mat-select [(ngModel)]="selectedVendorId" (selectionChange)="applyFilters()">
+        <mat-option [value]="null">All Vendors</mat-option>
+        <mat-option *ngFor="let v of vendors" [value]="v.id">{{ v.name }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>From date</mat-label>
+      <input matInput [matDatepicker]="fromPicker" [(ngModel)]="fromDate" (dateChange)="applyFilters()" />
+      <mat-datepicker-toggle matSuffix [for]="fromPicker"></mat-datepicker-toggle>
+      <mat-datepicker #fromPicker></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>To date</mat-label>
+      <input matInput [matDatepicker]="toPicker" [(ngModel)]="toDate" (dateChange)="applyFilters()" />
+      <mat-datepicker-toggle matSuffix [for]="toPicker"></mat-datepicker-toggle>
+      <mat-datepicker #toPicker></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Show</mat-label>
+      <mat-select [(ngModel)]="showFilter" (selectionChange)="applyFilters()">
+        <mat-option value="all">All</mat-option>
+        <mat-option value="unpaid">Unpaid Only</mat-option>
+        <mat-option value="partial">Partial Only</mat-option>
+        <mat-option value="paid">Paid Only</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-stroked-button color="primary" (click)="clearFilters()">
+      <mat-icon>clear</mat-icon>
+      Clear
+    </button>
+  </div>
+</div>
+
+<!-- PANEL ACTIONS -->
+<div class="panel-actions">
+  <button mat-stroked-button (click)="expandAll()">
+    <mat-icon>unfold_more</mat-icon>
+    Expand All
+  </button>
+  <button mat-stroked-button (click)="collapseAll()">
+    <mat-icon>unfold_less</mat-icon>
+    Collapse All
+  </button>
+</div>
+
+<!-- SUMMARY -->
+<div class="summary">
+  <div><strong>Total Payable:</strong> {{ totalPayable | currency }}</div>
+  <div><strong>Paid:</strong> {{ totalPaid | currency }}</div>
+  <div class="summary-remaining"><strong>Remaining:</strong> {{ totalRemaining | currency }}</div>
+  <div><strong>Lines:</strong> {{ totalRows }}</div>
+  <div><strong>Vendors:</strong> {{ totalVendors }}</div>
+</div>
+
+<!-- GROUPS -->
+<mat-accordion multi="true">
+  <mat-expansion-panel
+    *ngFor="let group of groupedPayables; trackBy: trackVendor"
+    [expanded]="expandedVendorIds.has(group.vendorId)"
+    (opened)="toggleVendor(group.vendorId, true)"
+    (closed)="toggleVendor(group.vendorId, false)"
+  >
+    <mat-expansion-panel-header>
+      <mat-panel-title>{{ group.vendorName }}</mat-panel-title>
+      <mat-panel-description>
+        <span class="vendor-open-balance">Open: {{ group.totalRemaining | currency }}</span>
+        <button
+          mat-raised-button
+          color="accent"
+          class="pay-selected-btn"
+          [disabled]="getSelectedRowsForVendor(group).length === 0"
+          (click)="$event.stopPropagation(); openBatchModal(group)"
+        >
+          Pay Selected ({{ getSelectedRowsForVendor(group).length }})
+        </button>
+      </mat-panel-description>
+    </mat-expansion-panel-header>
+
+    <table mat-table [dataSource]="group.rows" multiTemplateDataRows [trackBy]="trackRow">
+
+      <!-- Select -->
+      <ng-container matColumnDef="select">
+        <th mat-header-cell *matHeaderCellDef class="col-select">
+          <mat-checkbox
+            [checked]="isAllVendorSelected(group)"
+            [indeterminate]="isSomeVendorSelected(group)"
+            (change)="toggleAllVendor(group, $event.checked)"
+          ></mat-checkbox>
+        </th>
+        <td mat-cell *matCellDef="let row" class="col-select">
+          <mat-checkbox
+            [checked]="isRowSelected(row)"
+            [disabled]="row.originalAmount < 0 || getRemaining(row) <= 0"
+            (change)="onRowSelectChange(row, $event.checked)"
+          ></mat-checkbox>
+        </td>
+      </ng-container>
+
+      <!-- Expand toggle -->
+      <ng-container matColumnDef="expand">
+        <th mat-header-cell *matHeaderCellDef class="col-expand"></th>
+        <td mat-cell *matCellDef="let row" class="col-expand">
+          <button
+            *ngIf="hasPaymentHistory(row)"
+            mat-icon-button
+            class="expand-btn"
+            (click)="toggleRowExpand(row)"
+          >
+            <mat-icon>{{ isRowExpanded(row) ? 'expand_less' : 'expand_more' }}</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <!-- Payment history detail row -->
+      <ng-container matColumnDef="paymentHistory">
+        <td mat-cell *matCellDef="let row" [attr.colspan]="displayedColumns.length" class="history-cell">
+          <div class="history-container" *ngIf="isRowExpanded(row) && row.payments?.length">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Amount</th>
+                  <th>Check #</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let p of row.payments">
+                  <td>{{ p.paidDate | date:'shortDate' }}</td>
+                  <td>{{ p.amount | currency }}</td>
+                  <td>{{ p.checkNumber || '—' }}</td>
+                  <td>{{ p.notes || '—' }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </td>
+      </ng-container>
+
+      <!-- Doc # -->
+      <ng-container matColumnDef="documentNumber">
+        <th mat-header-cell *matHeaderCellDef>Doc #</th>
+        <td mat-cell *matCellDef="let row">
+          <a class="order-link" (click)="navigateToOrder(row.orderId)">
+            {{ row.documentNumber || '—' }}
+          </a>
+        </td>
+      </ng-container>
+
+      <!-- Ship Date -->
+      <ng-container matColumnDef="shipDate">
+        <th mat-header-cell *matHeaderCellDef>Ship Date</th>
+        <td mat-cell *matCellDef="let row">{{ row.shipDate | date }}</td>
+      </ng-container>
+
+      <!-- Ref # -->
+      <ng-container matColumnDef="referenceNumber">
+        <th mat-header-cell *matHeaderCellDef>Ref #</th>
+        <td mat-cell *matCellDef="let row">{{ row.referenceNumber || '—' }}</td>
+      </ng-container>
+
+      <!-- Original Amount -->
+      <ng-container matColumnDef="originalAmount">
+        <th mat-header-cell *matHeaderCellDef>Original Amt</th>
+        <td mat-cell *matCellDef="let row">{{ row.originalAmount | currency }}</td>
+      </ng-container>
+
+      <!-- Amount Paid -->
+      <ng-container matColumnDef="amountPaid">
+        <th mat-header-cell *matHeaderCellDef>Paid</th>
+        <td mat-cell *matCellDef="let row">{{ (row.amountPaid ?? 0) | currency }}</td>
+      </ng-container>
+
+      <!-- Remaining -->
+      <ng-container matColumnDef="remaining">
+        <th mat-header-cell *matHeaderCellDef>Remaining</th>
+        <td mat-cell *matCellDef="let row" [class.remaining-positive]="getRemaining(row) > 0">
+          {{ getRemaining(row) | currency }}
+        </td>
+      </ng-container>
+
+      <!-- Status -->
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let row">
+          <span
+            class="status-badge"
+            [class.status-paid]="getPaymentStatus(row) === 'Paid'"
+            [class.status-partial]="getPaymentStatus(row) === 'Partial'"
+            [class.status-unpaid]="getPaymentStatus(row) === 'Unpaid'"
+            [class.status-credit]="getPaymentStatus(row) === 'Credit'"
+          >{{ getPaymentStatus(row) }}</span>
+        </td>
+      </ng-container>
+
+      <!-- Check # -->
+      <ng-container matColumnDef="checkNumber">
+        <th mat-header-cell *matHeaderCellDef>Check #</th>
+        <td mat-cell *matCellDef="let row">
+          <input
+            class="inline-input"
+            type="text"
+            [(ngModel)]="row.checkNumber"
+            (blur)="onCheckNumberBlur(row)"
+            placeholder="—"
+            maxlength="50"
+          />
+        </td>
+      </ng-container>
+
+      <!-- Discount -->
+      <ng-container matColumnDef="discount">
+        <th mat-header-cell *matHeaderCellDef>Discount</th>
+        <td mat-cell *matCellDef="let row">
+          <input
+            class="inline-input inline-input--number"
+            type="text"
+            [value]="discountDisplays.get(row.orderProductId) ?? ''"
+            (input)="onDiscountInput(row, $event)"
+            (blur)="onDiscountBlur(row, $event)"
+            placeholder="$0.00"
+          />
+        </td>
+      </ng-container>
+
+      <!-- Paid Date -->
+      <ng-container matColumnDef="paidDate">
+        <th mat-header-cell *matHeaderCellDef>Paid Date</th>
+        <td mat-cell *matCellDef="let row">
+          <input
+            class="inline-input inline-input--date"
+            type="date"
+            [ngModel]="row.paidDate | date:'yyyy-MM-dd'"
+            (change)="row.paidDate = $any($event.target).value || null; onPaidDateChange(row)"
+          />
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr
+        mat-row
+        *matRowDef="let row; columns: displayedColumns"
+        [class.paid-row]="row.isPaid"
+        [class.partial-row]="getPaymentStatus(row) === 'Partial'"
+      ></tr>
+      <tr
+        mat-row
+        *matRowDef="let row; columns: ['paymentHistory']"
+        class="history-row"
+      ></tr>
+    </table>
+
+    <!-- Vendor Footer Totals -->
+    <div class="vendor-footer">
+      <div class="vendor-footer-cell">
+        <span class="footer-label">Original</span>
+        <span>{{ group.totalOriginal | currency }}</span>
+      </div>
+      <div class="vendor-footer-cell">
+        <span class="footer-label">Paid</span>
+        <span>{{ group.totalPaid | currency }}</span>
+      </div>
+      <div class="vendor-footer-cell">
+        <span class="footer-label">Remaining</span>
+        <span [class.remaining-positive]="group.totalRemaining > 0">{{ group.totalRemaining | currency }}</span>
+      </div>
+    </div>
+
+  </mat-expansion-panel>
+</mat-accordion>
+
+<!-- BATCH PAYMENT MODAL -->
+<div *ngIf="showBatchModal" class="modal-overlay" (click)="cancelBatchPayment()">
+  <div class="modal-card batch-modal-card" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3 class="modal-title">Pay Selected ({{ batchModalRows.length }} {{ batchModalRows.length === 1 ? 'line' : 'lines' }})</h3>
+      <p class="modal-subtitle">Enter the payment details to apply to all selected lines.</p>
+    </div>
+
+    <!-- Selected rows summary with per-row amounts -->
+    <div class="batch-summary-wrapper">
+      <table class="batch-summary-table">
+        <thead>
+          <tr>
+            <th>Doc #</th>
+            <th>Ship Date</th>
+            <th>Ref #</th>
+            <th>Remaining</th>
+            <th>Amount to Apply</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of batchModalRows; let i = index">
+            <td>{{ row.documentNumber || '—' }}</td>
+            <td>{{ row.shipDate | date:'shortDate' }}</td>
+            <td>{{ row.referenceNumber || '—' }}</td>
+            <td [class.remaining-positive]="getRemaining(row) > 0">{{ getRemaining(row) | currency }}</td>
+            <td>
+              <input
+                type="number"
+                class="modal-input modal-input--amount"
+                [(ngModel)]="batchModalAmounts[i]"
+                min="0"
+                step="0.01"
+                placeholder="0.00"
+              />
+            </td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr class="batch-total-row">
+            <td colspan="3"><strong>Total Applied</strong></td>
+            <td></td>
+            <td><strong>{{ batchModalTotalApplied | currency }}</strong></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="modal-field">
+      <label class="modal-label">Check # <span class="required-mark">*</span></label>
+      <input
+        type="text"
+        class="modal-input"
+        [(ngModel)]="batchCheckNumber"
+        placeholder="Enter check number"
+        maxlength="50"
+        autocomplete="off"
+      />
+    </div>
+
+    <div class="modal-field">
+      <label class="modal-label">Paid Date <span class="required-mark">*</span></label>
+      <input
+        type="date"
+        class="modal-input"
+        [(ngModel)]="batchPaidDate"
+      />
+    </div>
+
+    <div class="modal-field">
+      <label class="modal-label">Notes <span class="required-mark">*</span></label>
+      <textarea
+        class="modal-input modal-textarea"
+        [(ngModel)]="batchNotes"
+        placeholder="e.g. Payment for March invoices — check cleared on 4/21"
+        rows="3"
+        maxlength="500"
+      ></textarea>
+    </div>
+
+    <div class="modal-footer">
+      <button mat-stroked-button (click)="cancelBatchPayment()">Cancel</button>
+      <button
+        mat-raised-button
+        color="primary"
+        [disabled]="!isBatchModalValid"
+        (click)="confirmBatchPayment()"
+      >
+        Confirm Payment
+      </button>
+    </div>
+  </div>
+</div>

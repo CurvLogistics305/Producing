@@ -1,0 +1,81 @@
+.header-container {
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  margin-bottom: 20px;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  padding: 0 20px;
+  height: 50px;
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+}
+
+.header-title span {
+  font-weight: bold;
+  margin-right: 6px;
+}
+
+.header-title img {
+  width: 16px;
+  height: 16px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+.saved-filters-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  margin-right: 20px;
+  padding-right: 10px;
+  border-right: 1px solid #6a7081;
+}
+
+.icon-buttons {
+  display: flex;
+  align-items: center;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+.icon-btn img {
+  width: 16px;
+  height: 16px;
+}
+.sort-by {
+  border-right: 1px solid #6a7081;
+  padding-right: 10px;
+}
+.view-toggle {
+  display: flex;
+}
+
+.view-toggle-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  cursor: pointer;
+}
+
+.view-toggle-btn.active {
+  border-bottom: 1px solid #ff6b6b;
+}

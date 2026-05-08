@@ -1,0 +1,24 @@
+<div class="audit-card">
+  <div class="audit-header">
+    <h3>Header Changes</h3>
+  </div>
+
+  <div *ngIf="loading" class="audit-empty">Loading...</div>
+
+  <div *ngIf="!loading && logs.length === 0" class="audit-empty">
+    No header changes recorded yet.
+  </div>
+
+  <div class="audit-list" *ngIf="!loading && logs.length > 0">
+    <div class="audit-row" *ngFor="let log of logs">
+      <span class="audit-date">{{ log.createdAt | date: 'MM/dd/yyyy HH:mm' }}</span>
+      <span class="audit-user">{{ log.user?.firstName }} {{ log.user?.lastName }}</span>
+      <span class="audit-field">{{ log.fieldName }}</span>
+      <span class="audit-change">
+        <span class="old-val">{{ log.oldValue || '—' }}</span>
+        <span class="arrow">→</span>
+        <span class="new-val">{{ log.newValue || '—' }}</span>
+      </span>
+    </div>
+  </div>
+</div>

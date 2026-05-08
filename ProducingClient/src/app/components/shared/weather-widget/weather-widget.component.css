@@ -1,0 +1,68 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.weather-card {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.overlay {
+  background: rgba(0, 0, 0, 0.45);
+  padding: 16px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.weather-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.weather-header .city {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.weather-header .date {
+  font-size: 13px;
+  color: #fff;
+}
+
+.weather-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.weather-body .icon {
+  font-size: 48px;
+  color: #f39c12; /* sun color */
+}
+
+.weather-body .temp {
+  text-align: right;
+}
+
+.weather-body .temp .current {
+  font-size: 28px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.weather-body .temp .range {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #fff;
+}

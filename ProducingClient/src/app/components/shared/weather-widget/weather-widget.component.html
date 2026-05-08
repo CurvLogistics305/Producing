@@ -1,0 +1,21 @@
+<div class="weather-card" [ngStyle]="{ 'background-image': backgroundImage }">
+  <div class="overlay">
+    <div class="weather-header">
+      <h2 class="city">{{ city }}</h2>
+      <span class="date">{{ date }}</span>
+    </div>
+
+    <div class="weather-body">
+      <div class="icon">
+        <i class="fa" [ngClass]="weatherIcon"></i>
+      </div>
+      <div class="temp">
+        <span class="current">{{ currentTemp }}&deg;</span>
+        <div class="range">
+          <span class="high">H: {{ high }}&deg;</span>
+          <span class="low">L: {{ low }}&deg;</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

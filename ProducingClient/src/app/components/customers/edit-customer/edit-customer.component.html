@@ -1,0 +1,418 @@
+<div class="customer-edit-shell" *ngIf="!isLoading; else loadingTpl">
+  <div class="customer-edit-header">
+    <button type="button" class="ghost-btn" (click)="goBack()">
+      <i class="fa-solid fa-arrow-left"></i>
+      Back to Customer
+    </button>
+  </div>
+
+  <div class="profile-card">
+    <div class="profile-top">
+      <div class="profile-main">
+        <span class="section-kicker">Customer Edit</span>
+        <h1>{{ updateDto.name || customer.name }}</h1>
+        <p>
+          Status: {{ getSelectedStatusName() }}
+          <span class="divider-dot">&middot;</span>
+          Balance: {{ formatCurrency(customer.balance) }}
+        </p>
+      </div>
+
+      <div class="profile-side">
+        <div class="avatar-frame">
+          <img
+            [src]="updateDto.imageUrl || customer.imageUrl || defaultAvatar"
+            (error)="onAvatarError($event)"
+            [alt]="customer.name"
+          />
+          <button type="button" class="avatar-edit" (click)="triggerFileInput($event)">
+            <i class="fa-solid fa-pen"></i>
+          </button>
+        </div>
+
+        <input
+          type="file"
+          #fileInput
+          hidden
+          (change)="onAvatarSelected($event)"
+        />
+
+        <span class="status-badge">{{ getSelectedStatusName() }}</span>
+      </div>
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-box">
+        <span class="meta-label">Primary Email</span>
+        <span class="meta-value">{{ getPrimaryEmail() }}</span>
+      </div>
+      <div class="meta-box">
+        <span class="meta-label">Primary Phone</span>
+        <span class="meta-value">{{ getPrimaryPhone() }}</span>
+      </div>
+      <div class="meta-box">
+        <span class="meta-label">Tax ID</span>
+        <span class="meta-value">{{ getDisplayValue(updateDto.taxId) }}</span>
+      </div>
+      <div class="meta-box">
+        <span class="meta-label">Customer ID</span>
+        <span class="meta-value">#{{ customer.customerId }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header">
+      <span><i class="fa-solid fa-pen-to-square"></i> Core Details</span>
+    </div>
+
+    <div class="section-body">
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Customer Name</label>
+          <input
+            type="text"
+            [(ngModel)]="updateDto.name"
+            (ngModelChange)="markDirty()"
+            placeholder="Customer name"
+          />
+        </div>
+
+        <div class="form-field">
+          <label>Status</label>
+          <select
+            [(ngModel)]="updateDto.customerStatusId"
+            (ngModelChange)="markDirty()"
+          >
+            <option *ngFor="let status of customerStatuses" [value]="status.customerStatusId">
+              {{ status.statusName }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label>Tax ID</label>
+          <input
+            type="text"
+            [(ngModel)]="updateDto.taxId"
+            (ngModelChange)="markDirty()"
+            placeholder="Tax ID"
+          />
+        </div>
+      </div>
+
+      <div class="roles-panel roles-panel-card">
+        <span class="panel-label">Customer Roles</span>
+        <div class="roles-container">
+          <label class="role-chip" *ngFor="let role of customerRoles">
+            <input
+              type="checkbox"
+              [checked]="updateDto.roleIds.includes(role.customerRoleId)"
+              (change)="toggleRole(role.customerRoleId)"
+            />
+            <span>{{ role.name }}</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-field form-field-wide extra-info-panel">
+        <label>Extra Information</label>
+        <textarea
+          rows="4"
+          [(ngModel)]="updateDto.extraInformation"
+          (ngModelChange)="markDirty()"
+          placeholder="Additional notes about this customer"
+        ></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header">
+      <span><i class="fa-solid fa-id-card"></i> Audit Trail</span>
+    </div>
+
+    <div class="section-body">
+      <div class="overview-grid">
+        <div class="audit-row">
+          <span class="meta-label">Created By</span>
+          <span class="meta-value">{{ fullUserName(customer.createdBy, customer.createdById) }}</span>
+        </div>
+        <div class="audit-row">
+          <span class="meta-label">Created Date</span>
+          <span class="meta-value">{{ formatDate(customer.createdDate) }}</span>
+        </div>
+        <div class="audit-row">
+          <span class="meta-label">Updated By</span>
+          <span class="meta-value">{{ fullUserName(customer.updatedBy, customer.updatedById) }}</span>
+        </div>
+        <div class="audit-row">
+          <span class="meta-label">Last Updated</span>
+          <span class="meta-value">{{ formatDate(customer.lastUpdatedOn) }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header section-toggle" (click)="toggleSection('contacts')">
+      <span><i class="fa-solid fa-users"></i> Contact Links ({{ customer.customerContacts.length }})</span>
+      <i class="fa-solid" [class.fa-chevron-up]="sections.contacts" [class.fa-chevron-down]="!sections.contacts"></i>
+    </div>
+
+    <div class="section-body" *ngIf="sections.contacts">
+      <div class="collection-grid" *ngIf="customer.customerContacts.length; else noCustomerContacts">
+        <div class="collection-card" *ngFor="let contact of customer.customerContacts">
+          <div class="collection-card-header">
+            <span class="pill">Contact</span>
+            <div class="collection-actions">
+              <button type="button" class="icon-btn" (click)="editContact(contact.contactInfoId)">
+                <i class="fa-solid fa-pen"></i>
+              </button>
+              <button type="button" class="icon-btn danger" (click)="removeContact(contact.contactInfoId)">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="detail-grid detail-grid-contact">
+            <div>
+              <label>Name</label>
+              <span class="meta-value">{{ getDisplayValue(contact.contactInfo?.name || contact.name) }}</span>
+            </div>
+            <div>
+              <label>Title</label>
+              <span class="meta-value">{{ getDisplayValue(contact.contactInfo?.title) }}</span>
+            </div>
+            <div>
+              <label>Nickname</label>
+              <span class="meta-value">{{ getDisplayValue(contact.contactInfo?.nickName) }}</span>
+            </div>
+            <div>
+              <label>Date of Birth</label>
+              <span class="meta-value">{{ formatDate(contact.contactInfo?.dateOfBirth) }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #noCustomerContacts>
+        <div class="empty-inline">No linked contacts available.</div>
+      </ng-template>
+
+      <div class="form-embed-card" *ngIf="showContactSelector">
+        <div class="embed-header">Link Existing Contact</div>
+
+        <div *ngIf="!creatingInlineContact">
+          <app-contact-info-dropdown
+            [contactInfoId]="null"
+            (valueChange)="onContactSelected($event)"
+          ></app-contact-info-dropdown>
+
+          <div class="inline-actions contact-link-actions">
+            <button type="button" class="btn primary" (click)="toggleInlineContact($event)">
+              Create Contact Inline
+            </button>
+          </div>
+        </div>
+
+        <div *ngIf="creatingInlineContact">
+          <app-contact-info-inline-form (contactCreated)="onContactCreated($event)"></app-contact-info-inline-form>
+
+          <div class="inline-actions">
+            <button type="button" class="ghost-btn" (click)="cancelInlineContact()">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="inline-actions" *ngIf="!showContactSelector">
+        <button type="button" class="btn primary" (click)="addAnotherContact()">
+          Link Another Contact
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header section-toggle" (click)="toggleSection('addresses')">
+      <span><i class="fa-solid fa-location-dot"></i> Addresses ({{ customer.addresses.length }})</span>
+      <i class="fa-solid" [class.fa-chevron-up]="sections.addresses" [class.fa-chevron-down]="!sections.addresses"></i>
+    </div>
+
+    <div class="section-body" *ngIf="sections.addresses">
+      <div class="collection-grid" *ngIf="customer.addresses.length; else noAddresses">
+        <div class="collection-card" *ngFor="let address of customer.addresses; trackBy: trackByAddress">
+          <div class="collection-card-header">
+            <span class="pill" [class.pill-primary]="address.isPrimary">{{ address.isPrimary ? 'Primary' : 'Address' }}</span>
+            <button type="button" class="icon-btn danger" (click)="removeAddress(address)">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+
+          <div class="detail-grid detail-grid-address">
+            <div>
+              <label>Line 1</label>
+              <input type="text" [(ngModel)]="address.line1" (ngModelChange)="onAddressChanged(address)" placeholder="Line 1" />
+            </div>
+            <div>
+              <label>Line 2</label>
+              <input type="text" [(ngModel)]="address.line2" (ngModelChange)="onAddressChanged(address)" placeholder="Line 2" />
+            </div>
+            <div>
+              <label>City</label>
+              <input type="text" [(ngModel)]="address.city" (ngModelChange)="onAddressChanged(address)" placeholder="City" />
+            </div>
+            <div>
+              <label>State</label>
+              <input type="text" [(ngModel)]="address.state" (ngModelChange)="onAddressChanged(address)" placeholder="State" />
+            </div>
+            <div>
+              <label>ZIP</label>
+              <input type="text" [(ngModel)]="address.zip" (ngModelChange)="onAddressChanged(address)" placeholder="ZIP" />
+            </div>
+            <div class="inline-meta">
+              <label class="primary-toggle">
+                <input type="radio" name="primaryAddress" [checked]="address.isPrimary" (change)="setPrimaryAddress(address)" />
+                Primary
+              </label>
+              <span class="collection-type">{{ address.type || 'N/A' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #noAddresses>
+        <div class="empty-inline">No addresses added.</div>
+      </ng-template>
+
+      <div class="form-embed-card">
+        <div class="embed-header">Add New Address</div>
+        <app-create-contact-address-form
+          [(ngModel)]="newAddresses"
+          (ngModelChange)="onNewAddressesChanged()"
+          name="newAddresses"
+        ></app-create-contact-address-form>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header section-toggle" (click)="toggleSection('emails')">
+      <span><i class="fa-solid fa-envelope"></i> Emails ({{ customer.emails.length }})</span>
+      <i class="fa-solid" [class.fa-chevron-up]="sections.emails" [class.fa-chevron-down]="!sections.emails"></i>
+    </div>
+
+    <div class="section-body" *ngIf="sections.emails">
+      <div class="collection-grid" *ngIf="customer.emails.length; else noEmails">
+        <div class="collection-card" *ngFor="let email of customer.emails; trackBy: trackByEmail">
+          <div class="collection-card-header">
+            <span class="pill" [class.pill-primary]="email.isPrimary">{{ email.isPrimary ? 'Primary' : 'Email' }}</span>
+            <button type="button" class="icon-btn danger" (click)="removeEmail(email)">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+
+          <div class="detail-grid detail-grid-email">
+            <div class="detail-span-wide">
+              <label>Email Address</label>
+              <input type="email" [(ngModel)]="email.emailAddress" (ngModelChange)="onEmailChanged(email)" placeholder="Email address" />
+            </div>
+            <div class="inline-meta detail-span-wide">
+              <label class="primary-toggle">
+                <input type="radio" name="primaryEmail" [checked]="email.isPrimary" (change)="setPrimaryEmail(email)" />
+                Primary
+              </label>
+              <span class="collection-type">{{ email.type || 'N/A' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #noEmails>
+        <div class="empty-inline">No emails added.</div>
+      </ng-template>
+
+      <div class="form-embed-card">
+        <div class="embed-header">Add New Email</div>
+        <app-create-contact-email-form
+          [(ngModel)]="newEmails"
+          (ngModelChange)="onNewEmailsChanged()"
+          name="newEmails"
+        ></app-create-contact-email-form>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header section-toggle" (click)="toggleSection('phones')">
+      <span><i class="fa-solid fa-phone"></i> Phones ({{ customer.phones.length }})</span>
+      <i class="fa-solid" [class.fa-chevron-up]="sections.phones" [class.fa-chevron-down]="!sections.phones"></i>
+    </div>
+
+    <div class="section-body" *ngIf="sections.phones">
+      <div class="collection-grid" *ngIf="customer.phones.length; else noPhones">
+        <div class="collection-card" *ngFor="let phone of customer.phones; trackBy: trackByPhone">
+          <div class="collection-card-header">
+            <span class="pill" [class.pill-primary]="phone.isPrimary">{{ phone.isPrimary ? 'Primary' : 'Phone' }}</span>
+            <button type="button" class="icon-btn danger" (click)="removePhone(phone)">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+
+          <div class="detail-grid detail-grid-phone">
+            <div>
+              <label>Number</label>
+              <input type="text" [(ngModel)]="phone.number" (ngModelChange)="onPhoneChanged(phone)" placeholder="Phone number" />
+            </div>
+            <div>
+              <label>Extension</label>
+              <input type="text" [(ngModel)]="phone.extension" (ngModelChange)="onPhoneChanged(phone)" placeholder="Ext" />
+            </div>
+            <div class="inline-meta">
+              <label class="primary-toggle">
+                <input type="radio" name="primaryPhone" [checked]="phone.isPrimary" (change)="setPrimaryPhone(phone)" />
+                Primary
+              </label>
+              <span class="collection-type">{{ phone.type || 'N/A' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #noPhones>
+        <div class="empty-inline">No phones added.</div>
+      </ng-template>
+
+      <div class="form-embed-card">
+        <div class="embed-header">Add New Phone</div>
+        <app-create-contact-phone-form
+          [(ngModel)]="newPhones"
+          (ngModelChange)="onNewPhonesChanged()"
+          name="newPhones"
+        ></app-create-contact-phone-form>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer" *ngIf="hasChanges">
+    <div class="footer-inner">
+      <span class="warning">Unsaved changes</span>
+
+      <div class="actions">
+        <button class="btn secondary" type="button" (click)="cancel()">Cancel</button>
+        <button class="btn primary" type="button" (click)="save()" [disabled]="isSaving">
+          {{ isSaving ? 'Saving...' : 'Save Changes' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #loadingTpl>
+  <div class="loading-shell">
+    <div class="state-card">
+      <i class="fa-solid fa-circle-notch fa-spin"></i>
+      Loading customer...
+    </div>
+  </div>
+</ng-template>

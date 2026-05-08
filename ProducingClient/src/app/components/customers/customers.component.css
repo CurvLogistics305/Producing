@@ -1,0 +1,6 @@
+.create-customer-btn {
+  background-color: #3f51b5; /* Material blue color */
+  color: white;
+  padding: 5px 15px;
+  cursor: pointer;
+}

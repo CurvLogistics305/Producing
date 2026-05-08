@@ -1,0 +1,22 @@
+<div class="status-change">
+  <select class="status-select" [(ngModel)]="selectedStatusId" required>
+    <option [ngValue]="null" disabled>Update Status</option>
+
+    <option *ngFor="let s of statuses" [ngValue]="s.orderStatusId">
+      {{ s.name }}
+    </option>
+  </select>
+
+  <input
+    class="status-comment"
+    type="text"
+    placeholder="Comment... (required)"
+    [(ngModel)]="comment"
+  />
+
+  <button type="button" class="status-update-btn" (click)="submit()">
+    Change Status
+  </button>
+</div>
+
+<!-- [disabled]="!selectedStatusId || !comment?.trim()" -->

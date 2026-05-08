@@ -1,0 +1,33 @@
+<div class="location-info-selector" *ngIf="creatingNewLocationInfo">
+    <h4>Select Location Info</h4>
+
+    <!-- Location Selector -->
+    <div class="form-section">
+        <label>Choose Location</label>
+        <app-location-selector [value]="selectedLocationId" (valueChange)="selectedLocationId = $event">
+        </app-location-selector>
+    </div>
+
+    <!-- Appointment Creator -->
+    <div class="form-section">
+        <label>Create Appointment</label>
+        <app-appointment-creator (appointmentCreated)="handleAppointmentCreated($event)">
+        </app-appointment-creator>
+    </div>
+
+    <!-- Finalize -->
+    <button type="button" [disabled]="!canCreateLocationInfo" (click)="createLocationInfo()" class="submit-button">
+        Confirm Location Info
+    </button>
+</div>
+
+<div class="location-info-summary" *ngIf="!creatingNewLocationInfo && locationInfoView">
+    <h4>📦 Location Info</h4>
+    <p><strong>Location:</strong> {{ locationInfoView.location?.name }}</p>
+    <p><strong>Appointment:</strong> {{ locationInfoView.appointment?.confirmationNumber }}
+        ({{ locationInfoView.appointment?.startDate }} - {{ locationInfoView.appointment?.endDate }})
+    </p>
+
+    <button type="button" class="edit-btn" (click)="creatingNewLocationInfo = true">Reset</button>
+    <!-- NOTE: Reset munet me kon Edit me modifiku, must load form with data -->
+</div>

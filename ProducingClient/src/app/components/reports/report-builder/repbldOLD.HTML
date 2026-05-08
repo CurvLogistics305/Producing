@@ -1,0 +1,351 @@
+<div class="p-6 max-w-5xl mx-auto space-y-6">
+  <h2 class="text-xl font-semibold">Report Builder</h2>
+
+  <!-- FROM -->
+  <div class="border p-4 rounded bg-white">
+    <label class="block font-medium mb-1">From Table</label>
+    <!-- <input
+      [(ngModel)]="definition.from"
+      class="border rounded px-3 py-2 w-full"
+      placeholder="e.g. Customers c"
+    /> -->
+    <select
+      class="w-full border rounded px-3 py-2"
+      [(ngModel)]="definition.from"
+      (change)="onTableChange()"
+    >
+      <option *ngFor="let tbl of tableSchemas" [value]="tbl.name">
+        {{ tbl.displayName }}
+      </option>
+    </select>
+  </div>
+
+  <!-- ====================== SMART JOIN SUGGESTIONS ====================== -->
+  <div *ngIf="suggestedJoins.length" class="border p-4 rounded bg-white">
+    <h3 class="font-semibold mb-2">Suggested Joins</h3>
+
+    <div
+      *ngFor="let j of suggestedJoins"
+      class="flex items-start gap-3 border rounded p-2 mb-2 hover:bg-gray-50 transition"
+      [style.marginLeft.px]="j.parent ? 20 : 0"
+    >
+      <input
+        type="checkbox"
+        [(ngModel)]="j.selected"
+        (change)="toggleJoinSuggestion(j)"
+      />
+
+      <div class="flex-1">
+        <div class="flex items-center gap-2">
+          <select
+            [(ngModel)]="j.type"
+            (change)="onJoinTypeChange(j, $event)"
+            class="text-xs border rounded px-1 py-0.5 bg-white"
+          >
+            <option>INNER</option>
+            <option>LEFT</option>
+          </select>
+
+          <div class="font-medium text-sm text-gray-900">
+            JOIN <span class="text-blue-700">{{ j.table }}</span>
+          </div>
+        </div>
+
+        <div class="text-xs text-gray-600">{{ j.on }}</div>
+        <div *ngIf="j.hint" class="text-xs text-gray-400 italic">
+          {{ j.hint }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SELECT -->
+  <div class="border p-4 rounded bg-white">
+    <div class="flex items-center justify-between mb-2">
+      <h3 class="font-semibold">Select Columns</h3>
+
+      <button type="button" (click)="addSelect()" class="text-blue-600 text-sm">
+        + Add Column
+      </button>
+    </div>
+
+    <div
+      *ngFor="let c of definition.select; let i = index"
+      class="flex gap-3 mb-2 items-center"
+    >
+      <!-- Column selector -->
+      <select
+        class="border rounded px-2 py-1 flex-1"
+        [(ngModel)]="c.expr"
+        (ngModelChange)="onSelectColumnChange(c, $event)"
+      >
+        <option value="" disabled>Select column</option>
+        <option *ngFor="let col of selectedTable?.columns || []" [value]="col">
+          {{ col }}
+        </option>
+        <!-- optional custom -->
+        <option value="__custom__">Custom...</option>
+      </select>
+
+      <!-- alias -->
+      <input
+        [(ngModel)]="c.alias"
+        class="border px-2 py-1 w-40"
+        placeholder="Alias"
+      />
+
+      <!-- remove -->
+      <button
+        type="button"
+        (click)="removeSelect(i)"
+        class="text-red-600 text-sm"
+      >
+        Remove
+      </button>
+    </div>
+  </div>
+
+  <!-- JOINS -->
+  <div class="border p-4 rounded bg-white">
+    <div class="flex items-center justify-between mb-2">
+      <h3 class="font-semibold">Joins</h3>
+      <button type="button" (click)="addJoin()" class="text-blue-600 text-sm">
+        + Add Join
+      </button>
+    </div>
+
+    <div *ngIf="availableJoins.length === 0" class="text-gray-500 text-sm mb-2">
+      Select a base table first to see join options.
+    </div>
+
+    <div
+      *ngFor="let j of definition.joins; let i = index"
+      class="flex gap-3 mb-2 items-center"
+    >
+      <!-- Join Type -->
+      <select [(ngModel)]="j.type" class="border px-2 py-1 w-24">
+        <option>INNER</option>
+        <option>LEFT</option>
+      </select>
+
+      <!-- Target Table -->
+      <select
+        class="border px-2 py-1 flex-1"
+        [(ngModel)]="j.table"
+        (change)="onJoinTargetChange(j)"
+      >
+        <option value="" disabled>Select table to join</option>
+        <option *ngFor="let opt of availableJoins" [value]="opt.table">
+          {{ opt.table }} — {{ opt.hint || "No description" }}
+        </option>
+      </select>
+
+      <!-- Join Condition -->
+      <input
+        [(ngModel)]="j.on"
+        class="border px-2 py-1 flex-1"
+        placeholder="Join condition"
+      />
+
+      <!-- Remove -->
+      <button
+        type="button"
+        (click)="removeJoin(i)"
+        class="text-red-600 text-sm"
+      >
+        Remove
+      </button>
+    </div>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="border p-4 rounded bg-white">
+    <div class="flex items-center justify-between mb-2">
+      <h3 class="font-semibold">Filters</h3>
+      <button type="button" (click)="addWhere()" class="text-blue-600 text-sm">
+        + Add Filter
+      </button>
+    </div>
+
+    <div
+      *ngFor="let f of definition.where; let i = index"
+      class="grid grid-cols-1 md:grid-cols-4 gap-3 mb-2"
+    >
+      <!-- Field -->
+      <select
+        [(ngModel)]="f.field"
+        class="border px-2 py-1 rounded"
+        placeholder="Field"
+      >
+        <option value="" disabled>Select Field</option>
+        <option *ngFor="let c of selectedTable?.columns || []" [value]="c">
+          {{ c }}
+        </option>
+      </select>
+
+      <!-- Operator -->
+      <select
+        [(ngModel)]="f.op"
+        (change)="onOperatorChange(f)"
+        class="border px-2 py-1 rounded"
+      >
+        <option>=</option>
+        <option>>=</option>
+        <option><=</option>
+        <option>between</option>
+        <option>in</option>
+        <option>like</option>
+      </select>
+
+      <!-- Value(s) -->
+      <ng-container [ngSwitch]="f.op">
+        <!-- BETWEEN -->
+        <div *ngIf="f.op === 'between'" class="flex gap-2">
+          <input
+            [type]="getInputType(f.field)"
+            [(ngModel)]="f.value.from"
+            placeholder="From"
+            class="border px-2 py-1 flex-1 rounded"
+          />
+          <input
+            [type]="getInputType(f.field)"
+            [(ngModel)]="f.value.to"
+            placeholder="To"
+            class="border px-2 py-1 flex-1 rounded"
+          />
+        </div>
+
+        <!-- in -->
+        <input
+          *ngSwitchCase="'in'"
+          type="text"
+          [(ngModel)]="f.value"
+          placeholder="Comma-separated values"
+          class="border px-2 py-1 rounded"
+        />
+
+        <!-- default -->
+        <input
+          *ngSwitchDefault
+          [type]="getInputType(f.field)"
+          [(ngModel)]="f.value"
+          placeholder="Value"
+          class="border px-2 py-1 rounded"
+        />
+      </ng-container>
+
+      <!-- Remove -->
+      <button
+        type="button"
+        (click)="removeWhere(i)"
+        class="text-red-600 text-sm"
+      >
+        Remove
+      </button>
+    </div>
+  </div>
+
+  <!-- ORDER BY -->
+  <div class="border p-4 rounded bg-white">
+    <div class="flex items-center justify-between mb-2">
+      <h3 class="font-semibold">Order By</h3>
+      <button type="button" (click)="addOrder()" class="text-blue-600 text-sm">
+        + Add
+      </button>
+    </div>
+    <div
+      *ngFor="let o of definition.orderBy; let i = index"
+      class="flex gap-3 mb-2"
+    >
+      <input
+        [(ngModel)]="o.field"
+        class="border px-2 py-1 flex-1"
+        placeholder="Field"
+      />
+      <select [(ngModel)]="o.dir" class="border px-2 py-1 w-32">
+        <option>ASC</option>
+        <option>DESC</option>
+      </select>
+      <button
+        type="button"
+        (click)="removeOrder(i)"
+        class="text-red-600 text-sm"
+      >
+        Remove
+      </button>
+    </div>
+  </div>
+
+  <!-- PREVIEW -->
+  <div class="border p-4 rounded bg-white">
+    <h3 class="font-semibold mb-2">Preview SQL</h3>
+    <pre class="bg-gray-100 text-sm p-3 rounded">{{ previewSql() }}</pre>
+  </div>
+
+  <!-- Actions -->
+  <div class="flex justify-end gap-3">
+    <button
+      (click)="preview()"
+      [disabled]="isPreviewing"
+      class="bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700 disabled:opacity-50"
+    >
+      <i class="fa fa-eye mr-1"></i>
+      {{ isPreviewing ? "Loading..." : "Preview" }}
+    </button>
+
+    <button
+      (click)="applyFilters()"
+      [disabled]="isFiltering || !datasetId"
+      class="bg-amber-500 text-white px-4 py-2 rounded hover:bg-amber-600 disabled:opacity-50"
+    >
+      <i class="fa fa-filter mr-1"></i>
+      {{ isFiltering ? "Applying..." : "Apply Filters" }}
+    </button>
+
+    <!-- SAVE -->
+    <button
+      type="button"
+      (click)="saveVersion()"
+      [disabled]="isSaving"
+      class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50"
+    >
+      <i class="fa fa-save mr-1"></i>
+      {{ isSaving ? "Saving..." : "Save Version" }}
+    </button>
+  </div>
+
+  <!-- Preview Result -->
+  <div *ngIf="previewResult" class="mt-6 border rounded overflow-auto">
+    <table class="min-w-full text-sm border-collapse">
+      <thead class="bg-gray-100">
+        <tr>
+          <th
+            *ngFor="let c of previewResult.columns"
+            class="px-3 py-2 text-left border-b"
+          >
+            {{ c.name }}
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          *ngFor="let row of previewResult.rows; let i = index"
+          [class.bg-gray-50]="i % 2 === 0"
+        >
+          <td *ngFor="let cell of row" class="px-3 py-1 border-b">
+            {{ cell ?? "—" }}
+          </td>
+        </tr>
+        <!-- Optional totals -->
+        <tr *ngIf="previewResult.totals" class="bg-gray-200 font-medium">
+          <td
+            *ngFor="let c of previewResult.columns"
+            class="px-3 py-1 border-t"
+          >
+            {{ previewResult.totals[c.name] }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

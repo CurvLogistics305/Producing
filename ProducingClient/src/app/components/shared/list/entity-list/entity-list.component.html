@@ -1,0 +1,68 @@
+<app-table-toolbar
+  [filters]="filters"
+  [initialFilterValues]="initialFilterValues"
+  (filterChanged)="onFilterChange($event)"
+  (createClicked)="onCreateClicked()"
+  [currentView]="viewMode"
+  [showToggleView]="showToggleView"
+  (toggleView)="onToggleViewChange($event)"
+  (searchChanged)="searchChanged.emit($event)"
+>
+</app-table-toolbar>
+
+<ng-container [ngSwitch]="viewMode">
+  <!-- Table view -->
+  <app-entity-table
+    *ngSwitchCase="'table'"
+    [columns]="columns"
+    [data]="data"
+    [loading]="loading"
+    [enableRowExpansion]="enableRowExpansion"
+    [childRowSelector]="childRowSelector"
+    [childRowConfig]="childRowConfig"
+    [expandedRows]="expandedRows"
+    [sortField]="sortField"
+    [sortDirection]="sortDirection"
+    (sort)="onSortChange($event)"
+    (viewClicked)="viewClicked.emit($event)"
+    (editClicked)="editClicked.emit($event)"
+    (deleteClicked)="deleteClicked.emit($event)"
+    (printClicked)="printClicked.emit($event)"
+    (builderClicked)="builderClicked.emit($event)"
+    (emailClicked)="emailClicked.emit($event)"
+    (selectionChanged)="selectionChanged.emit($event)"
+    (rowExpanded)="rowExpanded.emit($event)"
+    [actions]="actions"
+  >
+  </app-entity-table>
+
+  <!-- Card view -->
+  <app-entity-card
+    *ngSwitchCase="'card'"
+    [items]="data"
+    [cardSections]="cardSections"
+    [itemTemplate]="cardTemplate || null"
+    [enableRowExpansion]="enableRowExpansion"
+    [expandedRows]="expandedRows"
+    [childRowSelector]="childRowSelector"
+    [metaBuilder]="cardMetaBuilder"
+    [childRowConfig]="childRowConfig"
+    [idSelector]="idSelector"
+    [includePredicate]="includePredicate"
+    (viewClicked)="viewClicked.emit($event)"
+    (editClicked)="editClicked.emit($event)"
+    (deleteClicked)="deleteClicked.emit($event)"
+    (printClicked)="printClicked.emit($event)"
+    (builderClicked)="builderClicked.emit($event)"
+    [actions]="actions"
+  >
+  </app-entity-card>
+</ng-container>
+
+<app-pagination
+  [pageIndex]="pageIndex"
+  [pageSize]="pageSize"
+  [totalCount]="totalCount"
+  (pageChanged)="onPageChange($event)"
+>
+</app-pagination>

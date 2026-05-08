@@ -1,0 +1,16 @@
+<div class="preview-chips" *ngIf="files.length > 0">
+  <div *ngFor="let file of files" class="chip">
+    <img *ngIf="isImage(file)" [src]="previews[file.name]" class="chip-thumb" [alt]="file.name" />
+    <div *ngIf="!isImage(file)" class="chip-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="16px" fill="#888">
+        <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+      </svg>
+    </div>
+    <span class="chip-name">{{ file.name }}</span>
+    <button class="chip-remove" (click)="onRemoveFile(file)" title="Remove">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="12px" fill="currentColor">
+        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+      </svg>
+    </button>
+  </div>
+</div>

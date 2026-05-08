@@ -1,0 +1,56 @@
+<div class="carrier-dropdown">
+  <!-- <label for="carrierId">Select Carrier</label> -->
+
+  <!-- Selected Carrier Display -->
+  <div class="selected-carrier" *ngIf="selectedCarrier">
+    <img
+      [src]="selectedCarrier.imageUrl || 'assets/default-avatar.png'"
+      alt="Carrier Image"
+      class="carrier-image"
+    />
+    <span>{{ selectedCarrier.name }}</span>
+    <button type="button" class="remove-btn" (click)="clearSelection()">
+      X
+    </button>
+  </div>
+
+  <!-- Searchable Dropdown -->
+  <div class="dropdown-container" *ngIf="!selectedCarrier">
+    <div class="dropdown-header" (click)="toggleDropdown()">
+      <input
+        type="text"
+        placeholder="Search carriers..."
+        [(ngModel)]="searchTerm"
+        (input)="filterCarriers()"
+        [readonly]="!dropdownOpen"
+        class="search-input"
+      />
+      <i class="fa-solid fa-chevron-down dropdown-icon"></i>
+    </div>
+
+    <!-- Dropdown List (Only Visible When Open) -->
+    <ul
+      *ngIf="dropdownOpen && filteredCarriers.length > 0"
+      class="dropdown-list"
+    >
+      <li
+        *ngFor="let carrier of filteredCarriers"
+        (click)="selectCarrier(carrier)"
+      >
+        <img
+          [src]="carrier.imageUrl || 'assets/default-avatar.png'"
+          alt="Carrier Image"
+          class="carrier-image"
+        />
+        <span>{{ carrier.name }}</span>
+      </li>
+    </ul>
+
+    <p
+      *ngIf="dropdownOpen && filteredCarriers.length === 0"
+      class="no-carriers"
+    >
+      No carriers found.
+    </p>
+  </div>
+</div>

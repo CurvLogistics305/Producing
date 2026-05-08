@@ -1,0 +1,32 @@
+<div class="audit-card">
+  <div class="audit-header">
+    <h3>Line Item Changes</h3>
+  </div>
+
+  <div *ngIf="loading" class="audit-empty">Loading...</div>
+
+  <div *ngIf="!loading && groups.length === 0" class="audit-empty">
+    No line item changes recorded yet.
+  </div>
+
+  <div class="groups" *ngIf="!loading && groups.length > 0">
+    <div class="product-group" *ngFor="let group of groups">
+      <div class="product-label">{{ group.label }}</div>
+
+      <div class="audit-list">
+        <div class="audit-row" *ngFor="let log of group.entries">
+          <span class="audit-date">{{ log.createdAt | date: 'MM/dd/yyyy HH:mm' }}</span>
+          <span class="audit-user">{{ log.user?.firstName }} {{ log.user?.lastName }}</span>
+          <span class="audit-field">{{ log.fieldName }}</span>
+          <span class="audit-change" *ngIf="log.fieldName !== 'Added' && log.fieldName !== 'Removed'">
+            <span class="old-val">{{ log.oldValue || '—' }}</span>
+            <span class="arrow">→</span>
+            <span class="new-val">{{ log.newValue || '—' }}</span>
+          </span>
+          <span class="badge-added" *ngIf="log.fieldName === 'Added'">Added</span>
+          <span class="badge-removed" *ngIf="log.fieldName === 'Removed'">Removed</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

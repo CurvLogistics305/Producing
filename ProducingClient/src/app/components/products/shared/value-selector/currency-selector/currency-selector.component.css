@@ -1,0 +1,10 @@
+.create-link {
+    color: #007bff;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.create-link:hover {
+    text-decoration: underline;
+    color: #0056b3;
+}

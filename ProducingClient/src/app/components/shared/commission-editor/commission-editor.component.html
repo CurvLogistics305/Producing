@@ -1,0 +1,52 @@
+<div class="commission-card">
+  <div class="header">
+    <span class="title">Commission Rate</span>
+
+    <button
+      type="button"
+      *ngIf="!isEditing && canEdit"
+      (click)="startEdit()"
+      class="edit-btn"
+    >
+      ✏️ Edit
+    </button>
+  </div>
+
+  <!-- VIEW MODE -->
+  <div *ngIf="!isEditing" class="display">
+    <span class="value">
+      {{ displayCommission }}
+    </span>
+  </div>
+
+  <!-- EDIT MODE -->
+  <div *ngIf="isEditing" class="editor">
+    <input
+      type="number"
+      [(ngModel)]="commissionInput"
+      placeholder="Enter %"
+      min="0"
+      max="100"
+    />
+
+    <div class="actions">
+      <button
+        type="button"
+        class="btn btn-primary"
+        (click)="save()"
+        [disabled]="isSaving"
+      >
+        Save
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-secondary"
+        (click)="cancelEdit()"
+        [disabled]="isSaving"
+      >
+        Cancel
+      </button>
+    </div>
+  </div>
+</div>

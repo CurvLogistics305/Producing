@@ -1,0 +1,25 @@
+<div class="parent-order-dropdown">
+    <!-- Selected Parent Order Display -->
+    <div class="selected-parent-order" *ngIf="selectedParentOrder">
+        <span>{{ selectedParentOrder.customId }}</span>
+        <button type="button" class="remove-btn" (click)="clearSelection()">X</button>
+    </div>
+
+    <!-- Searchable Dropdown -->
+    <div class="dropdown-container" *ngIf="!selectedParentOrder">
+        <div class="dropdown-header" (click)="toggleDropdown()">
+            <input type="text" placeholder="Search Parent Orders..." [(ngModel)]="searchTerm"
+                (input)="filterParentOrders()" [readonly]="!dropdownOpen" class="search-input" />
+            <i class="fa-solid fa-chevron-down dropdown-icon"></i>
+        </div>
+
+        <!-- Dropdown List -->
+        <ul *ngIf="dropdownOpen && filteredParentOrders.length > 0" class="dropdown-list">
+            <li *ngFor="let parent of filteredParentOrders" (click)="selectParentOrder(parent)">
+                <span>{{ parent.customId }}</span>
+            </li>
+        </ul>
+
+        <p *ngIf="dropdownOpen && filteredParentOrders.length === 0" class="no-results">No Parent Orders Found.</p>
+    </div>
+</div>

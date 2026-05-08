@@ -1,0 +1,449 @@
+.shipment-container {
+  margin: 50px;
+  max-width: 1600px;
+}
+
+.shipment-header-card {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-auto-rows: 190px;
+  grid-auto-flow: dense;
+  height: 100%;
+  position: relative;
+}
+
+.map-card {
+  position: relative;
+  display: flex;
+  grid-template-rows: 200px auto;
+  grid-template-columns: 1fr;
+  grid-area: span 2 / span 4;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+}
+
+.map-details.top {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+  z-index: 2;
+}
+
+.map-details.bottom {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  padding: 2px 10px 10px 10px;
+  /* background: rgba(255, 255, 255, 0.8); */
+  border-radius: 8px;
+  z-index: 2;
+  display: flex;
+}
+
+.status-card {
+  grid-area: span 2 / span 1;
+  box-shadow: 0 1px 0px rgba(0, 0, 0, 0.2);
+  background-color: #fff;
+  overflow-y: auto;
+  border-top-left-radius: 8px;
+  border-top: 1px solid #ddd;
+  border-left: 1px solid #ddd;
+}
+.status-card::-webkit-scrollbar {
+  width: 5px;
+}
+.status-card::-webkit-scrollbar-thumb {
+  background-color: #ddd;
+}
+
+.card {
+  border-radius: 0;
+  border-top-right-radius: 8px;
+  border: none;
+}
+
+/* bottom info card */
+.container-title {
+  font-size: 11px;
+  color: #777;
+  padding-left: 5px;
+}
+.driver {
+  display: flex;
+  align-items: center;
+}
+.driver-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+.driver-container {
+  background: rgba(255, 255, 255, 0.8);
+  padding: 5px;
+  display: flex;
+  border: 1px solid #ddd;
+  border-right: none;
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+  align-items: center;
+}
+.driver-container:hover {
+  background-color: #ddd;
+  cursor: pointer;
+  transition: all 0.5s ease-in;
+}
+.driver-name {
+  display: flex;
+  flex-direction: column;
+  padding-left: 10px;
+}
+.driver-name span {
+  font-size: 12px;
+  font-weight: 500;
+  color: #777;
+  text-transform: uppercase;
+}
+.driver-name:hover {
+  color: #ff6f61;
+  cursor: pointer;
+  transition: all 0.5s ease-in;
+}
+
+.driver-contact {
+  display: flex;
+  justify-content: space-between;
+  color: #777;
+}
+.driver-message {
+  background: rgba(255, 255, 255, 0.8);
+  padding: 8.4px;
+  border: 1px solid #ddd;
+}
+.driver-message:hover {
+  background-color: #ff6e618a;
+  cursor: pointer;
+  transition: all 0.5s ease-in;
+}
+.driver-call {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid #ddd;
+  border-left: none;
+  border-bottom-right-radius: 8px;
+  border-top-right-radius: 8px;
+  padding: 8.4px;
+  text-align: center;
+}
+.driver-call:hover {
+  background-color: rgba(0, 197, 0, 0.568);
+  cursor: pointer;
+  transition: all 0.5s ease-in;
+}
+
+/* bottom info end  */
+
+/* customer info */
+.customer {
+  display: flex;
+  align-items: center;
+}
+.customer-container {
+  background: rgba(255, 255, 255, 0.8);
+  padding: 5px;
+  display: flex;
+  border: 1px solid #ddd;
+  border-right: none;
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+  align-items: center;
+}
+
+.customer-container:hover {
+  background-color: #ddd;
+  cursor: pointer;
+  transition: all 0.5s ease-in;
+}
+.customer-name {
+  display: flex;
+  flex-direction: column;
+  padding-left: 10px;
+}
+.customer-name span {
+  font-size: 12px;
+  font-weight: 500;
+  color: #777;
+}
+.customer-name:hover {
+  color: #ff6f61;
+  cursor: pointer;
+  transition: all 0.5s ease-in;
+}
+.customer-contact {
+  display: flex;
+  justify-content: space-between;
+}
+.customer-message {
+  background: rgba(255, 255, 255, 0.8);
+  padding: 8.4px;
+  border: 1px solid #ddd;
+}
+.customer-message:hover {
+  background-color: #ff6e618a;
+  cursor: pointer;
+  transition: all 0.5s ease-in;
+}
+.customer-call {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid #ddd;
+  text-align: center;
+  padding: 8.4px;
+  border-bottom-right-radius: 8px;
+  border-top-right-radius: 8px;
+  border-left: none;
+}
+.customer-call:hover {
+  background-color: rgba(0, 197, 0, 0.568);
+  cursor: pointer;
+  transition: all 0.5s ease-in;
+}
+/* customer info end */
+
+/* Additional Styling for Pickup */
+
+@media only screen and (max-width: 1700px) {
+  .map-card {
+    grid-area: span 2 / span 3;
+  }
+}
+#tracking {
+  background: #fff;
+}
+.tracking-detail {
+  padding: 3rem 0;
+}
+#tracking {
+  margin-bottom: 1rem;
+}
+[class*="tracking-status-"] p {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #fff;
+  text-transform: uppercase;
+  text-align: center;
+}
+[class*="tracking-status-"] {
+  padding: 1.6rem 0;
+}
+
+.tracking-item {
+  border-left: 1px solid #00ba0d;
+  position: relative;
+  padding: 1rem 1.5rem 2.5rem 1rem;
+  font-size: 0.9rem;
+  margin-left: 3rem;
+  min-height: 5rem;
+}
+.tracking-item:last-child {
+  padding-bottom: 4rem;
+}
+.tracking-item .tracking-date {
+  margin-bottom: 0.5rem;
+}
+.tracking-item .tracking-date span {
+  color: #888;
+  font-size: 85%;
+  padding-left: 0.4rem;
+}
+.tracking-item .tracking-content {
+  padding: 0.5rem 0.8rem;
+  background-color: #f4f4f4;
+  border-radius: 0.5rem;
+}
+.tracking-item .tracking-content span {
+  display: flex;
+  color: #767676;
+  font-size: 13px;
+}
+.tracking-item .tracking-icon {
+  position: absolute;
+  left: -0.55rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  text-align: center;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  background-color: #fff;
+  color: #fff;
+}
+
+.tracking-item-pending {
+  border-left: 1px solid #d6d6d6;
+  position: relative;
+  padding: 1rem 1.5rem 2.5rem 1rem;
+  font-size: 0.9rem;
+  margin-left: 3rem;
+  min-height: 5rem;
+}
+.tracking-item-pending:last-child {
+  padding-bottom: 4rem;
+}
+.tracking-item-pending .tracking-date {
+  margin-bottom: 0.5rem;
+}
+.tracking-item-pending .tracking-date span {
+  color: #888;
+  font-size: 85%;
+  padding-left: 0.4rem;
+}
+.tracking-item-pending .tracking-content {
+  padding: 0.5rem 0.8rem;
+  background-color: #f4f4f4;
+  border-radius: 0.5rem;
+}
+.tracking-item-pending .tracking-content span {
+  display: block;
+  color: #767676;
+  font-size: 13px;
+}
+.tracking-item-pending .tracking-icon {
+  line-height: 2.6rem;
+  position: absolute;
+  left: -0.55rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  text-align: center;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  color: #d6d6d6;
+}
+
+.tracking-item-pending .tracking-content {
+  font-weight: 400;
+  font-size: 14px;
+}
+
+.tracking-item .tracking-icon.status-current {
+  width: 1.9rem;
+  height: 1.9rem;
+  left: -1rem;
+}
+.tracking-item .tracking-icon.status-intransit {
+  color: #00ba0d;
+  font-size: 0.6rem;
+}
+.tracking-item .tracking-icon.status-current {
+  color: rgb(20 110 190);
+  font-size: 0.6rem;
+}
+/* shipment tabs start */
+.shipment-tabs {
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+}
+/* Style the tab content area */
+.tab-content {
+  background-color: #fafafa;
+  padding: 20px;
+  min-height: 300px;
+  border: 1px solid #ddd;
+}
+
+.content-card {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+::ng-deep .mat-mdc-tab-header {
+  background-color: white;
+}
+::ng-deep .mdc-tab__text-label {
+  font-size: 13px;
+}
+
+::ng-deep.mat-mdc-tab-labels {
+  justify-content: center;
+  border: 1px solid #ddd;
+}
+
+::ng-deep
+  .mat-mdc-tab-group.mat-mdc-tab-group-stretch-tabs
+  > .mat-mdc-tab-header
+  .mat-mdc-tab {
+  flex-grow: 0 !important;
+}
+
+/* shipment tabs end  */
+@media (min-width: 992px) {
+  .tracking-item {
+    margin-left: 5rem;
+  }
+  .tracking-item .tracking-date {
+    position: absolute;
+    left: -5.5rem;
+    text-align: right;
+    margin-right: 1rem;
+  }
+  .tracking-item .tracking-date span {
+    display: flex;
+    font-size: 10px;
+  }
+  .date-time-atpickup {
+    display: flex;
+    flex-direction: column;
+  }
+  .tracking-item .tracking-content {
+    padding: 0;
+    background-color: transparent;
+  }
+
+  .tracking-item-pending {
+    margin-left: 5rem;
+  }
+  .pickup-date {
+    display: flex;
+    justify-content: center;
+    white-space: nowrap;
+    align-items: center;
+  }
+  .pickup-date div {
+    display: flex;
+  }
+  .tracking-item-pending .tracking-date {
+    position: absolute;
+    left: -5.5rem;
+    text-align: right;
+    margin-right: 1rem;
+  }
+  .tracking-item-pending .tracking-date span {
+    display: flex;
+  }
+  .tracking-item-pending .tracking-content {
+    padding: 0;
+    background-color: transparent;
+  }
+}
+
+.tracking-item .tracking-content {
+  font-weight: 400;
+  font-size: 14px;
+}
+
+.blinker {
+  border: 7px solid #bdc7ff;
+  animation: blink 1s;
+  animation-iteration-count: infinite;
+}
+@keyframes blink {
+  50% {
+    border-color: #fff;
+  }
+}

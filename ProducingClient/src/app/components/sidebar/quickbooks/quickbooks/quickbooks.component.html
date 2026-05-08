@@ -1,0 +1,61 @@
+<div class="container">
+  <h1>QuickBooks Data</h1>
+
+  <h2>Invoices</h2>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Invoice ID</th>
+        <th>Customer ID</th>
+        <th>Invoice Date</th>
+        <th>Total Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let invoice of invoices">
+        <td>{{ invoice.id }}</td>
+        <td>{{ invoice.customerRef.name }} {{ invoice.customerRef.value }}</td>
+        <td>{{ invoice.invoiceDate }}</td>
+        <td>{{ invoice.totalAmount }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Customers</h2>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Customer ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone Number</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let customer of customers">
+        <td>{{ customer.id }}</td>
+        <td>{{ customer.displayName }}</td>
+        <td>{{ customer.email }}</td>
+        <td>{{ customer.mobile }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Payments</h2>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Payment ID</th>
+        <th>Amount</th>
+        <th>Payment Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let payment of payments">
+        <td>{{ payment.id }}</td>
+        <td>{{ payment.amount }}</td>
+        <td>{{ payment.paymentDate }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

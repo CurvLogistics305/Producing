@@ -1,0 +1,8 @@
+<ngx-doc-viewer *ngIf="viewerType === 'google'" [url]="fileUrl || ''" viewer="google"
+    style="width: 100%; height: 100%;"></ngx-doc-viewer>
+
+<ngx-doc-viewer *ngIf="viewerType === 'pdf'" [url]="fileUrl || ''" viewer="pdf"
+    style="width: 100%; height: 100%;"></ngx-doc-viewer>
+
+<ngx-doc-viewer *ngIf="viewerType === 'office'" [url]="fileUrl || ''" viewer="google"
+    style="width: 100%; height: 100%;"></ngx-doc-viewer>

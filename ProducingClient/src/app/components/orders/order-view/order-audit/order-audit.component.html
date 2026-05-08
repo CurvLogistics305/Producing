@@ -1,0 +1,25 @@
+<mat-tab-group>
+  <mat-tab label="Documents">
+    <div class="audit-tab-body">
+      <app-order-document-audit [orderId]="orderId"></app-order-document-audit>
+    </div>
+  </mat-tab>
+
+  <mat-tab label="Header Audit">
+    <div class="audit-tab-body">
+      <app-order-header-audit [orderId]="orderId"></app-order-header-audit>
+    </div>
+  </mat-tab>
+
+  <mat-tab label="Line Audit">
+    <div class="audit-tab-body">
+      <app-order-line-audit [orderId]="orderId"></app-order-line-audit>
+    </div>
+  </mat-tab>
+
+  <mat-tab label="Phyto / Customs">
+    <div class="audit-tab-body">
+      <app-order-phyto-customs [orderId]="orderId"></app-order-phyto-customs>
+    </div>
+  </mat-tab>
+</mat-tab-group>

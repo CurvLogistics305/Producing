@@ -1,0 +1,370 @@
+<div class="p-6 max-w-5xl mx-auto space-y-6">
+  <h2 class="text-xl font-semibold">Report Builder</h2>
+
+  <!-- ====================== STATUS & VERSION INFO ====================== -->
+  <div class="flex justify-between items-center text-sm mb-3 border rounded p-2 bg-white">
+    <!-- Save State -->
+    <div class="flex items-center gap-2">
+      <!-- Unsaved -->
+      <span *ngIf="!isSaved && !isSaving" class="text-amber-600 flex items-center gap-1">
+        <i class="fa fa-exclamation-circle"></i>
+        Unsaved changes
+      </span>
+
+      <!-- Saving -->
+      <span *ngIf="isSaving" class="text-blue-600 flex items-center gap-1 animate-pulse">
+        <i class="fa fa-spinner fa-spin"></i>
+        Saving...
+      </span>
+
+      <!-- Saved -->
+      <span *ngIf="isSaved && hasVersion && !isSaving" class="text-green-600 flex items-center gap-1">
+        <i class="fa fa-check-circle"></i>
+        All changes saved
+      </span>
+
+      <!-- No version yet -->
+      <span *ngIf="!hasVersion && !isSaving && isSaved" class="text-gray-500 flex items-center gap-1">
+        <i class="fa fa-info-circle"></i>
+        Draft not yet saved
+      </span>
+    </div>
+
+    <!-- Version Info -->
+    <div *ngIf="hasVersion" class="text-gray-600 flex items-center gap-1">
+      <i class="fa fa-code-branch text-gray-400"></i>
+      Version {{ currentVersionNumber }}
+    </div>
+  </div>
+
+  <!-- FROM -->
+  <div class="border p-4 rounded bg-white">
+    <label class="block font-medium mb-1">From Table</label>
+    <select class="w-full border rounded px-3 py-2" [(ngModel)]="definition.from" (change)="onTableChange()">
+      <option value="">Select table...</option>
+      <option *ngFor="let tbl of tableSchemas" [value]="tbl.name">
+        {{ tbl.displayName }}
+      </option>
+    </select>
+  </div>
+
+  <!-- ====================== SELECT COLUMNS ====================== -->
+  <div class="border p-4 rounded bg-white">
+    <div class="flex items-center justify-between mb-3">
+      <h3 class="font-semibold text-gray-900">Select Columns</h3>
+      <small class="text-gray-500">{{ selectedColumnsCount }} selected</small>
+    </div>
+
+    <div *ngIf="!selectedTable" class="text-gray-500 text-sm">
+      Please select a base table first.
+    </div>
+
+    <div *ngIf="selectedTable">
+      <!-- Base Table Group -->
+      <div class="mb-4">
+        <h4 class="font-medium text-gray-800 mb-1">
+          {{ selectedTable.displayName }}
+        </h4>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-1">
+
+          <label *ngFor="let col of baseTableColumns"
+            class="flex items-center gap-2 hover:bg-gray-50 px-1 py-0.5 rounded">
+
+            <input type="checkbox" [(ngModel)]="col.selected" (change)="onColumnToggle(selectedTable!.name, col)" />
+
+            <span>{{ col.displayName || col.name }}</span>
+          </label>
+
+        </div>
+      </div>
+
+      <!-- Related Tables -->
+      <div *ngFor="let group of relatedGroups" class="mb-4">
+        <h4 class="font-medium text-gray-800 mb-1">
+          {{ group.displayName }}
+          <small class="text-gray-400 text-xs">({{ group.hint }})</small>
+        </h4>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-1">
+
+          <label *ngFor="let col of group.columns" class="flex items-center gap-2 hover:bg-gray-50 px-1 py-0.5 rounded">
+
+            <input type="checkbox" [(ngModel)]="col.selected" (change)="onColumnToggle(group.name, col)" />
+
+            <span>{{ col.displayName || col.name }}</span>
+
+            <!-- Inline alias editor (only shown when checked) -->
+            <input *ngIf="col.selected" [(ngModel)]="col.alias" (ngModelChange)="onAliasChange(group.name, col)"
+              placeholder="Alias (optional)" class="border rounded px-1 py-0.5 text-xs alias-field" />
+
+          </label>
+
+        </div>
+      </div>
+
+      <!-- Computed Fields -->
+      <div *ngIf="computedFields.length" class="mt-4">
+        <h4 class="font-medium text-gray-800 mb-1">
+          ⚙️ Computed Fields
+          <small class="text-gray-400 text-xs">(Calculated)</small>
+        </h4>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-1">
+
+          <label *ngFor="let comp of computedFields"
+            class="flex items-center gap-2 hover:bg-gray-50 px-1 py-0.5 rounded">
+
+            <input type="checkbox" [(ngModel)]="comp.selected" (change)="onComputedToggle(comp)" />
+
+            <span>{{ comp.displayName || comp.name }}</span>
+
+          </label>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================== SMART JOIN SUGGESTIONS ====================== -->
+  <div *ngIf="suggestedJoins.length" class="border p-4 rounded bg-white">
+    <h3 class="font-semibold mb-2">Suggested Joins</h3>
+
+    <div *ngFor="let j of suggestedJoins"
+      class="flex items-start gap-3 border rounded p-2 mb-2 hover:bg-gray-50 transition"
+      [style.marginLeft.px]="j.parent ? 20 : 0">
+      <input type="checkbox" [(ngModel)]="j.selected" (change)="toggleJoinSuggestion(j)" />
+
+      <div class="flex-1">
+        <div class="flex items-center gap-2">
+          <select [(ngModel)]="j.type" (change)="onJoinTypeChange(j, $event)"
+            class="text-xs border rounded px-1 py-0.5 bg-white">
+            <option>INNER</option>
+            <option>LEFT</option>
+          </select>
+
+          <div class="font-medium text-sm text-gray-900">
+            JOIN <span class="text-blue-700">{{ j.table }}</span>
+          </div>
+        </div>
+
+        <div class="text-xs text-gray-600">{{ j.on }}</div>
+        <div *ngIf="j.hint" class="text-xs text-gray-400 italic">
+          {{ j.hint }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================== FILTERS ====================== -->
+  <div class="text-xs text-gray-500 italic mb-2">
+    Filters apply to columns included in your report results.
+  </div>
+
+  <div class="border p-4 rounded bg-white">
+    <div class="flex items-center justify-between mb-2">
+      <h3 class="font-semibold">Filters</h3>
+      <button type="button" (click)="addWhere()" class="text-blue-600 text-sm">
+        + Add Filter
+      </button>
+    </div>
+
+    <div *ngFor="let f of definition.where; let i = index" class="flex flex-wrap items-center gap-3 mb-2">
+      <select [(ngModel)]="f.field" class="border px-2 py-1 rounded" placeholder="Field">
+        <option value="" disabled>Select Field</option>
+        <option *ngFor="let s of definition.select" [value]="s.alias || s.expr">
+          {{ s.alias || s.expr }}
+        </option>
+      </select>
+
+      <select [(ngModel)]="f.op" (change)="onOperatorChange(f)" class="border px-2 py-1 rounded">
+        <option value="=">is</option>
+        <option value="!=">is not</option>
+        <option value=">">greater than</option>
+        <option value="<">less than</option>
+        <option value=">=">greater than or equal to</option>
+        <option value="<=">less than or equal to</option>
+        <option value="between">is between</option>
+        <option value="in">is in list</option>
+        <option value="like">contains</option>
+      </select>
+
+      <ng-container [ngSwitch]="f.op">
+        <!-- Between: 2 inputs -->
+        <div *ngSwitchCase="'between'" class="flex gap-2">
+          <input [type]="getInputType(f.field)" [(ngModel)]="f.value.from" placeholder="From"
+            class="border px-2 py-1 rounded min-w-[160px]" />
+          <input [type]="getInputType(f.field)" [(ngModel)]="f.value.to" placeholder="To"
+            class="border px-2 py-1 rounded min-w-[160px]" />
+        </div>
+
+        <!-- In: comma-separated list -->
+        <input *ngSwitchCase="'in'" type="text" [(ngModel)]="f.value" placeholder="Comma-separated values"
+          class="border px-2 py-1 rounded" />
+
+        <!-- Default: single input -->
+        <input *ngSwitchDefault [type]="getInputType(f.field)" [(ngModel)]="f.value" placeholder="Value"
+          class="border px-2 py-1 rounded" />
+      </ng-container>
+
+      <button type="button" (click)="removeWhere(i)" class="text-red-600 text-sm ml-auto">
+        Remove
+      </button>
+    </div>
+  </div>
+
+  <!-- ====================== ORDER BY ====================== -->
+  <div class="border p-4 rounded bg-white">
+    <div class="flex items-center justify-between mb-2">
+      <h3 class="font-semibold">Order By</h3>
+      <button type="button" (click)="addOrder()" class="text-blue-600 text-sm">
+        + Add
+      </button>
+    </div>
+
+    <div *ngFor="let o of definition.orderBy; let i = index" class="flex gap-3 mb-2 items-center">
+      <select [(ngModel)]="o.field" class="border px-2 py-1 flex-1 rounded">
+        <option [ngValue]="null" disabled selected>Select column...</option>
+        <option *ngFor="let col of getOrderableColumns()" [ngValue]="col">
+          {{ col }}
+        </option>
+      </select>
+
+      <!-- Direction -->
+      <select [(ngModel)]="o.dir" class="border px-2 py-1 w-32 rounded">
+        <option>ASC</option>
+        <option>DESC</option>
+      </select>
+
+      <!-- Remove -->
+      <button type="button" (click)="removeOrder(i)" class="text-red-600 text-sm">
+        Remove
+      </button>
+    </div>
+  </div>
+
+  <!-- ====================== PREVIEW ====================== -->
+  <div class="border p-4 rounded bg-white relative">
+    <div class="flex justify-between items-center mb-2">
+      <h3 class="font-semibold">Preview SQL</h3>
+      <button *ngIf="previewSql()" (click)="copySql()" class="text-xs text-blue-600 hover:underline">
+        Copy SQL
+      </button>
+    </div>
+    <pre class="bg-gray-100 text-sm p-3 rounded overflow-x-auto max-h-[200px]">{{ previewSql() }}</pre>
+  </div>
+
+  <!-- ====================== ACTIONS ====================== -->
+  <div class="flex flex-wrap justify-end gap-3 items-center bg-white border rounded p-3 shadow-sm">
+    <!-- Clear Query -->
+    <button type="button" (click)="clearQuery()" [disabled]="isSaving || isPreviewing || !definition.from"
+      class="flex items-center gap-2 bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600 disabled:opacity-50">
+      <i class="fa fa-trash"></i>
+      <span>Clear Query</span>
+    </button>
+
+    <!-- Clear All -->
+    <button type="button" (click)="clearQuery(false)" [disabled]="isSaving || isPreviewing"
+      class="flex items-center gap-2 bg-red-700 text-white px-4 py-2 rounded hover:bg-red-800 disabled:opacity-50">
+      <i class="fa fa-ban"></i>
+      <span>Clear All</span>
+    </button>
+
+    <!-- Preview -->
+    <button (click)="preview()" [disabled]="
+        isPreviewing ||
+        !definition.from ||
+        (!hasVersion && definition.select.length === 0)
+      " [ngClass]="{
+        'bg-gray-400 cursor-not-allowed': !definition.from,
+        'bg-gray-600 hover:bg-gray-700': definition.from
+      }" class="flex items-center gap-2 text-white px-4 py-2 rounded disabled:opacity-50">
+      <i class="fa" [ngClass]="{
+          'fa-eye': !isPreviewing,
+          'fa-spinner fa-spin': isPreviewing
+        }"></i>
+      <span>
+        {{
+        !definition.from
+        ? "Select table first"
+        : isPreviewing
+        ? "Loading..."
+        : "Preview"
+        }}
+      </span>
+    </button>
+
+    <!-- Apply Filters -->
+    <button (click)="applyFilters()" [disabled]="isFiltering || !datasetId || !hasVersion" [ngClass]="{
+        'bg-amber-400 cursor-not-allowed': !datasetId || !hasVersion,
+        'bg-amber-500 hover:bg-amber-600': datasetId && hasVersion
+      }" class="flex items-center gap-2 text-white px-4 py-2 rounded disabled:opacity-50">
+      <i class="fa" [ngClass]="{
+          'fa-filter': !isFiltering,
+          'fa-spinner fa-spin': isFiltering
+        }"></i>
+      <span>
+        {{
+        !datasetId
+        ? "Preview first"
+        : isFiltering
+        ? "Applying..."
+        : "Apply Filters"
+        }}
+      </span>
+    </button>
+
+    <!-- Save Version -->
+    <button type="button" (click)="saveVersion()" [disabled]="
+        isSaving || !definition.from || definition.select.length === 0
+      " [ngClass]="{
+        'bg-blue-400 cursor-not-allowed':
+          !definition.from || !definition.select.length,
+        'bg-blue-600 hover:bg-blue-700':
+          definition.from && definition.select.length > 0
+      }" class="flex items-center gap-2 text-white px-4 py-2 rounded disabled:opacity-50">
+      <i class="fa" [ngClass]="{
+          'fa-save': !isSaving,
+          'fa-spinner fa-spin': isSaving
+        }"></i>
+      <span>
+        {{
+        !definition.from
+        ? "Select table"
+        : !definition.select.length
+        ? "Select columns"
+        : isSaving
+        ? "Saving..."
+        : "Save Version"
+        }}
+      </span>
+    </button>
+  </div>
+
+  <!-- Autosave hint -->
+  <div *ngIf="hasVersion && !isSaved && !isSaving" class="text-xs text-gray-500 italic text-right mt-1">
+    Changes will auto-save in a few seconds...
+  </div>
+
+  <!-- ====================== PREVIEW RESULT ====================== -->
+  <div *ngIf="previewResult" class="mt-6 border rounded overflow-auto">
+    <table class="min-w-full text-sm border-collapse">
+      <thead class="bg-gray-100">
+        <tr>
+          <th *ngFor="let c of previewResult.columns" class="px-3 py-2 text-left border-b">
+            {{ c.name }}
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of previewResult.rows; let i = index" [class.bg-gray-50]="i % 2 === 0">
+          <td *ngFor="let cell of row" class="px-3 py-1 border-b">
+            {{ cell ?? "—" }}
+          </td>
+        </tr>
+        <tr *ngIf="previewResult.totals" class="bg-gray-200 font-medium">
+          <td *ngFor="let c of previewResult.columns" class="px-3 py-1 border-t">
+            {{ previewResult.totals[c.name] }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

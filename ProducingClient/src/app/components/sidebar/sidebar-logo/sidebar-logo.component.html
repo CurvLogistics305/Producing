@@ -1,0 +1,9 @@
+<div class="sidebar-logo" [class.collapsed]="collapsed">
+  <a routerLink="/home" class="logo-wrapper">
+    <img src="/assets/logo.png" alt="Logo" class="logo" />
+  </a>
+
+  <button class="collapse-btn" (click)="onToggle()">
+    <span class="arrow" [class.collapsed]="collapsed">›</span>
+  </button>
+</div>

@@ -1,0 +1,265 @@
+<div class="invoice-form" style="position: relative;">
+
+  <!-- Overlay loader during generation -->
+  <app-overlay-loader [visible]="generating" message="Generating Bill of Lading..."></app-overlay-loader>
+
+  <h3 class="mb-2 font-semibold text-lg">Generate Bill of Lading</h3>
+
+  <!-- Inline loader while fetching data -->
+  <app-inline-loader *ngIf="loading" message="Loading BOL data..."></app-inline-loader>
+
+  <form *ngIf="!loading" (ngSubmit)="submit()" #f="ngForm" class="form-container">
+
+    <!-- HEADER -->
+    <div class="form-grid header-fields">
+      <div class="form-group">
+        <label>Invoice No.</label>
+        <input type="text" [(ngModel)]="model.invoiceNo" name="invoiceNo" required />
+      </div>
+
+      <div class="form-group">
+        <label>PO Number</label>
+        <input type="text" [(ngModel)]="model.poNo" name="poNo" />
+      </div>
+
+      <div class="form-group">
+        <label>Terms</label>
+        <input type="text" [(ngModel)]="model.terms" name="terms" placeholder="Net 21" />
+      </div>
+
+      <div class="form-group">
+        <label>Temp</label>
+        <div class="temp-wrapper">
+          <input [(ngModel)]="model.temp" name="temp" placeholder="Value" class="temp-input" />
+          <span class="temp-suffix">°F</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Ship Date</label>
+        <input type="date" [(ngModel)]="model.shipDate" name="shipDate" required />
+      </div>
+
+      <div class="form-group">
+        <label>Arrival Date</label>
+        <input type="date" [(ngModel)]="model.arrivalDate" name="arrivalDate" />
+      </div>
+    </div>
+
+    <hr />
+
+    <!-- BILL / SHIP -->
+    <div class="two-col address-section">
+      <!-- BILL TO -->
+      <div class="address-box">
+        <label class="section-title">Bill To</label>
+
+        <div class="form-subrow">
+          <label>Name</label>
+          <input [(ngModel)]="model.billTo.name" name="billToName" placeholder="Company / Person" />
+        </div>
+
+        <div class="form-subrow">
+          <label>Address Line 1</label>
+          <textarea [(ngModel)]="model.billTo.line1" name="billToLine1" rows="2"></textarea>
+        </div>
+
+        <div class="form-subrow">
+          <label>Address Line 2</label>
+          <textarea [(ngModel)]="model.billTo.line2" name="billToLine2" rows="2"></textarea>
+        </div>
+
+        <div class="form-subrow">
+          <label>City / State / Zip</label>
+          <input [(ngModel)]="model.billTo.cityStateZip" name="billToCityStateZip" />
+        </div>
+
+        <div class="form-subrow">
+          <label>Phone</label>
+          <input [(ngModel)]="model.billTo.phone" name="billToPhone" placeholder="(optional)" />
+        </div>
+      </div>
+
+      <!-- SHIP TO -->
+      <div class="address-box">
+        <label class="section-title">Ship To</label>
+
+        <div class="form-subrow">
+          <label>Name</label>
+          <input [(ngModel)]="model.shipTo.name" name="shipToName" placeholder="Company / Person" />
+        </div>
+
+        <div class="form-subrow">
+          <label>Address Line 1</label>
+          <textarea [(ngModel)]="model.shipTo.line1" name="shipToLine1" rows="2"></textarea>
+        </div>
+
+        <div class="form-subrow">
+          <label>Address Line 2</label>
+          <textarea [(ngModel)]="model.shipTo.line2" name="shipToLine2" rows="2"></textarea>
+        </div>
+
+        <div class="form-subrow">
+          <label>City / State / Zip</label>
+          <input [(ngModel)]="model.shipTo.cityStateZip" name="shipToCityStateZip" />
+        </div>
+
+        <div class="form-subrow">
+          <label>Phone</label>
+          <input [(ngModel)]="model.shipTo.phone" name="shipToPhone" placeholder="(optional)" />
+        </div>
+      </div>
+    </div>
+
+    <hr />
+
+    <!-- CARRIER DETAILS -->
+    <div class="carrier-section">
+      <label class="section-title">Carrier Details</label>
+
+      <div class="carrier-grid">
+        <div class="form-group">
+          <label>Carrier</label>
+          <input [(ngModel)]="model.carrierName" name="carrierName" />
+        </div>
+
+        <div class="form-group">
+          <label>Vehicle #</label>
+          <input [(ngModel)]="model.vehicleNo" name="vehicleNo" />
+        </div>
+
+        <div class="form-group">
+          <label>Trailer #</label>
+          <input [(ngModel)]="model.trailerNo" name="trailerNo" />
+        </div>
+
+        <div class="form-group">
+          <label>Freight Billing</label>
+          <input [(ngModel)]="model.freightBilling" name="freightBilling" />
+        </div>
+
+        <!-- Freight Rate hidden from display
+        <div class="form-group">
+          <label>Freight Rate</label>
+          <input
+            type="text"
+            [value]="model.freightRate"
+            name="freightRate"
+            (focus)="onFreightRateFocus($event)"
+            (input)="onFreightRateInput($event)"
+            (blur)="onFreightRateBlur($event)"
+            placeholder="$0.00"
+          />
+        </div>
+        -->
+
+        <div class="form-group">
+          <label>Sales Person</label>
+          <input [(ngModel)]="model.salesPerson" name="salesPerson" />
+        </div>
+
+        <div class="form-group">
+          <label>Time</label>
+          <input [(ngModel)]="model.time" name="time" placeholder="e.g. 14:30" />
+        </div>
+      </div>
+    </div>
+
+    <hr />
+
+    <!-- ITEMS -->
+    <div class="form-section">
+      <h4 class="section-label">Items</h4>
+
+      <div class="item-table-header">
+        <span>QTY</span>
+        <span>Description</span>
+        <span>UOM</span>
+        <span>ST/Cnty</span>
+        <span>Label</span>
+        <span>Pickup#</span>
+        <span>Pallets</span>
+        <span>Wt</span>
+        <span></span>
+      </div>
+
+      <div *ngFor="let item of model.items; let i = index" class="item-row-grid">
+        <input type="text" class="center-input"
+          [ngModel]="item.qty"
+          (ngModelChange)="item.qty = $event === '' ? 0 : +$event"
+          name="qty{{ i }}" (focus)="onNumericFocus($event)" />
+        <input class="center-input" [(ngModel)]="item.description" name="description{{ i }}" />
+        <input class="center-input" [(ngModel)]="item.uom" name="uom{{ i }}" />
+        <input class="center-input" [(ngModel)]="item.stCountry" name="stCountry{{ i }}" />
+        <input class="center-input" [(ngModel)]="item.label" name="label{{ i }}" />
+        <input class="center-input" [(ngModel)]="item.pickupNumber" name="pickupNumber{{ i }}" />
+        <input type="text" class="center-input"
+          [ngModel]="item.pallets"
+          (ngModelChange)="item.pallets = $event === '' ? 0 : +$event"
+          name="pallets{{ i }}" (focus)="onNumericFocus($event)" />
+        <input type="text" class="center-input"
+          [ngModel]="item.weight"
+          (ngModelChange)="item.weight = $event === '' ? 0 : +$event"
+          name="weight{{ i }}" (focus)="onNumericFocus($event)" />
+
+        <button type="button" class="btn-remove" (click)="removeItem(i)" title="Remove item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+            <path d="M10 11v6"></path>
+            <path d="M14 11v6"></path>
+            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+          </svg>
+        </button>
+      </div>
+
+      <button type="button" class="btn-add" (click)="addItem()">
+        + Add Item
+      </button>
+    </div>
+
+    <hr />
+
+    <!-- COMMENTS -->
+    <div class="form-row">
+      <label class="label-bold">Comments</label>
+      <textarea [(ngModel)]="model.comments" name="comments" rows="3"></textarea>
+    </div>
+
+    <!-- CERTIFICATION -->
+    <div class="form-row">
+      <label class="label-bold">Carrier Certification</label>
+    </div>
+
+    <!-- SIGNATURES -->
+    <div class="signature-row">
+      <div>
+        <label>Carrier Name</label>
+        <input [(ngModel)]="model.carrierName" name="carrierDisplayName" />
+      </div>
+
+      <div>
+        <label>Driver Name</label>
+        <input [(ngModel)]="model.driverName" name="driverName" placeholder="(optional)" />
+      </div>
+
+      <div>
+        <label>Signature</label>
+        <input [(ngModel)]="model.driverSignature" name="driverSignature" placeholder="(optional)" />
+      </div>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="actions">
+      <button type="button" (click)="cancel()" class="btn-danger">
+        Cancel
+      </button>
+      <button type="submit" class="btn-primary" [disabled]="generating">
+        <span *ngIf="generating" class="btn-spinner"></span>
+        {{ generating ? 'Generating...' : 'Generate' }}
+      </button>
+    </div>
+
+  </form>
+</div>

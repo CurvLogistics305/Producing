@@ -1,0 +1,185 @@
+<div class="product-form-shell" *ngIf="!isLoading">
+  <div class="product-form-header">
+    <button type="button" class="ghost-btn" (click)="goBack()">
+      <i class="fa-solid fa-arrow-left"></i>
+      Back to Product
+    </button>
+  </div>
+
+  <div class="profile-card">
+    <div class="profile-top">
+      <div class="profile-main">
+        <span class="section-kicker">Product Edit</span>
+        <h1>{{ updateDto.name || product.name }}</h1>
+        <p>
+          Custom ID: {{ updateDto.customId || product.customId }}
+          <span class="divider-dot">&middot;</span>
+          Status: {{ getSelectedStatusName() }}
+        </p>
+      </div>
+
+      <div class="profile-side">
+        <div class="avatar-frame" (click)="triggerFileInput()">
+          <img *ngIf="imagePreviewUrl; else noImage" [src]="imagePreviewUrl" alt="Product preview" />
+          <ng-template #noImage>
+            <div class="no-image">
+              <i class="fa-solid fa-image"></i>
+              <span>Add Product Image</span>
+            </div>
+          </ng-template>
+        </div>
+
+        <input type="file" #fileInput hidden accept="image/*" (change)="onImageSelect($event)" />
+
+        <button type="button" class="ghost-btn" (click)="triggerFileInput()">
+          <i class="fa-solid fa-upload"></i>
+          {{ imagePreviewUrl ? 'Change Image' : 'Upload Image' }}
+        </button>
+      </div>
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-box">
+        <span class="meta-label">Country</span>
+        <span class="meta-value">{{ getSelectedCountryName() }}</span>
+      </div>
+      <div class="meta-box">
+        <span class="meta-label">Category</span>
+        <span class="meta-value">{{ getSelectedCategoryName() }}</span>
+      </div>
+      <div class="meta-box">
+        <span class="meta-label">Weight</span>
+        <span class="meta-value">{{ getSelectedWeightLabel() }}</span>
+      </div>
+      <div class="meta-box">
+        <span class="meta-label">Product ID</span>
+        <span class="meta-value">#{{ product.productId }}</span>
+      </div>
+    </div>
+  </div>
+
+  <form (ngSubmit)="save()" class="form-stack">
+    <div class="section-card">
+      <div class="section-header">
+        <span><i class="fa-solid fa-box"></i> Core Details</span>
+      </div>
+
+      <div class="section-body">
+        <div class="form-grid form-grid-two-up">
+          <div class="form-field">
+            <label>Product Name</label>
+            <input type="text" [(ngModel)]="updateDto.name" (ngModelChange)="markDirty()" name="name" />
+          </div>
+
+          <div class="form-field">
+            <label>Custom ID</label>
+            <input type="text" [(ngModel)]="updateDto.customId" (ngModelChange)="markDirty()" name="customId" />
+          </div>
+
+          <div class="form-field form-field-wide">
+            <label>Description</label>
+            <textarea [(ngModel)]="updateDto.description" (ngModelChange)="markDirty()" name="description" rows="3"></textarea>
+          </div>
+
+          <div class="form-field form-field-wide">
+            <label>Notes</label>
+            <textarea [(ngModel)]="updateDto.note" (ngModelChange)="markDirty()" name="note" rows="3"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header">
+        <span><i class="fa-solid fa-tags"></i> Classification</span>
+      </div>
+
+      <div class="section-body">
+        <div class="form-grid form-grid-four-up">
+          <div class="form-field">
+            <label>Category</label>
+            <select [(ngModel)]="updateDto.categoryId" (ngModelChange)="markDirty()" name="categoryId">
+              <option [ngValue]="undefined">Select category</option>
+              <option *ngFor="let category of categories" [ngValue]="category.categoryId">{{ category.name }}</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label>Status</label>
+            <select [(ngModel)]="updateDto.productStatusId" (ngModelChange)="markDirty()" name="productStatusId">
+              <option [ngValue]="0">Select status</option>
+              <option *ngFor="let status of productStatuses" [ngValue]="status.productStatusId">{{ status.statusName }}</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label>Country of Origin</label>
+            <select [(ngModel)]="updateDto.countryId" (ngModelChange)="markDirty()" name="countryId">
+              <option [ngValue]="0">Select country</option>
+              <option *ngFor="let country of countries" [ngValue]="country.countryId">{{ country.countryName }}</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label>Catch Weight Type</label>
+            <input type="text" [(ngModel)]="updateDto.catchWeightType" (ngModelChange)="markDirty()" name="catchWeightType" />
+          </div>
+
+          <div class="form-field form-field-wide">
+            <label>Weight</label>
+            <app-weight-handler [value]="updateDto.weightId ?? null" (weightSelected)="onWeightSelected($event)"></app-weight-handler>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header">
+        <span><i class="fa-solid fa-certificate"></i> Certifications</span>
+      </div>
+
+      <div class="section-body">
+        <div class="toggle-grid">
+          <label class="toggle-card">
+            <input type="checkbox" [(ngModel)]="updateDto.isOrganicCertified" (ngModelChange)="markDirty()" name="isOrganicCertified" />
+            <span>Organic Certified</span>
+          </label>
+
+          <label class="toggle-card">
+            <input type="checkbox" [(ngModel)]="updateDto.organicCertificationVerified" (ngModelChange)="markDirty()" name="organicCertificationVerified" />
+            <span>Verification Complete</span>
+          </label>
+
+          <label class="toggle-card">
+            <input type="checkbox" [(ngModel)]="updateDto.conventional" (ngModelChange)="markDirty()" name="conventional" />
+            <span>Conventional</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="error-list" *ngIf="validationErrors.length">
+      <div class="error-item" *ngFor="let error of validationErrors">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        {{ error }}
+      </div>
+    </div>
+
+    <div class="footer" *ngIf="hasChanges">
+      <div class="footer-inner">
+        <span class="warning">Unsaved changes</span>
+        <button type="submit" class="primary-btn" [disabled]="isSaving">
+          <i class="fa-solid" [class.fa-circle-notch]="isSaving" [class.fa-spin]="isSaving" [class.fa-floppy-disk]="!isSaving"></i>
+          {{ isSaving ? 'Saving...' : 'Save Product' }}
+        </button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div class="loading-shell" *ngIf="isLoading">
+  <div class="state-card">
+    <i class="fa-solid fa-circle-notch fa-spin"></i>
+    Loading product...
+  </div>
+</div>

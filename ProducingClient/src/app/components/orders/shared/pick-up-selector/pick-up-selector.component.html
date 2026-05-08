@@ -1,0 +1,44 @@
+<div class="pickup-container">
+    <div *ngIf="isCreatingPickUp || isEditing" class="pickup-creation">
+        <app-location-selector (locationSelected)="onLocationSelected($event)"></app-location-selector>
+
+        <div class="datetime-inputs">
+            <label>Planned Date/Time</label>
+            <input type="datetime-local" [ngModel]="newPickUp.plannedDateTime | date:'yyyy-MM-ddTHH:mm'"
+                (ngModelChange)="newPickUp.plannedDateTime = $event" />
+
+            <label>Actual Arrival (optional)</label>
+            <input type="datetime-local" [ngModel]="newPickUp.actualArrival | date:'yyyy-MM-ddTHH:mm'"
+                (ngModelChange)="newPickUp.actualArrival = $event" />
+        </div>
+
+        <div class="button-row">
+            <button type="button" class="btn btn-success" *ngIf="!isEditing" (click)="createPickUp()">Create
+                Pickup</button>
+            <button type="button" class="btn btn-warning" *ngIf="isEditing" (click)="updatePickUp()">Save</button>
+            <button type="button" class="btn btn-secondary" (click)="cancelEdit()">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Display When Pickup Is Selected -->
+    <div *ngIf="selectedPickUp && !isCreatingPickUp && !isEditing" class="pickup-summary">
+        <p><strong>Pickup #{{ selectedPickUp.pickUpId }}</strong></p>
+        <p>📍 Location: {{ selectedPickUp.locationId }}</p>
+        <p>📅 Planned Date/Time: {{ selectedPickUp.plannedDateTime | date: 'short' }}</p>
+        <p *ngIf="selectedPickUp.actualArrival">🚚 Actual Arrival: {{ selectedPickUp.actualArrival | date: 'short' }}
+        </p>
+
+        <div class="button-row">
+            <button type="button" class="btn btn-warning" (click)="editPickUp()">Edit</button>
+            <button type="button" class="btn btn-danger" (click)="deletePickUp()">Delete</button>
+        </div>
+    </div>
+
+    <!-- Add Button -->
+    <div *ngIf="!selectedPickUpId && !isCreatingPickUp && !isEditing">
+        <button type="button" class="add-button bg-blue-600 text-white px-3 py-2 rounded"
+            (click)="toggleCreatePickUp()">
+            <i class="fa-solid fa-plus"></i> Add Pickup
+        </button>
+    </div>
+</div>

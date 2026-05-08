@@ -1,0 +1,29 @@
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+  <form [formGroup]="form" class="space-y-3">
+    <ng-container *ngFor="let c of form.controls | keyvalue">
+      <label class="block text-sm font-medium">{{ c.key }}</label>
+      <input class="w-full border rounded px-3 py-2" [formControl]="c.value" />
+    </ng-container>
+
+    <div class="flex gap-2 pt-3">
+      <button
+        type="button"
+        class="bg-blue-600 text-white px-3 py-2 rounded"
+        (click)="doPreview()"
+      >
+        Preview
+      </button>
+      <button
+        type="button"
+        class="bg-gray-700 text-white px-3 py-2 rounded"
+        (click)="saveDraft()"
+      >
+        Save Draft
+      </button>
+    </div>
+  </form>
+
+  <div class="border rounded p-3 bg-white">
+    <div [innerHTML]="previewSafeHtml"></div>
+  </div>
+</div>

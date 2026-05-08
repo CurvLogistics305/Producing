@@ -1,0 +1,30 @@
+<ngx-doc-viewer
+  *ngIf="viewerType === ViewerTypeEnum.GOOGLE"
+  [url]="viewerUrl || fileUrl"
+  viewer="google"
+  style="width: 100%; height: 100%"
+>
+</ngx-doc-viewer>
+
+<ngx-doc-viewer
+  *ngIf="viewerType === ViewerTypeEnum.PDF"
+  [url]="viewerUrl || fileUrl"
+  viewer="pdf"
+  style="width: 100%; height: 100%"
+>
+</ngx-doc-viewer>
+
+<ngx-doc-viewer
+  *ngIf="viewerType === ViewerTypeEnum.OFFICE"
+  [url]="viewerUrl || fileUrl"
+  viewer="google"
+  style="width: 100%; height: 100%"
+>
+</ngx-doc-viewer>
+
+<div
+  *ngIf="viewerType === ViewerTypeEnum.UNSUPPORTED"
+  class="p-6 text-center text-gray-500"
+>
+  Preview not available. Download the file to view it.
+</div>

@@ -1,0 +1,178 @@
+<div class="product-form-shell">
+  <div class="product-form-header">
+    <button type="button" class="ghost-btn" (click)="goBack()">
+      <i class="fa-solid fa-arrow-left"></i>
+      Back to Products
+    </button>
+  </div>
+
+  <div class="profile-card">
+    <div class="profile-top">
+      <div class="profile-main">
+        <span class="section-kicker">Product Create</span>
+        <h1>{{ productDto.name || 'New Product' }}</h1>
+        <p>
+          Custom ID: {{ productDto.customId || 'Pending' }}
+          <span class="divider-dot">&middot;</span>
+          Status: {{ getSelectedStatusName() }}
+        </p>
+      </div>
+
+      <div class="profile-side">
+        <div class="avatar-frame" (click)="triggerFileInput()">
+          <img *ngIf="imagePreviewUrl; else noImage" [src]="imagePreviewUrl" alt="Product preview" />
+          <ng-template #noImage>
+            <div class="no-image">
+              <i class="fa-solid fa-image"></i>
+              <span>Add Product Image</span>
+            </div>
+          </ng-template>
+        </div>
+
+        <input type="file" #fileInput hidden accept="image/*" (change)="onImageSelect($event)" />
+
+        <button type="button" class="ghost-btn" (click)="triggerFileInput()">
+          <i class="fa-solid fa-upload"></i>
+          {{ imagePreviewUrl ? 'Change Image' : 'Upload Image' }}
+        </button>
+      </div>
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-box">
+        <span class="meta-label">Country</span>
+        <span class="meta-value">{{ getSelectedCountryName() }}</span>
+      </div>
+      <div class="meta-box">
+        <span class="meta-label">Category</span>
+        <span class="meta-value">{{ getSelectedCategoryName() }}</span>
+      </div>
+      <div class="meta-box">
+        <span class="meta-label">Weight</span>
+        <span class="meta-value">{{ getSelectedWeightLabel() }}</span>
+      </div>
+      <div class="meta-box">
+        <span class="meta-label">Organic</span>
+        <span class="meta-value">{{ productDto.isOrganicCertified ? 'Yes' : 'No' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <form (ngSubmit)="onSubmit()" class="form-stack">
+    <div class="section-card">
+      <div class="section-header">
+        <span><i class="fa-solid fa-box"></i> Core Details</span>
+      </div>
+
+      <div class="section-body">
+        <div class="form-grid form-grid-two-up">
+          <div class="form-field">
+            <label>Product Name</label>
+            <input type="text" [(ngModel)]="productDto.name" name="name" placeholder="e.g. Hass Avocado" />
+          </div>
+
+          <div class="form-field">
+            <label>Custom ID</label>
+            <input type="text" [(ngModel)]="productDto.customId" name="customId" placeholder="e.g. PROD-001" />
+          </div>
+
+          <div class="form-field form-field-wide">
+            <label>Description</label>
+            <textarea [(ngModel)]="productDto.description" name="description" rows="3" placeholder="Brief product description"></textarea>
+          </div>
+
+          <div class="form-field form-field-wide">
+            <label>Notes</label>
+            <textarea [(ngModel)]="productDto.note" name="note" rows="3" placeholder="Internal notes"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header">
+        <span><i class="fa-solid fa-tags"></i> Classification</span>
+      </div>
+
+      <div class="section-body">
+        <div class="form-grid form-grid-four-up">
+          <div class="form-field">
+            <label>Category</label>
+            <select [(ngModel)]="productDto.categoryId" name="categoryId">
+              <option [ngValue]="undefined">Select category</option>
+              <option *ngFor="let category of categories" [ngValue]="category.categoryId">{{ category.name }}</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label>Status</label>
+            <select [(ngModel)]="productDto.productStatusId" name="productStatusId">
+              <option [ngValue]="0">Select status</option>
+              <option *ngFor="let status of productStatuses" [ngValue]="status.productStatusId">{{ status.statusName }}</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label>Country of Origin</label>
+            <select [(ngModel)]="productDto.countryId" name="countryId">
+              <option [ngValue]="0">Select country</option>
+              <option *ngFor="let country of countries" [ngValue]="country.countryId">{{ country.countryName }}</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label>Catch Weight Type</label>
+            <input type="text" [(ngModel)]="productDto.catchWeightType" name="catchWeightType" placeholder="Average, Fixed, etc." />
+          </div>
+
+          <div class="form-field form-field-wide">
+            <label>Weight</label>
+            <app-weight-handler [value]="productDto.weightId" (weightSelected)="onWeightSelected($event)"></app-weight-handler>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header">
+        <span><i class="fa-solid fa-certificate"></i> Certifications</span>
+      </div>
+
+      <div class="section-body">
+        <div class="toggle-grid">
+          <label class="toggle-card">
+            <input type="checkbox" [(ngModel)]="productDto.isOrganicCertified" name="isOrganicCertified" />
+            <span>Organic Certified</span>
+          </label>
+
+          <label class="toggle-card">
+            <input type="checkbox" [(ngModel)]="productDto.organicCertificationVerified" name="organicCertificationVerified" />
+            <span>Verification Complete</span>
+          </label>
+
+          <label class="toggle-card">
+            <input type="checkbox" [(ngModel)]="productDto.conventional" name="conventional" />
+            <span>Conventional</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="error-list" *ngIf="validationErrors.length">
+      <div class="error-item" *ngFor="let error of validationErrors">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        {{ error }}
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="footer-inner">
+        <span class="warning">Required fields: name, custom ID, status, country, weight</span>
+        <button type="submit" class="primary-btn" [disabled]="isLoading">
+          <i class="fa-solid" [class.fa-circle-notch]="isLoading" [class.fa-spin]="isLoading" [class.fa-plus]="!isLoading"></i>
+          {{ isLoading ? 'Creating...' : 'Create Product' }}
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

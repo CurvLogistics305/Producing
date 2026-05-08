@@ -1,0 +1,26 @@
+.freight-class-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.small-select {
+    width: 250px;
+    /* Adjust to desired width */
+}
+
+.add-link {
+    color: blue;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.new-freight-form {
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px;
+}
+
+.new-freight-form input {
+    margin-bottom: 5px;
+}

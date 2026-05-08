@@ -1,0 +1,57 @@
+<div class="origin-form">
+    <h3>Create Origin</h3>
+
+    <div class="form-group">
+        <label for="originName">Name</label>
+        <input type="text" id="originName" [(ngModel)]="newOrigin.name" placeholder="Enter origin name" />
+    </div>
+
+    <div class="form-group">
+        <label for="timeZone">Time Zone</label>
+        <input type="text" id="timeZone" [(ngModel)]="newOrigin.timeZone" placeholder="Enter time zone" />
+    </div>
+
+    <h4>Address Information</h4>
+
+    <div class="form-group">
+        <label for="line1">Address Line 1</label>
+        <input type="text" id="line1" [(ngModel)]="newAddress.line1" placeholder="Enter address line 1" />
+    </div>
+
+    <div class="form-group">
+        <label for="line2">Address Line 2</label>
+        <input type="text" id="line2" [(ngModel)]="newAddress.line2" placeholder="Enter address line 2" />
+    </div>
+
+    <div class="form-group">
+        <label for="city">City</label>
+        <input type="text" id="city" [(ngModel)]="newAddress.city" placeholder="Enter city" />
+    </div>
+
+    <div class="form-group">
+        <label for="state">State</label>
+        <input type="text" id="state" [(ngModel)]="newAddress.state" placeholder="Enter state" />
+    </div>
+
+    <div class="form-group">
+        <label for="zip">ZIP Code</label>
+        <input type="text" id="zip" [(ngModel)]="newAddress.zip" placeholder="Enter ZIP code" />
+    </div>
+
+    <div class="form-group">
+        <label for="countryId">Country ID</label>
+        <input type="number" id="countryId" [(ngModel)]="newAddress.countryId" placeholder="Enter country ID" />
+    </div>
+
+    <div class="form-group">
+        <label for="type">Address Type</label>
+        <input type="text" id="type" [(ngModel)]="newAddress.type" placeholder="Enter address type" />
+    </div>
+
+    <div class="form-group">
+        <label for="isPrimary">Primary Address</label>
+        <input type="checkbox" id="isPrimary" [(ngModel)]="newAddress.isPrimary" />
+    </div>
+
+    <button (click)="createOrigin()" class="btn-create">Create Origin</button>
+</div>

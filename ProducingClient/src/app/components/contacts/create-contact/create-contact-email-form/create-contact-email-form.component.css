@@ -1,0 +1,22 @@
+.form-section {
+    border: 1px solid #ddd;
+    padding: 16px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    background-color: #fff;
+}
+
+/* Two-column layout */
+.form-row {
+    display: grid !important;
+    grid-template-columns: 2fr 1fr !important;
+    /* wider email field */
+    gap: 16px !important;
+}
+
+.form-actions {
+    margin-top: 8px;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+}

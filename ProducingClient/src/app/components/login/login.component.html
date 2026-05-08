@@ -1,0 +1,32 @@
+<div class="login-container" [ngStyle]="{ 'background-image': 'url(' + backgroundImage + ')' }">
+  <div class="login-header">
+    <div class="logo">Curv Produce DEV</div>
+    <div class="login-form">
+      <div class="input-group">
+        <div class="welcome">Welcome</div>
+        <form (ngSubmit)="onSubmit()">
+          <input type="email" [(ngModel)]="email" name="email" placeholder="Email" class="email-input" />
+          <input type="password" [(ngModel)]="password" name="password" placeholder="Password" class="password-input" />
+          <button class="signin-button" type="submit">Sign In</button>
+        </form>
+        <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+        <div class="links">
+          <div class="remember-me">
+            <input type="checkbox" />
+            <span>Remember me</span>
+          </div>
+
+          <a [routerLink]="'/forgot-password'" class="forgot-password">Forgot password?</a>
+        </div>
+      </div>
+
+      <div class="terms">
+        I agree to the <a href="#">Produce Terms and Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+  <div class="time">
+    <div class="current-time">{{ currentTime }}</div>
+    <div class="current-date">{{ currentDate }}</div>
+  </div>
+</div>

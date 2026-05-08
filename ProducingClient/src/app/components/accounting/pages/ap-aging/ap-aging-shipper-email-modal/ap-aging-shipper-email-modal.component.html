@@ -1,0 +1,187 @@
+<mat-dialog-content class="modal-content">
+
+  <!-- HEADER -->
+  <div class="modal-header">
+    <div class="modal-header-main">
+      <span class="section-kicker">SHIPPER CONFIRMATION</span>
+      <h2 class="modal-title">{{ data.vendorName }}</h2>
+      <p class="modal-subtitle">
+        <button type="button" class="po-link" (click)="onViewOrder()">
+          PO# {{ data.poNumber ?? '—' }}
+        </button>
+        <span class="subtitle-sep">·</span>
+        Ref: {{ data.pickupNumber ?? '—' }}
+      </p>
+    </div>
+    <div class="header-icon-frame">
+      <i class="fa-solid fa-truck"></i>
+    </div>
+  </div>
+
+  <div class="modal-body">
+
+    <!-- TO -->
+    <div class="form-field">
+      <label>To <span class="required">*</span></label>
+
+      <div *ngIf="isLoadingEmails" class="spinner-row">
+        <mat-spinner diameter="16"></mat-spinner>
+        <span>Loading emails…</span>
+      </div>
+
+      <ng-container *ngIf="!isLoadingEmails">
+        <app-email-chip-input
+          [(chips)]="toChips"
+          placeholder="Recipient email…"
+        ></app-email-chip-input>
+
+        <div *ngIf="allEmails.length > 0" class="email-suggestions">
+          <span class="suggestion-label">Quick add:</span>
+          <button
+            *ngFor="let e of allEmails"
+            type="button"
+            class="suggestion-pill"
+            [class.already-added]="toChips.includes(e.emailAddress)"
+            (click)="addEmailChip(e.emailAddress)"
+          >
+            {{ e.emailAddress }}
+            <span *ngIf="e.isPrimary" class="primary-badge">Primary</span>
+          </button>
+        </div>
+
+        <span *ngIf="allEmails.length === 0" class="no-email-hint">
+          <i class="fa-solid fa-circle-info"></i>
+          No email found for this vendor — enter one manually above.
+        </span>
+      </ng-container>
+    </div>
+
+    <!-- CC -->
+    <div class="form-field">
+      <label>CC <span class="optional">— optional</span></label>
+      <app-email-chip-input
+        [(chips)]="ccChips"
+        placeholder="CC email…"
+      ></app-email-chip-input>
+    </div>
+
+    <!-- MESSAGE -->
+    <div class="form-field">
+      <label>Message</label>
+      <textarea
+        class="message-area"
+        [(ngModel)]="message"
+        rows="6"
+        placeholder="Enter message…"
+      ></textarea>
+    </div>
+
+    <!-- DOCUMENT TO ATTACH -->
+    <div class="form-field">
+      <label>Document to Attach</label>
+
+      <div *ngIf="isLoadingDocuments" class="spinner-row">
+        <mat-spinner diameter="16"></mat-spinner>
+        <span>Loading documents…</span>
+      </div>
+
+      <ng-container *ngIf="!isLoadingDocuments">
+        <ng-container *ngIf="documents.length === 0">
+          <span class="no-doc-hint">No Shipper Confirmation generated yet.</span>
+          <button
+            type="button"
+            class="generate-btn"
+            (click)="onGenerateNow()"
+            [disabled]="isGenerating"
+          >
+            <mat-spinner *ngIf="isGenerating" diameter="14"></mat-spinner>
+            <i *ngIf="!isGenerating" class="fa-solid fa-wand-magic-sparkles"></i>
+            {{ isGenerating ? 'Generating…' : 'Generate Now' }}
+          </button>
+        </ng-container>
+
+        <div
+          *ngFor="let doc of documents"
+          class="doc-row"
+          [class.selected]="selectedDocumentInstanceId === doc.documentInstanceId"
+          (click)="selectedDocumentInstanceId = doc.documentInstanceId"
+        >
+          <div class="doc-radio-dot" [class.active]="selectedDocumentInstanceId === doc.documentInstanceId">
+            <span></span>
+          </div>
+
+          <!-- VIEW MODE -->
+          <ng-container *ngIf="editingDocId !== doc.documentInstanceId">
+            <span class="doc-title">{{ doc.title }}</span>
+            <button
+              type="button"
+              class="preview-btn"
+              (click)="$event.stopPropagation(); previewDocument(doc)"
+              [disabled]="!doc.filePath"
+              title="Preview document"
+            >
+              <i class="fa-solid fa-eye"></i>
+            </button>
+            <button
+              type="button"
+              class="preview-btn"
+              (click)="$event.stopPropagation(); startRenameDoc(doc)"
+              title="Rename document"
+            >
+              <i class="fa-solid fa-pen"></i>
+            </button>
+          </ng-container>
+
+          <!-- EDIT MODE -->
+          <ng-container *ngIf="editingDocId === doc.documentInstanceId">
+            <input
+              class="doc-rename-input"
+              [(ngModel)]="editingDocTitle"
+              (click)="$event.stopPropagation()"
+              (keydown.enter)="saveRenameDoc(doc)"
+              (keydown.escape)="cancelRenameDoc()"
+            />
+            <button
+              type="button"
+              class="preview-btn"
+              (click)="$event.stopPropagation(); saveRenameDoc(doc)"
+              [disabled]="isRenamingDoc"
+              title="Save"
+            >
+              <i class="fa-solid fa-check"></i>
+            </button>
+            <button
+              type="button"
+              class="preview-btn"
+              (click)="$event.stopPropagation(); cancelRenameDoc()"
+              [disabled]="isRenamingDoc"
+              title="Cancel"
+            >
+              <i class="fa-solid fa-times"></i>
+            </button>
+          </ng-container>
+        </div>
+      </ng-container>
+    </div>
+
+    <div *ngIf="sendError" class="error-row">
+      <i class="fa-solid fa-circle-exclamation"></i> {{ sendError }}
+    </div>
+
+  </div>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="modal-actions">
+  <button class="ghost-btn" (click)="onCancel()" [disabled]="isSending">Cancel</button>
+
+  <button
+    class="primary-btn"
+    (click)="onSend()"
+    [disabled]="isSending || toChips.length === 0 || selectedDocumentInstanceId === null"
+  >
+    <i *ngIf="!isSending" class="fa-solid fa-paper-plane"></i>
+    <mat-spinner *ngIf="isSending" diameter="14"></mat-spinner>
+    {{ isSending ? 'Sending…' : 'Send' }}
+  </button>
+</mat-dialog-actions>

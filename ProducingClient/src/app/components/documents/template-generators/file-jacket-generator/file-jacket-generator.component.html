@@ -1,0 +1,314 @@
+<div class="fj-form" style="position: relative;">
+
+  <app-overlay-loader [visible]="generating" message="Generating File Jacket..."></app-overlay-loader>
+
+  <h3 class="form-title">Generate File Jacket</h3>
+
+  <form *ngIf="model" (ngSubmit)="submit()" class="form-container">
+
+    <!-- ========================= HEADER ========================= -->
+    <div class="card-section header-grid">
+      <div class="form-field">
+        <label>Invoice Number</label>
+        <input type="text" [(ngModel)]="model.invoiceNumber" name="invoiceNumber" />
+      </div>
+      <div class="form-field">
+        <label>PO Number</label>
+        <input type="text" [(ngModel)]="model.poNumber" name="poNumber" />
+      </div>
+      <div class="form-field">
+        <label>File Number</label>
+        <input type="text" [(ngModel)]="model.fileNumber" name="fileNumber" />
+      </div>
+      <div class="form-field">
+        <label>Ship Date</label>
+        <input type="date" [(ngModel)]="model.shipDate" name="shipDate" />
+      </div>
+      <div class="form-field">
+        <label>Work Order / Adj Date</label>
+        <input type="date" [(ngModel)]="model.workOrderAdjDate" name="workOrderAdjDate" />
+      </div>
+    </div>
+
+    <!-- ========================= PARTIES ========================= -->
+    <div class="card-section two-col">
+      <div class="party-box">
+        <span class="sub-title">Sold To (Buyer)</span>
+        <div class="form-field">
+          <label>Name</label>
+          <input type="text" [(ngModel)]="model.soldToName" name="soldToName" />
+        </div>
+        <div class="form-field">
+          <label>Address</label>
+          <textarea rows="2" [(ngModel)]="model.soldToAddress" name="soldToAddress"></textarea>
+        </div>
+      </div>
+
+      <div class="party-box">
+        <span class="sub-title">Ship To (Vendor)</span>
+        <div class="form-field">
+          <label>Name</label>
+          <input type="text" [(ngModel)]="model.shipToName" name="shipToName" />
+        </div>
+        <div class="form-field">
+          <label>Address</label>
+          <textarea rows="2" [(ngModel)]="model.shipToAddress" name="shipToAddress"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================= TRANSPORT ========================= -->
+    <div class="card-section">
+      <span class="sub-title">Transport</span>
+      <div class="carrier-grid">
+        <div class="form-field">
+          <label>Transportation Carrier</label>
+          <input type="text" [(ngModel)]="model.transportationCarrier" name="transportationCarrier" />
+        </div>
+        <div class="form-field">
+          <label>Vehicle ID</label>
+          <input type="text" [(ngModel)]="model.vehicleId" name="vehicleId" />
+        </div>
+        <div class="form-field">
+          <label>Ship Via</label>
+          <input type="text" [(ngModel)]="model.shipVia" name="shipVia" />
+        </div>
+        <div class="form-field">
+          <label>Time Out</label>
+          <input type="text" [(ngModel)]="model.timeOut" name="timeOut" />
+        </div>
+        <div class="form-field">
+          <label>Sales Person</label>
+          <input type="text" [(ngModel)]="model.salesPerson" name="salesPerson" />
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================= FREIGHT ========================= -->
+    <div class="card-section">
+      <span class="sub-title">Freight</span>
+      <div class="freight-grid">
+        <div class="form-field">
+          <label>Freight Billing</label>
+          <input type="text" [(ngModel)]="model.freightBilling" name="freightBilling" />
+        </div>
+        <div class="form-field">
+          <label>Freight Type</label>
+          <input type="text" [(ngModel)]="model.freightType" name="freightType" />
+        </div>
+        <div class="form-field">
+          <label>Freight Rate</label>
+          <div class="price-wrapper">
+            <span class="price-dollar">$</span>
+            <input
+              type="text"
+              class="price-input"
+              [value]="model.freightRate.replace('$', '')"
+              name="freightRate"
+              placeholder="0.00"
+              (focus)="onFreightRateFocus($event)"
+              (input)="onFreightRateInput($event)"
+              (blur)="onFreightRateBlur($event)"
+            />
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Freight Terms</label>
+          <input type="text" [(ngModel)]="model.freightTerms" name="freightTerms" />
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================= LINE ITEMS ========================= -->
+    <div class="card-section">
+      <span class="sub-title">Line Items</span>
+
+      <div class="vendor-list">
+        <ng-container *ngFor="let group of model.vendorGroups; let gi = index">
+
+          <div class="vendor-card">
+
+            <!-- Vendor header -->
+            <div class="vendor-card-head">
+              <span class="vendor-name">{{ group.vendorName }}</span>
+              <span class="vendor-addr" *ngIf="group.vendorAddress">{{ group.vendorAddress }}</span>
+            </div>
+
+            <!-- Scrollable table per vendor -->
+            <div class="vendor-table-scroll">
+              <table class="line-items-table">
+                <thead>
+                  <tr class="table-header-row">
+                    <th class="col-pickup">Pickup</th>
+                    <th class="col-qty">QTY</th>
+                    <th class="col-desc">Description</th>
+                    <th class="col-rpt">Rpt</th>
+                    <th class="col-money">Cost</th>
+                    <th class="col-money">Price</th>
+                    <th class="col-sm">BKG</th>
+                    <th class="col-sm">INV</th>
+                    <th class="col-sm">%PB</th>
+                    <th class="col-contract">Contract</th>
+                    <th class="col-money">Total Cost</th>
+                    <th class="col-money">Total Sale/Bkg</th>
+                    <th class="col-money">Net Profit</th>
+                    <th class="col-trash"></th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr *ngFor="let item of group.items; let i = index" class="item-row">
+                    <td class="col-pickup">
+                      <input type="text" [(ngModel)]="item.pickupNumber" name="pickup{{ gi }}_{{ i }}" class="t-input" />
+                    </td>
+                    <td class="col-qty">
+                      <input type="text"
+                        [ngModel]="item.quantity"
+                        (ngModelChange)="item.quantity = $event === '' ? 0 : +$event"
+                        name="qty{{ gi }}_{{ i }}" class="t-input center"
+                        (input)="recalculate(gi, i)" />
+                    </td>
+                    <td class="col-desc">
+                      <input type="text" [(ngModel)]="item.description" name="desc{{ gi }}_{{ i }}" class="t-input" />
+                    </td>
+                    <td class="col-rpt">
+                      <input type="text" [(ngModel)]="item.rpt" name="rpt{{ gi }}_{{ i }}" class="t-input center" />
+                    </td>
+                    <td class="col-money">
+                      <div class="cell-money">
+                        <span class="cm-dollar">$</span>
+                        <input type="text" [value]="item.cost" name="cost{{ gi }}_{{ i }}" class="cm-input"
+                          (input)="onCostInput($event, gi, i)"
+                          (blur)="onCostBlur(gi, i)" />
+                      </div>
+                    </td>
+                    <td class="col-money">
+                      <div class="cell-money">
+                        <span class="cm-dollar">$</span>
+                        <input type="text" [value]="item.price" name="price{{ gi }}_{{ i }}" class="cm-input"
+                          (input)="onPriceInput($event, gi, i)"
+                          (blur)="onPriceBlur(gi, i)" />
+                      </div>
+                    </td>
+                    <td class="col-sm">
+                      <input type="text" [(ngModel)]="item.bkg" name="bkg{{ gi }}_{{ i }}" class="t-input center" />
+                    </td>
+                    <td class="col-sm">
+                      <input type="text" [(ngModel)]="item.inv" name="inv{{ gi }}_{{ i }}" class="t-input center" />
+                    </td>
+                    <td class="col-sm">
+                      <input type="text" [(ngModel)]="item.percentPB" name="pb{{ gi }}_{{ i }}" class="t-input center" />
+                    </td>
+                    <td class="col-contract">
+                      <input type="text" [(ngModel)]="item.contract" name="contract{{ gi }}_{{ i }}" class="t-input center" />
+                    </td>
+                    <td class="col-money">
+                      <div class="cell-money">
+                        <span class="cm-dollar">$</span>
+                        <input [value]="item.totalCost" name="totalCost{{ gi }}_{{ i }}" class="cm-input readonly-field" readonly />
+                      </div>
+                    </td>
+                    <td class="col-money">
+                      <div class="cell-money">
+                        <span class="cm-dollar">$</span>
+                        <input [value]="item.totalSaleBkg" name="totalSaleBkg{{ gi }}_{{ i }}" class="cm-input readonly-field" readonly />
+                      </div>
+                    </td>
+                    <td class="col-money profit-cell">
+                      <div class="cell-money" [class.cell-money--warn]="!item.netProfit || item.netProfit.trim() === ''">
+                        <span class="cm-dollar">$</span>
+                        <input type="text" [(ngModel)]="item.netProfit" name="netProfit{{ gi }}_{{ i }}" class="cm-input"
+                          [class.missing-profit]="!item.netProfit || item.netProfit.trim() === ''"
+                          (input)="recalculateGroupTotals(gi)" />
+                      </div>
+                      <small class="profit-warning" *ngIf="!item.netProfit || item.netProfit.trim() === ''">⚠ Required</small>
+                    </td>
+                    <td class="col-trash">
+                      <button type="button" class="btn-remove" (click)="removeItem(gi, i)" title="Remove">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="3 6 5 6 21 6"></polyline>
+                          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                          <path d="M10 11v6"></path><path d="M14 11v6"></path>
+                          <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+                        </svg>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+
+                <tfoot>
+                  <tr class="subtotal-row">
+                    <td colspan="10" class="subtotal-label">Subtotal:</td>
+                    <td class="col-money subtotal-value">$&nbsp;{{ group.totalCost }}</td>
+                    <td class="col-money subtotal-value">$&nbsp;{{ group.totalSaleBkg }}</td>
+                    <td class="col-money subtotal-value">$&nbsp;{{ group.netProfit }}</td>
+                    <td></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+
+            <!-- Add item -->
+            <div class="vendor-add-row">
+              <button type="button" class="btn-add" (click)="addItem(gi)">
+                + Add Item to {{ group.vendorName }}
+              </button>
+            </div>
+
+          </div>
+
+        </ng-container>
+      </div>
+    </div>
+
+    <!-- ========================= TOTALS ========================= -->
+    <div class="card-section totals-grid">
+      <div class="form-field">
+        <label>Total Rebate / Freight</label>
+        <div class="price-wrapper">
+          <span class="price-dollar">$</span>
+          <input type="text" [(ngModel)]="model.totalRebateFreight" name="totalRebateFreight" class="price-input" />
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Total Amount</label>
+        <div class="price-wrapper">
+          <span class="price-dollar">$</span>
+          <input type="text" [(ngModel)]="model.totalAmount" name="totalAmount" class="price-input" />
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Grand Total</label>
+        <div class="price-wrapper">
+          <span class="price-dollar">$</span>
+          <input type="text" [(ngModel)]="model.grandTotal" name="grandTotal" class="price-input" />
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Grand Total Amount</label>
+        <div class="price-wrapper">
+          <span class="price-dollar">$</span>
+          <input type="text" [(ngModel)]="model.grandTotalAmount" name="grandTotalAmount" class="price-input" />
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================= FOOTER ========================= -->
+    <div class="footer-row">
+      <div class="form-field printed-date">
+        <label>Printed Date</label>
+        <input type="date" [(ngModel)]="model.printedDate" name="printedDate" />
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-danger" (click)="cancel()">Cancel</button>
+        <button type="submit" class="btn-primary" [disabled]="generating">
+          <span *ngIf="generating" class="btn-spinner"></span>
+          {{ generating ? 'Generating...' : 'Generate' }}
+        </button>
+      </div>
+    </div>
+
+  </form>
+</div>

@@ -1,0 +1,156 @@
+<div class="navigator-wrapper">
+
+  <div class="nav-header" (click)="isExpanded = !isExpanded">
+    <span class="title">
+      <i class="fa-solid fa-route"></i>
+      Legacy Order Navigator
+    </span>
+    <i class="fa-solid" [ngClass]="isExpanded ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+  </div>
+
+  <div class="nav-body" *ngIf="isExpanded">
+
+    <!-- LOADING -->
+    <div *ngIf="loading" class="loading-block">
+      <i class="fa-solid fa-circle-notch fa-spin"></i> Loading order...
+    </div>
+
+    <!-- EMPTY -->
+    <div *ngIf="noOrders && !loading" class="empty-state">
+      <div class="empty-icon"><i class="fa-regular fa-rectangle-list"></i></div>
+      <div class="empty-text">
+        <strong>No orders found</strong>
+        <p>Search a Legacy PO to load an order.</p>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div *ngIf="!loading && summary" class="content">
+
+      <!-- Navigation Bar -->
+      <div class="nav-controls">
+        <button class="nav-btn" [disabled]="!previousLegacyPO" (click)="goPrevious()" title="Previous">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <div class="po-search">
+          <input
+            type="number"
+            [(ngModel)]="searchLegacyPO"
+            (keydown)="onLegacyPoKeydown($event)"
+            placeholder="Legacy PO"
+          />
+          <button class="go-btn" (click)="goSearch()">Go</button>
+        </div>
+
+        <button class="nav-btn" [disabled]="!nextLegacyPO" (click)="goNext()" title="Next">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <!-- Order Identity -->
+      <div class="order-identity">
+        <div class="identity-top">
+          <div class="identity-main">
+            <span class="legacy-po">Legacy PO #{{ summary.legacyPO }}</span>
+            <span class="custom-id">{{ summary.customId }}</span>
+          </div>
+          <span class="status-badge">{{ summary.orderStatusName }}</span>
+        </div>
+        <div class="po-numbers-row">
+          <span class="po-item"><span class="po-lbl">Customer PO</span> {{ summary.customerPONumber || '—' }}</span>
+          <span class="po-item"><span class="po-lbl">Shipper PO</span> {{ summary.shipperPONumber || '—' }}</span>
+        </div>
+      </div>
+
+      <!-- Participants Row -->
+      <div class="participants-row">
+        <span class="buyer">{{ summary.buyerName }}</span>
+        <span class="grower" *ngIf="summary.shipperVendorName">{{ summary.shipperVendorName }}</span>
+        <span class="grower" *ngIf="summary.growerName">{{ summary.growerName }}</span>
+      </div>
+
+      <!-- SECTION: Route & Schedule -->
+      <div class="section">
+        <div class="section-header" (click)="toggleSection('route')">
+          <span><i class="fa-solid fa-map-location-dot"></i> Route &amp; Schedule</span>
+          <i class="fa-solid" [ngClass]="sections.route ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+        </div>
+        <div class="section-body" *ngIf="sections.route">
+          <div class="route-display">{{ summary.routeDisplay || '—' }}</div>
+          <div class="dates-grid">
+            <div class="date-box">
+              <div class="lbl">Ship</div>
+              <div class="val">{{ summary.shipDate ? (summary.shipDate | date:'shortDate') : '—' }}</div>
+            </div>
+            <div class="date-box">
+              <div class="lbl">Pickup</div>
+              <div class="val">{{ summary.pickupPlannedDateTime || summary.pickupStatus || '—' }}</div>
+            </div>
+            <div class="date-box">
+              <div class="lbl">Delivery</div>
+              <div class="val">{{ summary.deliveryPlannedDateTime || summary.deliveryStatus || '—' }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION: Transportation -->
+      <div class="section">
+        <div class="section-header" (click)="toggleSection('transportation')">
+          <span><i class="fa-solid fa-truck"></i> Transportation</span>
+          <i class="fa-solid" [ngClass]="sections.transportation ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+        </div>
+        <div class="section-body" *ngIf="sections.transportation">
+          <div class="transport-row">
+            <div class="lbl">Carrier</div>
+            <div class="val">{{ summary.carrierName || '—' }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION: Products -->
+      <div class="section">
+        <div class="section-header" (click)="toggleSection('products')">
+          <span><i class="fa-solid fa-boxes-stacked"></i> Products ({{ summary.productCount }})</span>
+          <i class="fa-solid" [ngClass]="sections.products ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+        </div>
+        <div class="section-body" *ngIf="sections.products">
+          <table class="products-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th class="num">Qty</th>
+                <th>UOM</th>
+                <th>Shipper/Vendor</th>
+                <th class="num">Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let p of summary.products">
+                <td class="product-name">{{ p.productName }}</td>
+                <td class="num">{{ p.orderedQuantity }}</td>
+                <td>{{ p.quantityUnit }}</td>
+                <td>{{ p.shipperVendorName || '—' }}</td>
+                <td class="num">${{ p.price | number:'1.2-2' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SECTION: Financials -->
+      <div class="section">
+        <div class="section-header" (click)="toggleSection('financials')">
+          <span><i class="fa-solid fa-dollar-sign"></i> Financials</span>
+          <i class="fa-solid" [ngClass]="sections.financials ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+        </div>
+        <div class="section-body fin-body" *ngIf="sections.financials">
+          <span class="fin-total"><b>Total:</b> ${{ summary.totalPrice | number:'1.2-2' }}</span>
+          <span class="fin-cost">Cost: ${{ summary.totalCost | number:'1.2-2' }}</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+<!-- vendor-creator.component.html -->
+<div class="vendor-creator">
+    <h2>Create New Vendor</h2>
+
+    <div class="form-group">
+        <label for="vendorName">Vendor Name</label>
+        <input type="text" id="vendorName" [(ngModel)]="vendorName" placeholder="Enter vendor name"
+            class="form-control" />
+    </div>
+
+    <h3>Contact Information</h3>
+
+    <div class="form-row">
+        <label class="text-[11px] text-[#999999] whitespace-nowrap">Select Contact Info</label>
+        <div class="dropdown-container">
+            <app-contact-info-dropdown [contactInfoId]="contactInfoId"
+                (valueChange)="contactInfoId = $event"></app-contact-info-dropdown>
+        </div>
+    </div>
+
+    <button type="button" class="submit-btn btn btn-success" (click)="createVendor()">Create Vendor</button>
+</div>

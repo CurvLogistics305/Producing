@@ -1,0 +1,97 @@
+<div class="document-create-page">
+  <section class="hero-card">
+    <div class="hero-copy">
+      <span class="hero-kicker">Documents</span>
+      <h1>Create Document</h1>
+      <p>Capture the title, classify it correctly, and attach the files in one clean pass.</p>
+    </div>
+
+    <div class="hero-meta">
+      <div class="hero-pill">
+        <span class="hero-pill-label">Type</span>
+        <span class="hero-pill-value">{{ selectedDocTypeId ? 'Selected' : 'Unselected' }}</span>
+      </div>
+      <div class="hero-pill">
+        <span class="hero-pill-label">Attachments</span>
+        <span class="hero-pill-value">{{ selectedFiles.length }}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="editor-shell">
+    <div class="section-card">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Core Details</span>
+          <h2>Document Setup</h2>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field field-span-2">
+          <label for="document-title">Title <span>*</span></label>
+          <input
+            id="document-title"
+            [(ngModel)]="title"
+            placeholder="Enter document title"
+          />
+        </div>
+
+        <div class="field field-span-2">
+          <app-doc-type-selector (docTypeSelected)="onDocTypeSelected($event)"></app-doc-type-selector>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Attachments</span>
+          <h2>Upload Files</h2>
+        </div>
+      </div>
+
+      <label class="upload-dropzone" for="document-files">
+        <input id="document-files" type="file" multiple (change)="onFilesSelected($event)" />
+        <span class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></span>
+        <span class="upload-title">Drop files here or click to browse</span>
+        <span class="upload-caption">PDF, images, Office files, and CSV are supported.</span>
+      </label>
+
+      <div class="file-stack" *ngIf="selectedFiles.length">
+        <div class="file-row" *ngFor="let file of selectedFiles; let i = index; trackBy: trackFile">
+          <div class="file-summary">
+            <span class="file-name">{{ file.name }}</span>
+            <span class="file-meta">{{ (file.size / 1024) | number:'1.0-1' }} KB</span>
+          </div>
+
+          <button type="button" class="file-remove" (click)="removeFile(i)">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-row">
+      <button type="button" class="btn-cancel" (click)="backToDocuments()" [disabled]="isSubmitting">
+        Cancel
+      </button>
+
+      <button type="button" class="btn-submit" (click)="onSubmit()" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Creating...' : 'Create Document' }}
+      </button>
+    </div>
+  </section>
+</div>
+
+<div class="overlay" *ngIf="isProcessing">
+  <div class="loader-card">
+    <div class="message">{{ processingMessage }}</div>
+
+    <div class="progress-bar">
+      <div class="progress-fill" [style.width.%]="uploadProgress"></div>
+    </div>
+
+    <div class="progress-text">{{ uploadProgress }}%</div>
+  </div>
+</div>

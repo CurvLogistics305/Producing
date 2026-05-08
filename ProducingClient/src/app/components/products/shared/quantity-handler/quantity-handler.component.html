@@ -1,0 +1,101 @@
+<div class="quantity-handler">
+  <h4>{{ label }}</h4>
+
+  <!-- Dropdown always visible -->
+  <div class="form-group">
+    <label class="text-sm">Select Existing Quantity</label>
+    <select
+      class="form-control"
+      [(ngModel)]="selectedQuantityId"
+      (change)="onSelectExisting()"
+    >
+      <option [ngValue]="null">-- Select an Existing Quantity --</option>
+      <option
+        *ngFor="let quantity of existingQuantities"
+        [ngValue]="quantity.quantityId"
+      >
+        {{ quantity.amount }} {{ quantity.unit }}
+      </option>
+    </select>
+  </div>
+
+  <!-- Toggle link to create -->
+  <div class="create-link">
+    Don’t see your quantity?
+    <a href="#" (click)="enableCreate($event)">Create New Quantity</a>
+  </div>
+
+  <!-- Form for creating/editing -->
+  <div *ngIf="editing" class="form-fields">
+    <div class="form-group">
+      <label>Amount</label>
+      <input type="number" class="form-control" [(ngModel)]="quantity.amount" />
+    </div>
+    <div class="form-group">
+      <label>Unit</label>
+      <input type="text" class="form-control" [(ngModel)]="quantity.unit" />
+    </div>
+
+    <div class="action-buttons flex pt-2 gap-2">
+      <button type="button" class="btn btn-success btn-sm" (click)="create()">
+        Create
+      </button>
+      <button
+        type="button"
+        class="btn btn-secondary btn-sm"
+        (click)="cancelCreate()"
+      >
+        Cancel
+      </button>
+    </div>
+  </div>
+
+  <!-- View mode -->
+  <div
+    *ngIf="isCreated && !editing"
+    class="p-2 flex flex-row gap-5 border-2 border-black-400 mt-4"
+  >
+    <p>
+      <strong class="pr-2 font-medium">Amount:</strong
+      ><span
+        class="px-2 py-1 rounded-md bg-white border-black-400 border-2 text-center"
+        >{{ quantity.amount }}</span
+      >
+    </p>
+    <p>
+      <strong class="pr-2 font-medium">Unit:</strong>
+      <span
+        class="px-2 py-1 rounded-md bg-white border-black-400 border-2 text-center"
+        >{{ quantity.unit }}</span
+      >
+    </p>
+  </div>
+
+  <!-- Actions -->
+  <div class="action-buttons flex pt-2 gap-2">
+    <button
+      *ngIf="isCreated && !editing"
+      type="button"
+      class="btn btn-warning btn-sm"
+      (click)="enableEdit()"
+    >
+      Edit
+    </button>
+    <button
+      *ngIf="editing && isCreated"
+      type="button"
+      class="btn btn-success btn-sm"
+      (click)="save()"
+    >
+      Save
+    </button>
+    <button
+      *ngIf="isCreated"
+      type="button"
+      class="btn btn-danger btn-sm"
+      (click)="delete()"
+    >
+      Delete
+    </button>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+<div class="space-y-4">
+    <div *ngFor="let filter of filters; let i = index" class="flex gap-2 items-center">
+        <select [(ngModel)]="filter.field" (ngModelChange)="updateFilter()" class="border px-2 py-1 text-sm rounded-md">
+            <option [value]="''" disabled>Select field</option>
+            <option *ngFor="let f of filterModel" [value]="f.key">{{ f.label }}</option>
+        </select>
+
+        <select [(ngModel)]="filter.operator" (ngModelChange)="updateFilter()"
+            class="border px-2 py-1 text-sm rounded-md">
+            <option value="equals">Equals</option>
+            <option value="contains">Contains</option>
+            <option value="gt">Greater than</option>
+            <option value="lt">Less than</option>
+        </select>
+
+        <input [(ngModel)]="filter.value" (ngModelChange)="updateFilter()" type="text"
+            class="border px-2 py-1 text-sm rounded-md" />
+
+        <button (click)="removeFilter(i)" class="text-red-500 text-xs">Remove</button>
+    </div>
+
+    <button (click)="addFilter()" class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">+ Add Filter</button>
+</div>

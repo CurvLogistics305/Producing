@@ -1,0 +1,20 @@
+.aging-table th,
+.aging-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid #e5e7eb;
+  border-right: 1px solid #e5e7eb;
+}
+
+.aging-table th:last-child,
+.aging-table td:last-child {
+  border-right: none;
+}
+
+.aging-table thead th {
+  background: #fff;
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #6b7280;
+  border-bottom: 2px solid #e5e7eb;
+}

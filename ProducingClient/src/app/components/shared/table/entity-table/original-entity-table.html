@@ -1,0 +1,275 @@
+<table
+  class="min-w-full table-auto border-collapse text-sm text-left bg-white text-gray-700"
+>
+  <thead class="bg-gray-100 text-xs uppercase text-gray-500">
+    <tr>
+      <th class="p-3">
+        <label class="ios-checkbox red">
+          <input
+            type="checkbox"
+            [(ngModel)]="allSelected"
+            (ngModelChange)="toggleAllSelection()"
+            [indeterminate]="isIndeterminate"
+          />
+          <div class="checkbox-wrapper">
+            <div class="checkbox-bg"></div>
+            <svg class="checkbox-icon" viewBox="0 0 24 24" fill="none">
+              <path
+                class="check-path"
+                d="M4 12L10 18L20 6"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+        </label>
+      </th>
+      <th
+        class="p-3"
+        *ngFor="let col of columns"
+        (click)="onHeaderClick(col.field, !!col.sortable)"
+        [class.cursor-pointer]="col.sortable"
+      >
+        {{ col.label }}
+        <span *ngIf="sortField === col.field">
+          {{ sortDirection === "asc" ? "↑" : "↓" }}
+        </span>
+      </th>
+      <th *ngIf="enableRowExpansion" class="w-8"></th>
+    </tr>
+  </thead>
+
+  <tbody class="divide-y divide-gray-200">
+    <!-- Case 1: Fallback flat rendering -->
+    <ng-container *ngIf="shouldRenderFlat">
+      <tr *ngFor="let row of data; trackBy: trackById" class="hover:bg-gray-50">
+        <td class="p-3">
+          <label class="ios-checkbox red">
+            <input
+              type="checkbox"
+              [(ngModel)]="row.selected"
+              (ngModelChange)="toggleRowSelection(row)"
+            />
+            <div class="checkbox-wrapper">
+              <div class="checkbox-bg"></div>
+              <svg class="checkbox-icon" viewBox="0 0 24 24" fill="none">
+                <path
+                  class="check-path"
+                  d="M4 12L10 18L20 6"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+          </label>
+        </td>
+
+        <td *ngFor="let col of columns" class="p-3">
+          <!-- 👇 if col.isLink: clickable -->
+          <ng-container *ngIf="col.isLink; else flatNormal">
+            <span
+              class="text-blue-600 hover:underline cursor-pointer"
+              (click)="viewClicked.emit(row); $event.stopPropagation()"
+            >
+              {{ col.accessor?.(row) ?? row[col.field] }}
+            </span>
+          </ng-container>
+          <ng-template #flatNormal>
+            <ng-container *ngIf="col.accessor; else plainCell">
+              {{ col.accessor(row) }}
+            </ng-container>
+            <ng-template #plainCell> {{ row[col.field] }} </ng-template>
+          </ng-template>
+        </td>
+      </tr>
+    </ng-container>
+
+    <!-- Case 2: Parent-child rendering -->
+    <ng-container *ngIf="!shouldRenderFlat && parentRows.length > 0">
+      <ng-container *ngFor="let row of parentRows">
+        <tr class="hover:bg-gray-50">
+          <td class="p-3">
+            <label class="ios-checkbox red">
+              <input
+                type="checkbox"
+                [(ngModel)]="row.selected"
+                (ngModelChange)="toggleRowSelection(row)"
+              />
+              <div class="checkbox-wrapper">
+                <div class="checkbox-bg"></div>
+                <svg class="checkbox-icon" viewBox="0 0 24 24" fill="none">
+                  <path
+                    class="check-path"
+                    d="M4 12L10 18L20 6"
+                    stroke="currentColor"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+            </label>
+          </td>
+
+          <td *ngFor="let col of columns" class="p-3">
+            <ng-container [ngSwitch]="col.field">
+              <!-- Actions -->
+              <ng-container *ngSwitchCase="'actions'">
+                <div class="flex items-center space-x-2">
+                  <div class="flex items-center space-x-2">
+                    <!-- View -->
+                    <button
+                      type="button"
+                      *ngIf="actions.view !== false"
+                      (click)="viewClicked.emit(row); $event.stopPropagation()"
+                    >
+                      <i class="fas fa-eye"></i>
+                    </button>
+
+                    <!-- Print -->
+                    <button
+                      type="button"
+                      *ngIf="actions.print"
+                      (click)="printClicked.emit(row); $event.stopPropagation()"
+                    >
+                      <i class="fas fa-print"></i>
+                    </button>
+
+                    <!-- Edit -->
+                    <button
+                      type="button"
+                      *ngIf="actions.edit !== false"
+                      (click)="editClicked.emit(row); $event.stopPropagation()"
+                    >
+                      <i class="fas fa-edit"></i>
+                    </button>
+
+                    <!-- Builder -->
+                    <button
+                      type="button"
+                      *ngIf="actions.builder"
+                      (click)="
+                        builderClicked.emit(row); $event.stopPropagation()
+                      "
+                    >
+                      <i class="fas fa-code"></i>
+                    </button>
+
+                    <!-- Delete -->
+                    <button
+                      type="button"
+                      *ngIf="actions.delete"
+                      (click)="
+                        deleteClicked.emit(row); $event.stopPropagation()
+                      "
+                    >
+                      <i class="fas fa-trash text-red-600"></i>
+                    </button>
+                  </div>
+                  <!-- <button type="button" class="text-gray-700 hover:text-gray-900"
+                    (click)="viewClicked.emit(row); $event.stopPropagation()" title="View Details">
+                    <i class="fas fa-eye"></i>
+                  </button>
+
+                  <button type="button" class="text-blue-600 hover:text-blue-800"
+                    (click)="onPrint(row); $event.stopPropagation()">
+                    <i class="fas fa-print"></i>
+                  </button>
+
+                  <button type="button" class="text-indigo-600 hover:text-indigo-800"
+                    (click)="editClicked.emit(row); $event.stopPropagation()">
+                    <i class="fas fa-edit"></i>
+                  </button>
+
+                  <button type="button" class="text-gray-600 hover:text-gray-900"
+                    (click)="editClicked.emit(row); $event.stopPropagation()" title="Open Builder">
+                    <i class="fas fa-code"></i>
+                  </button> -->
+                </div>
+              </ng-container>
+
+              <!-- Default with support for isLink -->
+              <ng-container *ngSwitchDefault>
+                <ng-container *ngIf="col.isLink; else defaultNormal">
+                  <span
+                    class="text-blue-600 hover:underline cursor-pointer"
+                    (click)="viewClicked.emit(row); $event.stopPropagation()"
+                  >
+                    {{ col.accessor?.(row) ?? row[col.field] }}
+                  </span>
+                </ng-container>
+                <ng-template #defaultNormal>
+                  <ng-container *ngIf="col.accessor; else plainCell">
+                    {{ col.accessor(row) }}
+                  </ng-container>
+                  <ng-template #plainCell> {{ row[col.field] }} </ng-template>
+                </ng-template>
+              </ng-container>
+            </ng-container>
+          </td>
+
+          <!-- Expansion arrow only if children exist -->
+          <td *ngIf="enableRowExpansion" class="text-center p-3">
+            <span
+              *ngIf="getChildren(row['orderId']).length > 0"
+              class="cursor-pointer"
+              (click)="
+                toggleRowExpansion(row, row['orderId']);
+                $event.stopPropagation()
+              "
+            >
+              <i
+                class="fas"
+                [ngClass]="
+                  expandedRows.has(row['orderId'])
+                    ? 'fa-chevron-down'
+                    : 'fa-chevron-right'
+                "
+              ></i>
+            </span>
+          </td>
+        </tr>
+
+        <!-- Child rows inline -->
+        <ng-container
+          *ngIf="enableRowExpansion && expandedRows.has(row['orderId'])"
+        >
+          <tr
+            *ngFor="let child of getChildren(row['orderId'])"
+            class="child-row hover:bg-gray-50"
+          >
+            <td class="p-3 relative">
+              <span
+                class="absolute left-4 top-0 bottom-0 border-l-2 border-gray-300"
+              ></span>
+              <i class="fas fa-level-up-alt rotate-90 text-gray-400 ml-2"></i>
+            </td>
+            <td *ngFor="let col of columns" class="p-3">
+              <div class="pl-6">
+                <ng-container *ngIf="col.accessor; else plainChild">
+                  {{ col.accessor(child) }}
+                </ng-container>
+                <ng-template #plainChild> {{ child[col.field] }} </ng-template>
+              </div>
+            </td>
+            <td *ngIf="enableRowExpansion" class="w-8"></td>
+          </tr>
+        </ng-container>
+      </ng-container>
+    </ng-container>
+
+    <!-- Case 3: No records -->
+    <tr *ngIf="!data.length">
+      <td
+        [attr.colspan]="columns.length + 2"
+        class="text-center text-sm text-gray-400 py-4"
+      >
+        No data available
+      </td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,92 @@
+.location-creator {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Collapsible Sections */
+.collapsible-section {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Collapsible Button */
+.collapsible-btn {
+    width: 100%;
+    background: #f8f9fa;
+    border: none;
+    padding: 10px 15px;
+    font-weight: bold;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.collapsible-btn:hover {
+    background: #e9ecef;
+}
+
+/* Inner Content */
+.section-content {
+    padding: 15px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+/* Form groups */
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+/* Inputs */
+input.form-control,
+textarea.form-control {
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+/* Full width items */
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+/* Checkboxes */
+.pretty-checkboxes label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fafafa;
+    cursor: pointer;
+}
+
+.pretty-checkboxes label:hover {
+    background: #f0f0f0;
+}
+
+/* Save Button */
+button.btn-success {
+    align-self: flex-start;
+}
+
+/* Transitions */
+.section-content {
+    transition: all 0.3s ease;
+}

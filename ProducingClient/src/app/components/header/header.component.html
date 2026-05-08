@@ -1,0 +1,22 @@
+<div class="header">
+  <a [routerLink]="'/home'">
+    <img src="../../../assets/logo.png" alt="logo" height="45px" />
+  </a>
+  <div class="icon-navbar flex-shrink-0">
+    <div class="search-dropdown">
+      <app-search></app-search>
+    </div>
+  </div>
+
+  <div class="icons">
+    <app-quick-create-nav></app-quick-create-nav>
+    <app-chat-container></app-chat-container>
+
+    <app-notifications
+      (notificationClicked)="onNotificationBellClick()"
+      (notificationDismissed)="onNotificationRemoved($event)"
+    ></app-notifications>
+
+    <app-user-profile-inner></app-user-profile-inner>
+  </div>
+</div>

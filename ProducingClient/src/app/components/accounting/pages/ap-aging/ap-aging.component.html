@@ -1,0 +1,175 @@
+<div class="p-4">
+  <div class="text-sm text-gray-500">
+    As of {{ today | date: "MMM dd, yyyy" }}
+  </div>
+
+  <!-- TOP BAR -->
+  <div class="flex justify-between items-center mb-4">
+    <div>
+      <h2 class="text-xl font-semibold">A/P Aging Analysis</h2>
+      <div class="text-sm text-gray-500">
+        Total Amount Due:
+        <span class="font-bold text-black">
+          {{ grandTotal | currency: "USD" }}
+        </span>
+      </div>
+    </div>
+
+    <div class="flex gap-2">
+      <input
+        type="text"
+        placeholder="Search..."
+        [(ngModel)]="searchTerm"
+        (ngModelChange)="onSearchChange()"
+        class="border px-3 py-1 rounded"
+      />
+
+      <!-- <button mat-raised-button color="primary">
+        <mat-icon>download</mat-icon>
+        Export Excel
+      </button> -->
+    </div>
+  </div>
+
+  <!-- LOADING -->
+  <div *ngIf="loading" class="text-center py-6">Loading...</div>
+
+  <!-- DATA -->
+  <div
+    *ngFor="let vendor of data"
+    class="mb-6 border rounded-lg overflow-hidden"
+  >
+    <!-- VENDOR HEADER -->
+    <div
+      class="bg-gray-100 px-4 py-2 font-semibold flex justify-between cursor-pointer"
+      (click)="toggleVendor(vendor.customerId)"
+    >
+      <div>
+        {{ expandedVendors.has(vendor.customerId) ? "▼" : "▶" }}
+        {{ vendor.customerName }}
+      </div>
+
+      <div class="font-bold">
+        {{ vendor.totalOutstanding | currency: "USD" }}
+      </div>
+    </div>
+
+    <!-- TABLE -->
+    <div *ngIf="expandedVendors.has(vendor.customerId)" class="overflow-auto">
+      <table class="w-full text-sm aging-table">
+        <thead class="sticky top-0 bg-white z-10 shadow-sm">
+          <tr>
+            <th class="text-left">Order Number</th>
+            <th class="text-left">Ref #</th>
+            <th class="text-center">Ship Date</th>
+            <th class="text-center">Days</th>
+
+            <th class="text-right">0–30</th>
+            <th class="text-right">31–45</th>
+            <th class="text-right">46–60</th>
+            <th class="text-right">61–90</th>
+            <th class="text-right">91+</th>
+
+            <th class="text-right"></th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let row of vendor.rows" class="hover:bg-gray-50">
+            <td class="text-left">{{ row.legacyPO || "—" }}</td>
+            <td class="text-left">{{ row.pickupNumber || "—" }}</td>
+            <td class="text-center">{{ row.shipDate | date: "MM/dd/yyyy" }}</td>
+            <td class="text-center">{{ row.daysOld }}</td>
+
+            <td class="text-right">{{ row.bucket_0_30 | currency: "USD" }}</td>
+
+            <td class="text-right text-yellow-600">
+              {{ row.bucket_31_45 | currency: "USD" }}
+            </td>
+
+            <td class="text-right text-orange-500">
+              {{ row.bucket_46_60 | currency: "USD" }}
+            </td>
+
+            <td class="text-right text-orange-700">
+              {{ row.bucket_61_90 | currency: "USD" }}
+            </td>
+
+            <td class="text-right text-red-600 font-semibold">
+              {{ row.bucket_91_Plus | currency: "USD" }}
+            </td>
+
+            <!-- ACTIONS -->
+            <td class="text-right flex justify-end gap-1">
+              <button
+                mat-icon-button
+                color="primary"
+                matTooltip="View Order"
+                (click)="onViewOrder(row.orderId)"
+              >
+                <mat-icon>visibility</mat-icon>
+              </button>
+
+              <!-- SHIPPER CONFIRMATION -->
+              <button
+                mat-icon-button
+                color="accent"
+                matTooltip="Send Shipper Confirmation"
+                (click)="openShipperEmailModal(row, vendor)"
+              >
+                <mat-icon>description</mat-icon>
+              </button>
+            </td>
+          </tr>
+
+          <!-- VENDOR TOTAL -->
+          <tr class="font-semibold bg-gray-50 border-t">
+            <td colspan="4" class="text-left font-semibold">Total</td>
+
+            <td class="text-right">
+              {{ vendor.total_0_30 | currency: "USD" }}
+            </td>
+            <td class="text-right">
+              {{ vendor.total_31_45 | currency: "USD" }}
+            </td>
+            <td class="text-right">
+              {{ vendor.total_46_60 | currency: "USD" }}
+            </td>
+            <td class="text-right">
+              {{ vendor.total_61_90 | currency: "USD" }}
+            </td>
+            <td class="text-right text-red-600">
+              {{ vendor.total_91_Plus | currency: "USD" }}
+            </td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PAGINATION -->
+  <div class="flex justify-end items-center gap-2 mt-6 text-sm text-gray-600">
+    <button
+      mat-icon-button
+      [disabled]="pageIndex === 0"
+      (click)="onPageChange(pageIndex - 1)"
+      matTooltip="Previous page"
+    >
+      <mat-icon>chevron_left</mat-icon>
+    </button>
+
+    <span class="px-3 py-1 bg-gray-100 rounded font-medium text-gray-800">
+      {{ pageIndex + 1 }} / {{ totalPages || 1 }}
+    </span>
+
+    <button
+      mat-icon-button
+      [disabled]="pageIndex + 1 >= totalPages"
+      (click)="onPageChange(pageIndex + 1)"
+      matTooltip="Next page"
+    >
+      <mat-icon>chevron_right</mat-icon>
+    </button>
+  </div>
+</div>

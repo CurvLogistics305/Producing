@@ -1,0 +1,76 @@
+.customer-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 20px;
+    min-width: 400px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.header {
+    border-bottom: 1px solid #e5e7eb;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+}
+
+.header h2 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.customer-section {
+    padding: 12px 0;
+    border-bottom: 1px dashed #e5e7eb;
+}
+
+.customer-section:last-child {
+    border-bottom: none;
+}
+
+.section-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2563eb;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.customer-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 6px;
+}
+
+.roles {
+    font-size: 12px;
+    font-weight: 400;
+    color: #6b7280;
+    margin-left: 6px;
+}
+
+.meta {
+    display: flex;
+    gap: 18px;
+    font-size: 13px;
+    color: #4b5563;
+    margin-bottom: 6px;
+}
+
+.meta i {
+    margin-right: 4px;
+    color: #9ca3af;
+}
+
+.address {
+    font-size: 13px;
+    color: #374151;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.address i {
+    color: #9ca3af;
+}

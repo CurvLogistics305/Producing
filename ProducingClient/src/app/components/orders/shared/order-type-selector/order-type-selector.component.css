@@ -1,0 +1,49 @@
+.order-type-selector {
+    display: flex;
+    flex-direction: column;
+
+    label {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 4px;
+    }
+
+    select.form-control {
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        padding: 6px 8px;
+        font-size: 13px;
+        color: #333;
+    }
+
+    .text-blue-600 {
+        margin-top: 4px;
+        text-decoration: none;
+    }
+
+    .new-type-form {
+        margin-top: 8px;
+        display: flex;
+        flex-direction: column;
+
+        input.form-control {
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 6px 8px;
+            font-size: 13px;
+            color: #333;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 6px;
+
+            .btn {
+                font-size: 12px;
+                padding: 4px 10px;
+            }
+        }
+    }
+}

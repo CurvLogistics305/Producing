@@ -1,0 +1,24 @@
+<div class="shelf-life-handler">
+    <label for="shelfLifeSelect">Select Shelf Life</label>
+    <select id="shelfLifeSelect" class="form-control small-select" [(ngModel)]="selectedShelfLifeId"
+        (change)="onShelfLifeSelected()">
+        <option [value]="null">-- Select Shelf Life --</option>
+        <option *ngFor="let shelfLife of shelfLives" [value]="shelfLife.shelfLifeId">
+            {{ shelfLife.value }} {{ shelfLife.shelfLifeType }}
+        </option>
+    </select>
+
+    <a class="add-link" (click)="toggleCreateNew()">
+        {{ creatingNewShelfLife ? '- Cancel' : '+ Add New Shelf Life' }}
+    </a>
+
+    <div *ngIf="creatingNewShelfLife" class="new-shelf-life-form">
+        <label>Value</label>
+        <input type="number" [(ngModel)]="newShelfLife.value" class="form-control input-small" />
+
+        <label>Type</label>
+        <input type="text" [(ngModel)]="newShelfLife.shelfLifeType" class="form-control input-small" />
+
+        <button type="button" class="btn btn-success btn-sm mt-2" (click)="createShelfLife()">Save</button>
+    </div>
+</div>

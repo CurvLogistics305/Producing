@@ -1,0 +1,481 @@
+/* ===== Base container ===== */
+.invoice-form {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 1000px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* ===== Global form layout ===== */
+.form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Single-column rows */
+.form-row {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-row label {
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+}
+
+/* Grid layout for grouped inputs (header, carrier info) */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.8rem;
+}
+
+/* Two-column layout for Bill To / Ship To */
+.two-col {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.two-col>div {
+    flex: 1;
+}
+
+/* Section separator */
+.form-section {
+    border-top: 1px solid #e5e7eb;
+    margin-top: 1rem;
+    padding-top: 1rem;
+}
+
+/* ===== Label utilities ===== */
+.label-bold {
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 0.25rem;
+}
+
+.section-label {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #111827;
+    margin-bottom: 0.75rem;
+}
+
+/* ===== Items table section ===== */
+.item-table-header,
+.item-row-grid {
+    display: grid;
+    grid-template-columns: 60px 1.5fr 90px 110px 120px 120px 90px 100px 40px;
+    gap: 6px;
+    align-items: center;
+}
+
+.item-table-header {
+    font-weight: 700;
+    background: #f5f5f5;
+    padding: 6px 6px;
+    border-radius: 6px 6px 0 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.item-table-header span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.item-row-grid {
+    margin-bottom: 0.5rem;
+}
+
+.item-row-grid input {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background-color: #fafafa;
+    padding: 0.45rem 0.6rem;
+    font-size: 0.95rem;
+    color: #111827;
+    transition: all 0.15s ease-in-out;
+    text-align: center;
+}
+
+.item-row-grid input.center-input {
+    text-align: center;
+}
+
+.item-row-grid input:hover {
+    border-color: #9ca3af;
+    background-color: #f9fafb;
+}
+
+.item-row-grid input:focus {
+    border-color: #2563eb;
+    background-color: #fff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* ===== Buttons ===== */
+.btn-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+    background-color: #16a34a;
+    color: #fff;
+    border: none;
+    padding: 0.45rem 1rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.btn-add:hover {
+    background-color: #15803d;
+}
+
+.btn-remove {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: #dc2626;
+    padding: 0.3rem;
+    border-radius: 4px;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-remove:hover {
+    color: #b91c1c;
+    background-color: #fee2e2;
+}
+
+/* ===== Action buttons ===== */
+.actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1.4rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.15s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: #1d4ed8;
+}
+
+.btn-primary:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.btn-danger {
+    background-color: #dc2626;
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.15s ease;
+}
+
+.btn-danger:hover {
+    background-color: #b91c1c;
+}
+
+/* Spinner inside generate button */
+.btn-spinner {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    flex-shrink: 0;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+
+/* ===== Temperature suffix wrapper ===== */
+.temp-wrapper {
+    display: flex;
+    align-items: center;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    margin-top: 0.25rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    height: 34px;
+}
+
+.temp-wrapper:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+.temp-input {
+    flex: 1;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    background: transparent;
+    padding: 0.45rem 0.6rem;
+    font-size: 0.95rem;
+    color: #111827;
+    text-align: right;
+    min-width: 0;
+}
+
+.temp-suffix {
+    padding: 0.45rem 0.6rem;
+    background: #f3f4f6;
+    border-left: 1px solid #cbd5e1;
+    color: #374151;
+    font-weight: 600;
+    font-size: 0.9rem;
+    user-select: none;
+    white-space: nowrap;
+}
+
+/* ===== Input Fields Styling ===== */
+input[type="text"],
+input[type="number"],
+input[type="date"],
+textarea,
+select {
+    width: 100%;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background-color: #fafafa;
+    padding: 0.45rem 0.6rem;
+    font-size: 0.95rem;
+    transition: all 0.15s ease-in-out;
+    color: #111827;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #9ca3af;
+}
+
+input:hover,
+textarea:hover,
+select:hover {
+    border-color: #9ca3af;
+    background-color: #f9fafb;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #2563eb;
+    background-color: #fff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 70px;
+}
+
+/* Individual form groups stack label + input vertically */
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Subtle contrast for form sections */
+.form-grid,
+.two-col,
+.form-section {
+    background-color: #fcfcfc;
+    border-radius: 6px;
+    padding: 0.75rem;
+}
+
+.form-row label,
+.form-grid label {
+    font-weight: 500;
+    color: #374151;
+}
+
+/* Header box — polished card look */
+.header-fields {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.header-fields input {
+    background-color: #fff;
+    border: 1px solid #cbd5e1;
+    color: #111827;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    margin-top: 0.25rem;
+}
+
+.header-fields input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+.form-group label {
+    font-weight: 600;
+    color: #111827;
+}
+
+/* Section titles (Bill To, Ship To, Carrier Details) */
+.section-title {
+    display: block;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 0.4rem;
+    font-size: 1rem;
+}
+
+/* Address boxes */
+.address-section {
+    display: flex;
+    gap: 1rem;
+}
+
+.address-box {
+    flex: 1;
+    background: #fafafa;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.address-box input,
+.address-box textarea {
+    border: 1px solid #d1d5db;
+    background: #fff;
+    border-radius: 6px;
+    padding: 0.45rem 0.6rem;
+    margin-top: 0.25rem;
+}
+
+.address-box input:focus,
+.address-box textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-subrow {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0.6rem;
+}
+
+/* ===== Carrier Details Section ===== */
+.carrier-section {
+    background: #fafafa;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1rem;
+}
+
+.carrier-section .section-title {
+    margin-bottom: 0.75rem;
+}
+
+.carrier-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.8rem;
+}
+
+.carrier-section input {
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background-color: #fff;
+    padding: 0.45rem 0.6rem;
+    font-size: 0.95rem;
+}
+
+.carrier-section input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.carrier-section label {
+    font-weight: 500;
+    color: #374151;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #e5e7eb;
+    margin: 1.25rem 0;
+}
+
+h3,
+h4 {
+    margin-bottom: 0.75rem;
+}
+
+/* ===== Signature row ===== */
+.signature-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.signature-row > div {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.signature-row input {
+    border: 2px solid #2563eb;
+    background-color: #f0f7ff;
+    border-radius: 6px;
+    padding: 0.4rem 0.6rem;
+    font-weight: 500;
+    color: #111827;
+    margin-top: 0.25rem;
+}
+
+.signature-row label {
+    font-weight: 600;
+    color: #1f2937;
+}

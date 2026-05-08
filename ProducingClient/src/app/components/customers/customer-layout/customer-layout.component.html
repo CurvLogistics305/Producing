@@ -1,0 +1,237 @@
+<div class="customer-layout-shell">
+  <div class="customer-layout-header">
+    <button type="button" class="ghost-btn" (click)="goBack()">
+      <i class="fa-solid fa-arrow-left"></i>
+      Back to Customers
+    </button>
+
+    <button *ngIf="!loading && customer" type="button" class="primary-btn" (click)="goToEdit()">
+      <i class="fa-solid fa-pen"></i>
+      Edit Customer
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="state-card">
+    <i class="fa-solid fa-circle-notch fa-spin"></i>
+    Loading customer...
+  </div>
+
+  <div *ngIf="!loading && errorMessage" class="state-card error-card">
+    {{ errorMessage }}
+  </div>
+
+  <ng-container *ngIf="!loading && !errorMessage && customer">
+    <div class="profile-card">
+      <div class="profile-top">
+        <div class="profile-main">
+          <span class="section-kicker">Customer Profile</span>
+          <h1>{{ getDisplayValue(customer.name) }}</h1>
+          <p>
+            Status: {{ getCustomerStatusLabel() }}
+            <span class="divider-dot">&middot;</span>
+            Tax ID: {{ getDisplayValue(customer.taxId) }}
+          </p>
+        </div>
+
+        <div class="profile-side">
+          <div class="avatar-frame">
+            <img [src]="customer.imageUrl || 'assets/avatar/customer.png'" [alt]="customer.name" />
+          </div>
+          <span class="status-badge">{{ getCustomerStatusLabel() }}</span>
+        </div>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-box">
+          <span class="meta-label">Primary Email</span>
+          <span class="meta-value">{{ getPrimaryEmail(customer) }}</span>
+        </div>
+        <div class="meta-box">
+          <span class="meta-label">Primary Phone</span>
+          <span class="meta-value">{{ getPrimaryPhone(customer) }}</span>
+        </div>
+        <div class="meta-box">
+          <span class="meta-label">Primary Country</span>
+          <span class="meta-value">{{ getPrimaryCountry(customer) }}</span>
+        </div>
+        <div class="meta-box">
+          <span class="meta-label">Balance</span>
+          <span class="meta-value">{{ formatCurrency(customer.balance) }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header">
+        <span><i class="fa-solid fa-building-user"></i> Overview</span>
+      </div>
+      <div class="section-body">
+        <div class="overview-grid">
+          <div class="audit-row">
+            <span class="meta-label">Customer ID</span>
+            <span class="meta-value">#{{ customer.customerId }}</span>
+          </div>
+          <div class="audit-row">
+            <span class="meta-label">Status</span>
+            <span class="meta-value">{{ getCustomerStatusLabel() }}</span>
+          </div>
+          <div class="audit-row">
+            <span class="meta-label">Status Notes</span>
+            <span class="meta-value">{{ getStatusNotes() }}</span>
+          </div>
+          <div class="audit-row">
+            <span class="meta-label">Roles</span>
+            <span class="meta-value">{{ getRoleNames() }}</span>
+          </div>
+          <div class="audit-row detail-span-wide">
+            <span class="meta-label">Extra Information</span>
+            <span class="meta-value">{{ getDisplayValue(customer.extraInformation) }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header">
+        <span><i class="fa-solid fa-id-card"></i> Audit Trail</span>
+      </div>
+      <div class="section-body">
+        <div class="overview-grid">
+          <div class="audit-row">
+            <span class="meta-label">Created By</span>
+            <span class="meta-value">{{ fullUserName(customer.createdBy, customer.createdById) }}</span>
+          </div>
+          <div class="audit-row">
+            <span class="meta-label">Created Date</span>
+            <span class="meta-value">{{ formatDate(customer.createdDate) }}</span>
+          </div>
+          <div class="audit-row">
+            <span class="meta-label">Updated By</span>
+            <span class="meta-value">{{ fullUserName(customer.updatedBy, customer.updatedById) }}</span>
+          </div>
+          <div class="audit-row">
+            <span class="meta-label">Last Updated</span>
+            <span class="meta-value">{{ formatDate(customer.lastUpdatedOn) }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header section-toggle" (click)="toggleSection('contacts')">
+        <span><i class="fa-solid fa-users"></i> Contact Links ({{ customer.customerContacts.length }})</span>
+        <i class="fa-solid" [class.fa-chevron-up]="sections.contacts" [class.fa-chevron-down]="!sections.contacts"></i>
+      </div>
+
+      <div class="section-body" *ngIf="sections.contacts">
+        <div class="collection-grid" *ngIf="customer.customerContacts.length; else noContacts">
+          <div class="collection-card" *ngFor="let contact of customer.customerContacts; trackBy: trackByContact">
+            <div class="collection-card-header">
+              <span class="pill">Contact</span>
+              <button type="button" class="inline-link" (click)="openContact(contact)">
+                Open
+              </button>
+            </div>
+
+            <div class="detail-grid detail-grid-contact">
+              <div><span class="meta-label">Name</span><span class="meta-value">{{ getDisplayValue(contact.contactInfo?.name || contact.name) }}</span></div>
+              <div><span class="meta-label">Details</span><span class="meta-value">{{ getContactSubtitle(contact) }}</span></div>
+              <div><span class="meta-label">Date of Birth</span><span class="meta-value">{{ formatDate(contact.contactInfo?.dateOfBirth) }}</span></div>
+              <div><span class="meta-label">Contact Info ID</span><span class="meta-value">{{ contact.contactInfoId }}</span></div>
+            </div>
+          </div>
+        </div>
+
+        <ng-template #noContacts>
+          <div class="empty-inline">No customer contacts linked.</div>
+        </ng-template>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header section-toggle" (click)="toggleSection('addresses')">
+        <span><i class="fa-solid fa-location-dot"></i> Addresses ({{ customer.addresses.length }})</span>
+        <i class="fa-solid" [class.fa-chevron-up]="sections.addresses" [class.fa-chevron-down]="!sections.addresses"></i>
+      </div>
+
+      <div class="section-body" *ngIf="sections.addresses">
+        <div class="collection-grid" *ngIf="customer.addresses.length; else noAddresses">
+          <div class="collection-card" *ngFor="let address of customer.addresses; trackBy: trackByAddress">
+            <div class="collection-card-header">
+              <span class="pill" [class.pill-primary]="address.isPrimary">{{ address.isPrimary ? 'Primary' : 'Address' }}</span>
+              <span class="collection-type">{{ getDisplayValue(address.type) }}</span>
+            </div>
+
+            <div class="detail-grid detail-grid-address">
+              <div class="detail-span-wide"><span class="meta-label">Address</span><span class="meta-value">{{ getAddressSummary(address) }}</span></div>
+              <div><span class="meta-label">Country</span><span class="meta-value">{{ getCountryName(address.countryId) }}</span></div>
+              <div><span class="meta-label">Deleted</span><span class="meta-value">{{ getDisplayValue(address.deleted) }}</span></div>
+              <div><span class="meta-label">Created Date</span><span class="meta-value">{{ formatDate(address.createdDate) }}</span></div>
+            </div>
+          </div>
+        </div>
+
+        <ng-template #noAddresses>
+          <div class="empty-inline">No addresses available.</div>
+        </ng-template>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header section-toggle" (click)="toggleSection('emails')">
+        <span><i class="fa-solid fa-envelope"></i> Emails ({{ customer.emails.length }})</span>
+        <i class="fa-solid" [class.fa-chevron-up]="sections.emails" [class.fa-chevron-down]="!sections.emails"></i>
+      </div>
+
+      <div class="section-body" *ngIf="sections.emails">
+        <div class="collection-grid" *ngIf="customer.emails.length; else noEmails">
+          <div class="collection-card" *ngFor="let email of customer.emails; trackBy: trackByEmail">
+            <div class="collection-card-header">
+              <span class="pill" [class.pill-primary]="email.isPrimary">{{ email.isPrimary ? 'Primary' : 'Email' }}</span>
+              <span class="collection-type">{{ getDisplayValue(email.type) }}</span>
+            </div>
+
+            <div class="detail-grid detail-grid-email">
+              <div class="detail-span-wide"><span class="meta-label">Email Address</span><span class="meta-value">{{ getDisplayValue(email.emailAddress) }}</span></div>
+              <div><span class="meta-label">Created Date</span><span class="meta-value">{{ formatDate(email.createdDate) }}</span></div>
+            </div>
+          </div>
+        </div>
+
+        <ng-template #noEmails>
+          <div class="empty-inline">No emails available.</div>
+        </ng-template>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header section-toggle" (click)="toggleSection('phones')">
+        <span><i class="fa-solid fa-phone"></i> Phones ({{ customer.phones.length }})</span>
+        <i class="fa-solid" [class.fa-chevron-up]="sections.phones" [class.fa-chevron-down]="!sections.phones"></i>
+      </div>
+
+      <div class="section-body" *ngIf="sections.phones">
+        <div class="collection-grid" *ngIf="customer.phones.length; else noPhones">
+          <div class="collection-card" *ngFor="let phone of customer.phones; trackBy: trackByPhone">
+            <div class="collection-card-header">
+              <span class="pill" [class.pill-primary]="phone.isPrimary">{{ phone.isPrimary ? 'Primary' : 'Phone' }}</span>
+              <span class="collection-type">{{ getDisplayValue(phone.type) }}</span>
+            </div>
+
+            <div class="detail-grid detail-grid-phone">
+              <div><span class="meta-label">Number</span><span class="meta-value">{{ getDisplayValue(phone.number) }}</span></div>
+              <div><span class="meta-label">Extension</span><span class="meta-value">{{ getDisplayValue(phone.extension) }}</span></div>
+              <div><span class="meta-label">Country</span><span class="meta-value">{{ getCountryName(phone.countryId) }}</span></div>
+              <div><span class="meta-label">Deleted</span><span class="meta-value">{{ getDisplayValue(phone.deleted) }}</span></div>
+              <div><span class="meta-label">Created Date</span><span class="meta-value">{{ formatDate(phone.createdDate) }}</span></div>
+            </div>
+          </div>
+        </div>
+
+        <ng-template #noPhones>
+          <div class="empty-inline">No phones available.</div>
+        </ng-template>
+      </div>
+    </div>
+  </ng-container>
+</div>

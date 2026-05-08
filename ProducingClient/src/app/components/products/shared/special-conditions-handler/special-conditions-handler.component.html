@@ -1,0 +1,37 @@
+<div class="special-conditions-handler">
+    <label for="specialConditionSelect">Select Special Condition</label>
+    <select id="specialConditionSelect" class="form-control small-select" [(ngModel)]="selectedSpecialConditionId"
+        (change)="onSpecialConditionChange()">
+        <option [value]="null">-- Select Special Condition --</option>
+        <option *ngFor="let condition of specialConditions" [value]="condition.specialConditionId">
+            Hazmat: {{ condition.isHazmat ? 'Yes' : 'No' }},
+            Odor Sensitive: {{ condition.isOdorSensitive ? 'Yes' : 'No' }},
+            Perishable: {{ condition.isPerishable ? 'Yes' : 'No' }}
+        </option>
+    </select>
+
+    <a class="add-link" (click)="toggleCreateNew()">
+        {{ isCreatingNewSpecialCondition ? '- Cancel' : '+ Add New Special Condition' }}
+    </a>
+
+    <div *ngIf="isCreatingNewSpecialCondition" class="new-condition-form">
+        <div class="checkbox-group">
+            <label>
+                <input type="checkbox" [(ngModel)]="newSpecialCondition.isHazmat" />
+                Is Hazmat
+            </label>
+            <label>
+                <input type="checkbox" [(ngModel)]="newSpecialCondition.isOdorSensitive" />
+                Is Odor Sensitive
+            </label>
+            <label>
+                <input type="checkbox" [(ngModel)]="newSpecialCondition.isPerishable" />
+                Is Perishable
+            </label>
+        </div>
+
+        <button type="button" class="btn btn-success btn-sm mt-2" (click)="createNewSpecialCondition()">
+            Save Special Condition
+        </button>
+    </div>
+</div>

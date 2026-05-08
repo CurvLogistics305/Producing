@@ -1,0 +1,301 @@
+<div *ngIf="customer"></div>
+<mat-accordion>
+  <!-- Profile Expansion Panel -->
+  <mat-expansion-panel [expanded]="false">
+    <mat-expansion-panel-header>
+      <mat-panel-title>Profile</mat-panel-title>
+    </mat-expansion-panel-header>
+
+    <div class="bg-white p-6 mb-10">
+      <!-- Header -->
+      <div class="flex justify-between items-center border-b pb-2 mb-6">
+        <h3 class="text-xl items-center font-medium">Profile Details</h3>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          class="h-6 w-6"
+          x-tooltip="tooltip"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125"
+          />
+        </svg>
+      </div>
+
+      <!-- Profile Info Rows -->
+      <div class="space-y-6">
+        <!-- Full Name -->
+        <div class="flex flex-col md:flex-row">
+          <label class="w-full md:w-1/3 font-medium text-gray-500">Name</label>
+          <div
+            class="w-full md:w-2/3 text-gray-800 font-medium border-b border-dashed border-gray-400"
+          >
+            {{ customer?.name }}
+          </div>
+        </div>
+
+        <!-- Tax Id -->
+        <div class="flex flex-col md:flex-row">
+          <label class="w-full md:w-1/3 font-medium text-gray-500"
+            >Tax ID</label
+          >
+          <div
+            class="w-full md:w-2/3 text-gray-800 font-medium border-b border-dashed border-gray-400"
+          >
+            {{ customer?.taxId }}
+          </div>
+        </div>
+        <!-- Pays Unloading -->
+        <div class="flex flex-col md:flex-row">
+          <label class="w-full md:w-1/3 font-medium text-gray-500"
+            >Pays Unloading</label
+          >
+          <div
+            class="w-full md:w-2/3 text-gray-800 font-medium border-b border-dashed border-gray-400"
+          >
+            {{ customer?.paysUnloading ? "Yes" : "No" }}
+          </div>
+        </div>
+
+        <!-- Contact Phone -->
+        <div
+          *ngIf="customerPhones && customerPhones.length > 0"
+          class="flex flex-col md:flex-row"
+        >
+          <label
+            *ngFor="let phone of customerPhones"
+            class="w-full md:w-1/3 font-medium text-gray-500"
+          >
+            Contact Phone
+            <i
+              class="fas fa-exclamation-circle pb-1 m-0 text-sm text-gray-400"
+              title="Type:{{ phone.type }}"
+            ></i>
+          </label>
+          <div
+            *ngFor="let phone of customerPhones"
+            class="w-full md:w-2/3 flex items-center space-x-2 text-gray-800 font-medium border-b border-dashed border-gray-400"
+          >
+            <span>
+              <!-- <span
+                *ngIf="countries[phone.countryId]?.phoneCode as code"
+                class="text-gray-400 font-medium"
+              >
+                ({{ code }})
+              </span> -->
+              <span>{{ phone.number }}</span>
+            </span>
+            <span
+              class="text-sm m-0 px-2 py-0.5 rounded-full"
+              [ngClass]="
+                phone.isPrimary
+                  ? 'text-green-600 bg-green-100'
+                  : 'text-red-600 bg-red-100'
+              "
+            >
+              {{ phone.isPrimary ? "Primary" : "Not Primary" }}
+            </span>
+            <span
+              class="ml-1 text-sm text-gray-400 border-l-2 pl-1 border-gray-800"
+            >
+              Extension
+              <span class="w-full md:w-2/3 text-gray-800 font-medium">
+                {{ phone.extension }}</span
+              >
+            </span>
+          </div>
+        </div>
+
+        <!-- Company email -->
+        <div class="flex flex-col md:flex-row">
+          <label class="w-full md:w-1/3 font-medium text-gray-500"
+            >Company Email</label
+          >
+          <div *ngIf="customerEmail" class="w-full md:w-2/3">
+            <a
+              class="d-flex align-items-center text-gray-400 text-hover-primary border-b border-dashed border-gray-400"
+            >
+              <span class="svg-icon svg-icon-4 me-1">
+                {{
+                  customerEmail.emailAddress
+                    ? customerEmail.emailAddress
+                    : "No email address"
+                }}</span
+              >
+            </a>
+          </div>
+        </div>
+
+        <!-- Country -->
+        <div
+          *ngFor="let address of addresses"
+          class="flex flex-col md:flex-row"
+        >
+          <label
+            class="w-full md:w-1/3 font-medium text-gray-500 flex items-center"
+          >
+            Country
+          </label>
+          <!-- <div
+            *ngIf="countries[address.countryId] as country"
+            class="w-full md:w-2/3 text-gray-800 font-medium border-b border-dashed border-gray-400"
+          >
+            ({{ country.countryName }})
+          </div> -->
+        </div>
+
+        <!-- Communication -->
+        <div
+          *ngFor="let address of addresses"
+          class="flex flex-col md:flex-row"
+        >
+          <label class="w-full md:w-1/3 font-medium text-gray-500"
+            >Address</label
+          >
+          <div
+            class="w-full md:w-2/3 text-gray-800 font-medium border-b border-dashed border-gray-400"
+          >
+            {{ address.line1 }}, {{ address.city }}, {{ address.state }},
+          </div>
+        </div>
+
+        <!-- Allow Changes -->
+        <div class="flex flex-col md:flex-row">
+          <label class="w-full md:w-1/3 font-medium text-gray-500"
+            >Auto Invoice</label
+          >
+          <span
+            class="text-sm m-0 px-2 py-0.5 rounded-full"
+            [ngClass]="
+              customer?.autoInvoice
+                ? 'text-green-600 bg-green-100'
+                : 'text-red-600 bg-red-100'
+            "
+          >
+            {{ customer?.autoInvoice ? "YES" : "NO" }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Notice -->
+      <div
+        class="mt-8 p-5 border-2 border-yellow-400 border-dashed bg-yellow-50 rounded-lg flex space-x-4"
+      >
+        <div class="text-yellow-500">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <rect
+              opacity="0.3"
+              x="2"
+              y="2"
+              width="20"
+              height="20"
+              rx="10"
+              fill="currentColor"
+            />
+            <rect
+              x="11"
+              y="14"
+              width="7"
+              height="2"
+              rx="1"
+              transform="rotate(-90 11 14)"
+              fill="currentColor"
+            />
+            <rect
+              x="11"
+              y="17"
+              width="2"
+              height="2"
+              rx="1"
+              transform="rotate(-90 11 17)"
+              fill="currentColor"
+            />
+          </svg>
+        </div>
+        <div>
+          <h4 class="text-gray-800 font-bold text-lg mb-1"></h4>
+          <p class="text-gray-600 text-sm">
+            We need your attention! Please :
+
+            <a href="#" class="text-blue-600 font-bold hover:underline"
+              >Add Payment Method</a
+            >.
+          </p>
+        </div>
+      </div>
+    </div>
+  </mat-expansion-panel>
+  <!-- Status Expansion Panel -->
+  <mat-expansion-panel>
+    <mat-expansion-panel-header>
+      <mat-panel-title>Status</mat-panel-title>
+      <mat-panel-description>{{
+        customerStatus?.statusName
+      }}</mat-panel-description>
+    </mat-expansion-panel-header>
+    <div>
+      <p>Status: {{ customerStatus?.statusName }}</p>
+      <p *ngIf="hasNotes(); else noNotes">
+        Customer Notes: {{ customerStatus?.notes }}
+      </p>
+      <ng-template #noNotes>
+        <p>No Notes data available.</p>
+      </ng-template>
+    </div>
+  </mat-expansion-panel>
+
+  <!-- Billing Information Expansion Panel -->
+  <mat-expansion-panel>
+    <mat-expansion-panel-header>
+      <mat-panel-title>Billing Information</mat-panel-title>
+    </mat-expansion-panel-header>
+    <div>
+      <div *ngIf="billingErr" class="error">{{ billingErr }}</div>
+      <div *ngIf="!billingErr && billings.length > 0; else noBillings">
+        <table>
+          <thead>
+            <tr>
+              <th>Billing ID</th>
+              <th>Fax Number</th>
+              <th>To Name</th>
+              <th>Credit Limit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let billing of billings">
+              <td>{{ billing.billingId }}</td>
+              <td>{{ billing.faxNumber }}</td>
+              <td>{{ billing.toName }}</td>
+              <td>{{ billing.creditLimit }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ng-template #noBillings>
+        <p>No billing data available.</p>
+      </ng-template>
+    </div>
+  </mat-expansion-panel>
+  <!-- Customer Groups Expansion Panel -->
+  <mat-expansion-panel>
+    <mat-expansion-panel-header>
+      <mat-panel-title>Customer Groups</mat-panel-title>
+    </mat-expansion-panel-header>
+    <div *ngIf="groups.length > 0; else noGroups">
+      <ul>
+        <li *ngFor="let group of groups">
+          <p>Since: {{ group.assignedOn }}</p>
+          <p>ID: {{ group.groupId }}</p>
+        </li>
+      </ul>
+    </div>
+    <ng-template #noGroups>
+      <p>No groups assigned to this customer.</p>
+    </ng-template>
+  </mat-expansion-panel>
+</mat-accordion>

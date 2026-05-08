@@ -1,0 +1,22 @@
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">
+      <i class="fa-solid fa-user-group"></i>
+      Shared With
+    </span>
+    <span class="count">{{ shares.length }}</span>
+  </div>
+
+  <div class="agent-list" *ngIf="shares.length > 0; else noShares">
+    <div class="agent" *ngFor="let share of shares">
+      <div class="avatar">{{ initials(share) }}</div>
+      <div class="agent-info">
+        <div class="agent-name">{{ displayName(share) }}</div>
+        <div class="agent-email" *ngIf="share.user?.email">{{ share.user!.email }}</div>
+      </div>
+    </div>
+  </div>
+  <ng-template #noShares>
+    <p class="empty-state">Not shared with anyone.</p>
+  </ng-template>
+</div>

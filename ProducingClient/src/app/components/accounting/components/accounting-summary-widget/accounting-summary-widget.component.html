@@ -1,0 +1,21 @@
+<div class="summary-widget">
+  <!-- ICON + TITLE -->
+  <div class="widget-header">
+    <div class="widget-title">{{ title }}</div>
+    <div class="widget-icon">📊</div>
+  </div>
+
+  <!-- VALUE -->
+  <div class="widget-value">
+    <ng-container *ngIf="isMoney; else normal">
+      {{ value | currency: "USD" : "symbol" : "1.2-2" }}
+    </ng-container>
+
+    <ng-template #normal>
+      {{ value | number }}
+    </ng-template>
+  </div>
+
+  <!-- CTA HINT -->
+  <div class="widget-action">View details →</div>
+</div>

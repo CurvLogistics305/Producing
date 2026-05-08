@@ -1,0 +1,22 @@
+.business-claim-selector {
+    margin-top: 10px;
+}
+
+.business-claim-selector .form-group {
+    margin-bottom: 12px;
+}
+
+.business-claim-selector select,
+.business-claim-selector input {
+    border-radius: 5px;
+    padding: 6px 10px;
+}
+
+.business-claim-selector .btn {
+    min-width: 100px;
+}
+
+.business-claim-selector .btn-sm {
+    padding: 4px 12px;
+    font-size: 0.875rem;
+}

@@ -1,0 +1,74 @@
+<div class="doc-type-field">
+  <label class="field-label">Document Type *</label>
+
+  <div class="selected-box" *ngIf="selectedDocTypeId && !creatingNewDocType">
+    <ng-container *ngIf="!isEditing; else editDocTypeBlock">
+      <div class="selected-copy">
+        <span class="selected-title">{{ selectedDocType?.type }}</span>
+        <span class="selected-caption">{{ selectedDocType?.description || 'Selected document type' }}</span>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="icon-btn" (click)="startEdit()">
+          <i class="fas fa-pen"></i>
+        </button>
+
+        <button type="button" class="icon-btn danger" (click)="clearSelectedType()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+    </ng-container>
+
+    <ng-template #editDocTypeBlock>
+      <input [(ngModel)]="editDocType.type" class="input small" placeholder="Document type name" />
+
+      <div class="actions">
+        <button type="button" class="icon-btn success" (click)="saveEdit()">
+          <i class="fas fa-check"></i>
+        </button>
+        <button type="button" class="icon-btn" (click)="cancelEdit()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+    </ng-template>
+  </div>
+
+  <div class="dropdown-container" *ngIf="!selectedDocTypeId && !creatingNewDocType">
+    <input
+      type="text"
+      [(ngModel)]="searchTerm"
+      (input)="filterDocTypes()"
+      (focus)="dropdownOpen = true"
+      (blur)="onBlur()"
+      placeholder="Search document types..."
+      class="input"
+    />
+
+    <div class="dropdown" *ngIf="dropdownOpen">
+      <button
+        type="button"
+        class="dropdown-item"
+        *ngFor="let type of filteredDocTypes"
+        (click)="selectDocType(type)"
+      >
+        {{ type.type }}
+      </button>
+
+      <div class="empty" *ngIf="!filteredDocTypes.length">
+        No document types found
+      </div>
+    </div>
+  </div>
+
+  <div class="create-actions">
+    <span>Missing a document type?</span>
+
+    <button type="button" class="toggle-create-btn" (click)="toggleCreate()">
+      {{ creatingNewDocType ? 'Cancel New Type' : 'Create New Type' }}
+    </button>
+  </div>
+
+  <div *ngIf="creatingNewDocType" class="creator-wrapper">
+    <app-doc-type-creator (docTypeCreated)="onNewDocTypeCreated($event)"></app-doc-type-creator>
+  </div>
+</div>

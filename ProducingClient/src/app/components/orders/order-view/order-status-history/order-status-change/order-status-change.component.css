@@ -1,0 +1,58 @@
+.status-change {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Dropdown */
+.status-select {
+    height: 32px;
+    padding: 4px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #ffffff;
+    font-size: 13px;
+    color: #111827;
+    cursor: pointer;
+}
+
+/* Comment input */
+.status-comment {
+    height: 32px;
+    padding: 4px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 13px;
+    width: 180px;
+}
+
+/* Focus styling */
+.status-select:focus,
+.status-comment:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+/* Update button */
+.status-update-btn {
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 6px;
+    border: none;
+    background: #2563eb;
+    color: white;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.status-update-btn:hover {
+    background: #1d4ed8;
+}
+
+.status-update-btn:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+}

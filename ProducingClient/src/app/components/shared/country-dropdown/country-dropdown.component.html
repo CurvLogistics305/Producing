@@ -1,0 +1,15 @@
+<select
+  [(ngModel)]="selectedCountryId"
+  (ngModelChange)="onChange($event)"
+  class="w-full border p-2 rounded"
+>
+  <!-- Customizable placeholder -->
+  <option [ngValue]="null" disabled hidden>
+    {{ placeholder }}
+  </option>
+
+  <!-- Real countries -->
+  <option *ngFor="let country of countries" [ngValue]="country.countryId">
+    {{ getDisplay(country) }}
+  </option>
+</select>

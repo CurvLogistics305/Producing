@@ -1,0 +1,62 @@
+<div class="customer-dropdown">
+  <!-- <label for="customerId">Select Customer</label> -->
+
+  <!-- Selected Customer Display -->
+  <div class="selected-customer" *ngIf="selectedCustomer">
+    <img
+      [src]="selectedCustomer.imageUrl || 'assets/default-avatar.png'"
+      alt="Customer Image"
+      class="customer-image"
+    />
+    <span>{{ selectedCustomer.name }}</span>
+    <button type="button" class="remove-btn" (click)="clearSelection()">
+      X
+    </button>
+  </div>
+
+  <!-- Searchable Dropdown -->
+  <div class="dropdown-container" *ngIf="!selectedCustomer">
+    <div class="dropdown-header" (click)="toggleDropdown()">
+      <input
+        type="text"
+        placeholder="Search customers..."
+        [(ngModel)]="searchTerm"
+        (input)="filterCustomers()"
+        [readonly]="!dropdownOpen"
+        class="search-input"
+      />
+      <i class="fa-solid fa-chevron-down dropdown-icon"></i>
+    </div>
+
+    <!-- Loading State -->
+    <p *ngIf="dropdownOpen && loading" class="loading-message">
+      Loading customers...
+    </p>
+
+    <!-- Dropdown List (Only Visible When Open) -->
+    <ul
+      *ngIf="dropdownOpen && !loading && filteredCustomers.length > 0"
+      class="dropdown-list"
+    >
+      <li
+        *ngFor="let customer of filteredCustomers"
+        (click)="selectCustomer(customer)"
+      >
+        <img
+          [src]="customer.imageUrl || 'assets/default-avatar.png'"
+          alt="Customer Image"
+          class="customer-image"
+        />
+        <span>{{ customer.name }}</span>
+      </li>
+    </ul>
+
+    <!-- No Results State -->
+    <p
+      *ngIf="dropdownOpen && !loading && filteredCustomers.length === 0"
+      class="no-customers"
+    >
+      No customers found.
+    </p>
+  </div>
+</div>

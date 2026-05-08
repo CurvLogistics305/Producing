@@ -1,0 +1,328 @@
+<div class="aside aside-hoverable">
+  <!-- logo -->
+  <div class="aside-logo">
+    <a href="#"><img src="../../assets/logo.png" alt="Logo" class="logo" /></a>
+    <div id="aside_toggle" class="btn-icon">
+      <!--begin::Svg Icon | path: icons/duotune/arrows/arr079.svg-->
+      <span class="svg-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path opacity="0.5"
+            d="M14.2657 11.4343L18.45 7.25C18.8642 6.83579 18.8642 6.16421 18.45 5.75C18.0358 5.33579 17.3642 5.33579 16.95 5.75L11.4071 11.2929C11.0166 11.6834 11.0166 12.3166 11.4071 12.7071L16.95 18.25C17.3642 18.6642 18.0358 18.6642 18.45 18.25C18.8642 17.8358 18.8642 17.1642 18.45 16.75L14.2657 12.5657C13.9533 12.2533 13.9533 11.7467 14.2657 11.4343Z"
+            fill="black"></path>
+          <path
+            d="M8.2657 11.4343L12.45 7.25C12.8642 6.83579 12.8642 6.16421 12.45 5.75C12.0358 5.33579 11.3642 5.33579 10.95 5.75L5.40712 11.2929C5.01659 11.6834 5.01659 12.3166 5.40712 12.7071L10.95 18.25C11.3642 18.6642 12.0358 18.6642 12.45 18.25C12.8642 17.8358 12.8642 17.1642 12.45 16.75L8.2657 12.5657C7.95328 12.2533 7.95328 11.7467 8.2657 11.4343Z"
+            fill="black"></path>
+        </svg>
+      </span>
+      <!--end::Svg Icon-->
+    </div>
+  </div>
+  <!-- aside menu -->
+  <div class="aside-menu">
+    <div class="aside-menu-scroll">
+      <!-- start menu items -->
+      <div class="menu">
+        <div class="menu-item">
+          <a href="#" class="menu-link">
+            <span class="menu-icon">
+              <span class="svg-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <rect x="2" y="2" width="9" height="9" rx="2" fill="black"></rect>
+                  <rect opacity="0.3" x="13" y="2" width="9" height="9" rx="2" fill="black"></rect>
+                  <rect opacity="0.3" x="13" y="13" width="9" height="9" rx="2" fill="black"></rect>
+                  <rect opacity="0.3" x="2" y="13" width="9" height="9" rx="2" fill="black"></rect>
+                </svg>
+              </span>
+            </span>
+            <span class="menu-title">Dashboard</span>
+          </a>
+          <!-- Submenu -->
+          <div class="menu-submenu">
+            <div class="menu-item">
+              <a href="#" class="menu-link">
+                <span class="menu-title">Overview</span>
+              </a>
+            </div>
+            <div class="menu-item">
+              <a href="#" class="menu-link">
+                <span class="menu-title">Analytics</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <!--Accountant-->
+        <div class="menu-item">
+          <a href="#" class="menu-link">
+            <span class="menu-icon">
+              <span class="svg-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px">
+                  <defs>
+                    <style>
+                      .cls-1 {
+                        opacity: 0.3;
+                      }
+                    </style>
+                  </defs>
+                  <g id="Finance">
+                    <g id="fin001-010">
+                      <g id="fin007">
+                        <g class="cls-1">
+                          <polygon points="3 3 3 17 7 17 7 21 15 21 15 9 20 9 20 3 3 3" />
+                        </g>
+                        <path
+                          d="M20,22H3a1,1,0,0,1-1-1V3A1,1,0,0,1,3,2H20a1,1,0,0,1,1,1V21A1,1,0,0,1,20,22ZM19,4H4V8H19ZM6,18H4v2H6Zm0-4H4v2H6Zm0-4H4v2H6Zm4,8H8v2h2Zm0-4H8v2h2Zm0-4H8v2h2Zm4,8H12v2h2Zm0-4H12v2h2Zm0-4H12v2h2Zm5,4H17v6h2Zm0-4H17v2h2Z" />
+                      </g>
+                    </g>
+                  </g>
+                </svg>
+              </span>
+            </span>
+            <span class="menu-title">Accounting</span>
+          </a>
+          <!-- Submenu -->
+          <div class="menu-submenu">
+            <div class="menu-item">
+              <a href="#" class="menu-link">
+                <span class="menu-title">Payables</span>
+              </a>
+            </div>
+            <div class="menu-item">
+              <a href="#" class="menu-link">
+                <span class="menu-title">Receivables</span>
+              </a>
+            </div>
+            <div class="menu-item">
+              <a href="#" class="menu-link">
+                <span class="menu-title">Financial Reports</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <!--Acountant End-->
+        <!-- Orders Menu -->
+        <div class="menu-item">
+          <a href="#" class="menu-link">
+            <span class="menu-icon">
+              <span class="svg-icon">
+                <svg id="General" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px">
+                  <defs>
+                    <style>
+                      .cls-1 {
+                        opacity: 0.3;
+                      }
+                    </style>
+                  </defs>
+                  <g id="gen001-010">
+                    <g id="gen005">
+                      <g class="cls-1">
+                        <path
+                          d="M19,22H5a1,1,0,0,1-1-1V3A1,1,0,0,1,5,2h9l6,6V21A1,1,0,0,1,19,22Zm-4-5a1,1,0,0,0-1-1H8a1,1,0,0,0,0,2h6A1,1,0,0,0,15,17Zm2-5a1,1,0,0,0-1-1H8a1,1,0,0,0,0,2h8A1,1,0,0,0,17,12Zm0-5a1,1,0,0,0-1-1H8A1,1,0,0,0,8,8h8A1,1,0,0,0,17,7Z" />
+                      </g>
+                      <path d="M15,8h5L14,2V7A1,1,0,0,0,15,8Z" />
+                    </g>
+                  </g>
+                </svg>
+              </span>
+            </span>
+            <span class="menu-title">Orders</span>
+          </a>
+        </div>
+        <!-- Order Menu End -->
+
+        <!-- Invertory Menu -->
+        <div class="menu-item">
+          <a href="#" class="menu-link">
+            <span class="menu-icon">
+              <span class="svg-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px">
+                  <defs>
+                    <style>
+                      .cls-1 {
+                        opacity: 0.3;
+                      }
+                    </style>
+                  </defs>
+                  <g id="Invertory" data-name="Invertory">
+                    <g id="ecm001-010">
+                      <g id="ecm009">
+                        <rect class="cls-1" x="2" y="13" width="9" height="9" rx="1" />
+                        <path d="M5,13H8a0,0,0,0,1,0,0v2a1,1,0,0,1-1,1H6a1,1,0,0,1-1-1V13a0,0,0,0,1,0,0Z" />
+                        <rect class="cls-1" x="13" y="13" width="9" height="9" rx="1" />
+                        <path d="M16,13h3a0,0,0,0,1,0,0v2a1,1,0,0,1-1,1H17a1,1,0,0,1-1-1V13a0,0,0,0,1,0,0Z" />
+                        <rect class="cls-1" x="2" y="2" width="9" height="9" rx="1" />
+                        <path d="M5,2H8A0,0,0,0,1,8,2V4A1,1,0,0,1,7,5H6A1,1,0,0,1,5,4V2A0,0,0,0,1,5,2Z" />
+                        <rect class="cls-1" x="13" y="2" width="9" height="9" rx="1" />
+                        <path d="M16,2h3a0,0,0,0,1,0,0V4a1,1,0,0,1-1,1H17a1,1,0,0,1-1-1V2a0,0,0,0,1,0,0Z" />
+                      </g>
+                    </g>
+                  </g>
+                </svg>
+              </span>
+            </span>
+            <span class="menu-title">Invertory</span>
+          </a>
+        </div>
+        <!--Invertory Menu end-->
+
+        <!-- Customer Menu -->
+        <div class="menu-item">
+          <a href="#" class="menu-link">
+            <span class="menu-icon">
+              <span class="svg-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px">
+                  <defs>
+                    <style>
+                      .cls-1 {
+                        opacity: 0.3;
+                      }
+                    </style>
+                  </defs>
+                  <g id="Customers">
+                    <g id="com001-010">
+                      <g id="com006">
+                        <path class="cls-1"
+                          d="M22,12A10,10,0,1,1,12,2,10,10,0,0,1,22,12ZM12,7a3,3,0,1,0,3,3A3,3,0,0,0,12,7Z" />
+                        <path
+                          d="M12,22a9.94,9.94,0,0,0,6.73-2.62A6.9,6.9,0,0,0,12,15a6.9,6.9,0,0,0-6.73,4.38A9.94,9.94,0,0,0,12,22Z" />
+                      </g>
+                    </g>
+                  </g>
+                </svg>
+              </span>
+            </span>
+            <span class="menu-title">Customers</span>
+          </a>
+        </div>
+        <!-- Customer Menu End -->
+
+        <!-- Chat Menu -->
+        <div class="menu-item">
+          <a href="#" class="menu-link">
+            <span class="menu-icon">
+              <span class="svg-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px">
+                  <defs>
+                    <style>
+                      .cls-1 {
+                        opacity: 0.3;
+                      }
+                    </style>
+                  </defs>
+                  <g id="Communication">
+                    <g id="com001-010">
+                      <g id="com003">
+                        <path class="cls-1"
+                          d="M2,4V16a1,1,0,0,0,1,1H13l3.56,3.56A.85.85,0,0,0,18,20V17h3a1,1,0,0,0,1-1V4a1,1,0,0,0-1-1H3A1,1,0,0,0,2,4Z" />
+                        <path
+                          d="M18,9H6A1,1,0,0,1,6,7H18a1,1,0,0,1,0,2Zm-2,3a1,1,0,0,0-1-1H6a1,1,0,0,0,0,2h9A1,1,0,0,0,16,12Z" />
+                      </g>
+                    </g>
+                  </g>
+                </svg>
+              </span>
+            </span>
+            <span class="menu-title">Chat</span>
+          </a>
+        </div>
+        <!-- Chat Menu End -->
+
+        <!-- Other Menu Items here -->
+      </div>
+      <!-- Invoices Menu -->
+      <div class="menu-item">
+        <a href="#" class="menu-link">
+          <span class="menu-icon">
+            <span class="svg-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px">
+                <defs>
+                  <style>
+                    .cls-1 {
+                      opacity: 0.3;
+                    }
+                  </style>
+                </defs>
+                <g id="Finance">
+                  <g id="fin001-010">
+                    <g id="fin010">
+                      <rect class="cls-1" x="11" y="2" width="2" height="20" rx="1" />
+                      <path
+                        d="M17.26,14.71a4,4,0,0,1-.63,2.2,4.23,4.23,0,0,1-1.85,1.54,7,7,0,0,1-2.9.55,6.45,6.45,0,0,1-3.3-.76,4.34,4.34,0,0,1-1.5-1.45A3.28,3.28,0,0,1,6.5,15a1.21,1.21,0,0,1,1.23-1.21,1,1,0,0,1,.73.28,2.27,2.27,0,0,1,.52.82A5.42,5.42,0,0,0,9.53,16a2.33,2.33,0,0,0,.85.72,3.22,3.22,0,0,0,1.43.28,3.23,3.23,0,0,0,2-.57A1.7,1.7,0,0,0,14.55,15a1.46,1.46,0,0,0-.41-1.09,2.56,2.56,0,0,0-1.06-.64,17.69,17.69,0,0,0-1.74-.48A12.5,12.5,0,0,1,8.9,12a3.9,3.9,0,0,1-1.56-1.25,3.21,3.21,0,0,1-.58-2,3.35,3.35,0,0,1,.61-2A3.83,3.83,0,0,1,9.13,5.47,7.27,7.27,0,0,1,11.85,5,6.55,6.55,0,0,1,14,5.31a4.62,4.62,0,0,1,1.51.82,3.33,3.33,0,0,1,.88,1.08,2.39,2.39,0,0,1,.28,1.1,1.31,1.31,0,0,1-.35.88,1.11,1.11,0,0,1-.86.39,1,1,0,0,1-.72-.24,3,3,0,0,1-.53-.77,3.39,3.39,0,0,0-.88-1.19A2.59,2.59,0,0,0,11.66,7,2.86,2.86,0,0,0,10,7.41,1.39,1.39,0,0,0,9.3,8.54a1.12,1.12,0,0,0,.22.7,1.83,1.83,0,0,0,.61.51,4.34,4.34,0,0,0,.78.33c.27.08.71.2,1.32.35s1.45.38,2.07.59a6.47,6.47,0,0,1,1.58.79,3.14,3.14,0,0,1,1,1.16A3.7,3.7,0,0,1,17.26,14.71Z" />
+                    </g>
+                  </g>
+                </g>
+              </svg>
+            </span>
+          </span>
+          <span class="menu-title">Invoices</span>
+        </a>
+      </div>
+      <!-- Incoives Menu End -->
+      <!-- Tasks Menu -->
+      <div class="menu-item">
+        <a href="#" class="menu-link">
+          <span class="menu-icon">
+            <span class="svg-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px">
+                <defs>
+                  <style>
+                    .cls-1 {
+                      opacity: 0.3;
+                    }
+                  </style>
+                </defs>
+                <g id="Files_and_folders" data-name="Files and folders">
+                  <g id="fil001-010">
+                    <g id="fil008">
+                      <g class="cls-1">
+                        <path
+                          d="M19,22H5a1,1,0,0,1-1-1V3A1,1,0,0,1,5,2h9l6,6V21A1,1,0,0,1,19,22Zm-7.29-4.29,5-5a1,1,0,0,0-1.42-1.42L11,15.59l-2.29-2.3a1,1,0,1,0-1.42,1.42l3,3a1,1,0,0,0,1.42,0Z" />
+                      </g>
+                      <path d="M15,8h5L14,2V7A1,1,0,0,0,15,8Z" />
+                    </g>
+                  </g>
+                </g>
+              </svg>
+            </span>
+          </span>
+          <span class="menu-title">Tasks</span>
+        </a>
+      </div>
+      <!--Tasks Menu End-->
+
+      <!-- Calendar Menu -->
+      <div class="menu-item">
+        <a href="#" class="menu-link">
+          <span class="menu-icon">
+            <span class="svg-icon">
+              <svg id="General" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px">
+                <defs>
+                  <style>
+                    .cls-1 {
+                      opacity: 0.3;
+                    }
+                  </style>
+                </defs>
+                <g id="gen011-020">
+                  <g id="gen014">
+                    <rect class="cls-1" x="2" y="4" width="20" height="18" rx="1" />
+                    <path
+                      d="M6,6A1,1,0,0,1,5,5V3A1,1,0,0,1,7,3V5A1,1,0,0,1,6,6Zm5-1V3A1,1,0,0,0,9,3V5a1,1,0,0,0,2,0Zm4,0V3a1,1,0,0,0-2,0V5a1,1,0,0,0,2,0Zm4,0V3a1,1,0,0,0-2,0V5a1,1,0,0,0,2,0Z" />
+                    <path
+                      d="M8.84,13.09a1.43,1.43,0,0,0,.93-.31,1.13,1.13,0,0,0,.38-.91,1.09,1.09,0,0,0-.31-.78A1.1,1.1,0,0,0,9,10.77a1.42,1.42,0,0,0-.59.1.85.85,0,0,0-.37.26,2,2,0,0,0-.25.42c-.08.18-.16.34-.22.49a.39.39,0,0,1-.21.19A.83.83,0,0,1,7,12.3a.6.6,0,0,1-.43-.19.65.65,0,0,1-.19-.5A1.39,1.39,0,0,1,6.57,11a2.39,2.39,0,0,1,.54-.64A3,3,0,0,1,8,9.83a3.65,3.65,0,0,1,1.18-.18,3.39,3.39,0,0,1,1,.15,2.65,2.65,0,0,1,.81.45,1.88,1.88,0,0,1,.52.68,2,2,0,0,1,.18.83,1.9,1.9,0,0,1-.26,1,3.39,3.39,0,0,1-.73.82,3.12,3.12,0,0,1,.78.56,2.33,2.33,0,0,1,.47.7,2.27,2.27,0,0,1,.16.83,2.65,2.65,0,0,1-.22,1,2.59,2.59,0,0,1-.63.89,3,3,0,0,1-1,.61A3.62,3.62,0,0,1,9,18.43a3,3,0,0,1-1.26-.26,2.68,2.68,0,0,1-.92-.63,2.74,2.74,0,0,1-.54-.78,1.72,1.72,0,0,1-.18-.67.73.73,0,0,1,.21-.54.77.77,0,0,1,.55-.21.55.55,0,0,1,.32.1.44.44,0,0,1,.2.23,4,4,0,0,0,.65,1.21,1.24,1.24,0,0,0,1,.39,1.49,1.49,0,0,0,1.26-.71,1.45,1.45,0,0,0,.22-.81,1.5,1.5,0,0,0-.38-1.08,1.36,1.36,0,0,0-1-.39l-.36,0-.32,0a.72.72,0,0,1-.5-.16.61.61,0,0,1-.17-.45A.54.54,0,0,1,8,13.27a1,1,0,0,1,.63-.18Zm6.51,4.39V12.15a4.82,4.82,0,0,1-2,1.14.58.58,0,0,1-.43-.2.61.61,0,0,1-.19-.45.52.52,0,0,1,.18-.44,3.93,3.93,0,0,1,.67-.37,4.68,4.68,0,0,0,1.13-.7,4.87,4.87,0,0,0,.75-.82,6.26,6.26,0,0,1,.43-.57.51.51,0,0,1,.37-.1.59.59,0,0,1,.5.24,1,1,0,0,1,.19.66v6.71c0,.78-.27,1.18-.8,1.18a.75.75,0,0,1-.58-.24A1.06,1.06,0,0,1,15.35,17.48Z" />
+                  </g>
+                </g>
+              </svg>
+            </span>
+          </span>
+          <span class="menu-title">Calendar</span>
+        </a>
+      </div>
+      <!--Calendar Menu End-->
+
+      <!-- NOTE: SHPET qeshtu ki me i kthy quickbooksat -->
+
+      <app-quickbooks></app-quickbooks>
+
+    </div>
+  </div>
+</div>

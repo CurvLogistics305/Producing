@@ -1,0 +1,18 @@
+<div class="chat-list-wrap">
+  <app-direct-chats
+    [users]="users"
+    [currentUser]="currentUser"
+    [avatarMap]="avatarMap"
+    [selectedChatRoomId]="selectedChatRoomId"
+    [chatRooms]="chatRooms"
+    (chatRoomSelected)="chatRoomSelected.emit($event)"
+  ></app-direct-chats>
+
+  <app-group-chats
+    [chatRooms]="chatRooms"
+    [avatarMap]="avatarMap"
+    [selectedChatRoomId]="selectedChatRoomId"
+    (chatRoomSelected)="chatRoomSelected.emit($event)"
+    (openCreateGroup)="openCreateGroup.emit()"
+  ></app-group-chats>
+</div>

@@ -1,0 +1,552 @@
+/* ===== Base container ===== */
+.fj-form {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 1400px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.form-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 1.25rem;
+}
+
+.form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+}
+
+/* ===== Card sections ===== */
+.card-section {
+    background: #fafafa;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 1rem;
+    min-width: 0;
+}
+
+/* ===== Labels ===== */
+label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 0.15rem;
+    display: block;
+}
+
+.sub-title {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #1e293b;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+}
+
+/* ===== Inputs ===== */
+input[type="text"],
+input[type="date"],
+input[type="number"],
+textarea {
+    width: 100%;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background-color: #fafafa;
+    padding: 0.45rem 0.6rem;
+    font-size: 0.875rem;
+    color: #111827;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    box-sizing: border-box;
+}
+
+input::placeholder, textarea::placeholder { color: #9ca3af; }
+
+input:hover, textarea:hover {
+    border-color: #9ca3af;
+    background-color: #f9fafb;
+}
+
+input:focus, textarea:focus {
+    border-color: #2563eb;
+    background-color: #fff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+textarea { resize: vertical; min-height: 56px; }
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+}
+
+/* ===== Header grid ===== */
+.header-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem 1rem;
+}
+
+/* ===== Two column (parties) ===== */
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.party-box {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 0.875rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+/* ===== Carrier / Transport grid (3 columns) ===== */
+.carrier-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem 1rem;
+}
+
+/* ===== Freight grid (2 × 2) ===== */
+.freight-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem 1rem;
+}
+
+/* ===== Price wrapper (section level) ===== */
+.price-wrapper {
+    display: flex;
+    align-items: center;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fafafa;
+    height: 34px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.price-wrapper:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.price-dollar {
+    padding: 0 0.45rem;
+    background: #f3f4f6;
+    border-right: 1px solid #d1d5db;
+    color: #374151;
+    font-weight: 700;
+    font-size: 0.875rem;
+    user-select: none;
+    line-height: 34px;
+    flex-shrink: 0;
+}
+
+.price-input {
+    flex: 1;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    background: transparent;
+    padding: 0 0.5rem;
+    font-size: 0.875rem;
+    color: #111827;
+    text-align: right;
+    min-width: 0;
+    height: 100%;
+}
+
+/* ===== Vendor list (Line Items container) ===== */
+.vendor-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+}
+
+/* ===== Vendor card ===== */
+.vendor-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    min-width: 0;
+}
+
+.vendor-card-head {
+    background: #f1f5f9;
+    border-bottom: 2px solid #cbd5e1;
+    padding: 0.5rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.vendor-name {
+    font-weight: 700;
+    color: #111827;
+    font-size: 0.9rem;
+}
+
+.vendor-addr {
+    font-size: 0.75rem;
+    color: #6b7280;
+}
+
+/* ===== Scrollable table wrapper (per vendor) ===== */
+.vendor-table-scroll {
+    overflow-x: hidden;
+    overflow-y: visible;
+}
+
+/* ===== Add-item footer row (per vendor) ===== */
+.vendor-add-row {
+    padding: 0.5rem 0.75rem;
+    background: #f8fafc;
+    border-top: 1px solid #e5e7eb;
+}
+
+/* ===== Items table ===== */
+.line-items-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 0.76rem;
+    min-width: 0;
+}
+
+/* Column widths */
+.col-pickup   { width: 6.5%; }
+.col-qty      { width: 5%; }
+.col-desc     { width: 15%; }
+.col-rpt      { width: 4%; }
+.col-money    { width: 9.5%; }
+.col-sm       { width: 4.5%; }
+.col-contract { width: 8%; }
+.col-trash    { width: 3%; }
+
+/* Header row */
+.table-header-row th {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    padding: 6px 3px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #1e293b;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+/* Item rows */
+.item-row td {
+    padding: 3px 2px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+.item-row:hover td { background-color: #f9fafb; }
+
+/* Table cell inputs */
+.t-input {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    background: #fff;
+    padding: 0.28rem 0.3rem;
+    font-size: 0.74rem;
+    color: #111827;
+    transition: border-color 0.15s ease;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.t-input.center { text-align: center; }
+
+.t-input:hover { border-color: #9ca3af; }
+.t-input:focus {
+    border-color: #2563eb;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+
+/* Money cell wrapper (in table) */
+.cell-money {
+    display: flex;
+    align-items: center;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #fff;
+    height: 26px;
+    transition: border-color 0.15s ease;
+    min-width: 0;
+}
+
+.cell-money:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+
+.cell-money--warn {
+    border-color: #ef4444;
+    background: #fff;
+}
+
+.cm-dollar {
+    padding: 0 2px;
+    background: #f3f4f6;
+    border-right: 1px solid #d1d5db;
+    color: #374151;
+    font-weight: 700;
+    font-size: 0.68rem;
+    user-select: none;
+    line-height: 26px;
+    flex-shrink: 0;
+}
+
+.cm-input {
+    flex: 1;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    background: transparent;
+    padding: 0 2px;
+    font-size: 0.74rem;
+    color: #111827;
+    text-align: right;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Readonly inputs */
+.readonly-field {
+    background: #f8f9fa !important;
+    color: #6b7280 !important;
+    cursor: default;
+}
+
+/* Net profit warning */
+.profit-cell { vertical-align: top; padding-top: 3px; }
+
+.profit-warning {
+    display: block;
+    color: #b91c1c;
+    font-size: 0.68rem;
+    font-weight: 600;
+    margin-top: 1px;
+}
+
+.missing-profit { background: #fee2e2 !important; }
+
+/* Subtotal row */
+.subtotal-row td {
+    background: #f8fafc;
+    border-top: 1px solid #cbd5e1;
+    padding: 5px 3px;
+    font-size: 0.76rem;
+}
+
+.subtotal-label {
+    text-align: right;
+    font-weight: 700;
+    color: #374151;
+    padding-right: 8px !important;
+}
+
+.subtotal-value {
+    text-align: right;
+    font-weight: 700;
+    color: #111827;
+}
+
+/* ===== Buttons ===== */
+.btn-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background-color: #16a34a;
+    color: #fff;
+    border: none;
+    padding: 0.35rem 0.85rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.btn-add:hover { background-color: #15803d; }
+
+.btn-remove {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: #dc2626;
+    padding: 0.2rem;
+    border-radius: 4px;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-remove:hover {
+    color: #b91c1c;
+    background-color: #fee2e2;
+}
+
+/* ===== Totals grid ===== */
+.totals-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem 1rem;
+}
+
+/* ===== Footer row ===== */
+.footer-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.printed-date { width: 160px; }
+
+.actions {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1.4rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: background-color 0.15s ease;
+}
+
+.btn-primary:hover:not(:disabled) { background-color: #1d4ed8; }
+.btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
+
+.btn-danger {
+    display: inline-flex;
+    align-items: center;
+    background-color: #dc2626;
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: background-color 0.15s ease;
+}
+
+.btn-danger:hover { background-color: #b91c1c; }
+
+/* ===== Spinner ===== */
+.btn-spinner {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    flex-shrink: 0;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 1100px) {
+    .fj-form {
+        padding: 1rem;
+    }
+
+    .card-section {
+        padding: 0.85rem;
+    }
+
+    .line-items-table {
+        font-size: 0.72rem;
+    }
+
+    .col-pickup   { width: 6%; }
+    .col-qty      { width: 4.5%; }
+    .col-desc     { width: 13%; }
+    .col-rpt      { width: 3.5%; }
+    .col-money    { width: 9.25%; }
+    .col-sm       { width: 4.25%; }
+    .col-contract { width: 7%; }
+    .col-trash    { width: 2.75%; }
+
+    .table-header-row th {
+        font-size: 0.68rem;
+        padding: 5px 2px;
+    }
+
+    .t-input,
+    .cm-input {
+        font-size: 0.7rem;
+    }
+
+    .profit-warning {
+        font-size: 0.62rem;
+    }
+}
+
+@media (max-width: 900px) {
+    .header-grid,
+    .carrier-grid,
+    .totals-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .two-col,
+    .freight-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .footer-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .printed-date {
+        width: 100%;
+    }
+
+    .actions {
+        justify-content: flex-end;
+    }
+}

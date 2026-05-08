@@ -1,0 +1,399 @@
+.page-header {
+  margin-bottom: 20px;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.page-header p {
+  color: #666;
+  margin-top: 4px;
+}
+
+/* FILTERS */
+.filters-container {
+  background: white;
+  padding: 16px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.filters {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+mat-form-field {
+  min-width: 160px;
+}
+
+/* SUMMARY */
+.summary {
+  display: flex;
+  gap: 40px;
+  background: #f8fafc;
+  padding: 14px 18px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  font-size: 15px;
+  flex-wrap: wrap;
+}
+
+.summary-received {
+  color: #16a34a;
+  font-weight: 500;
+}
+
+.summary-outstanding {
+  color: #d97706;
+  font-weight: 500;
+}
+
+/* PANEL ACTIONS */
+.panel-actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+/* EXPANSION PANEL */
+mat-expansion-panel {
+  margin-bottom: 12px;
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+
+/* TABLE */
+table {
+  width: 100%;
+}
+
+th {
+  font-weight: 600;
+  color: #555;
+}
+
+td {
+  padding: 8px 6px;
+}
+
+.mat-row:hover {
+  background: #f9fbfd;
+}
+
+/* RECEIVED ROW */
+.received-row td {
+  opacity: 0.5;
+}
+
+.received-row td mat-checkbox,
+.received-row td input {
+  opacity: 1;
+}
+
+/* INLINE INPUTS */
+.inline-input {
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 4px 6px;
+  font-size: 14px;
+  width: 100%;
+  background: transparent;
+  transition: border-color 0.15s, background 0.15s;
+  box-sizing: border-box;
+}
+
+.inline-input:hover,
+.inline-input:focus {
+  border-color: #cbd5e1;
+  background: white;
+  outline: none;
+}
+
+.inline-input--number {
+  width: 90px;
+}
+
+.inline-input--date {
+  width: 140px;
+}
+
+/* ORDER LINK */
+.order-link {
+  color: #1d4ed8;
+  cursor: pointer;
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.order-link:hover {
+  color: #1e40af;
+}
+
+/* SELECTION */
+.col-select {
+  width: 40px;
+  padding-right: 4px;
+}
+
+.col-expand {
+  width: 36px;
+  padding: 0;
+}
+
+.expand-btn {
+  width: 28px;
+  height: 28px;
+  line-height: 28px;
+  color: #6b7280;
+}
+
+/* PANEL HEADER CONTROLS */
+.customer-open-balance {
+  font-size: 13px;
+  color: #6b7280;
+  margin-right: 12px;
+}
+
+.record-selected-btn {
+  font-size: 12px;
+  padding: 0 10px;
+  height: 32px;
+  line-height: 32px;
+}
+
+/* STATUS BADGES */
+.status-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.status-received  { background: #dcfce7; color: #166534; }
+.status-partial   { background: #fef9c3; color: #854d0e; }
+.status-outstanding { background: #f1f5f9; color: #475569; }
+.status-credit    { background: #cffafe; color: #0e7490; }
+
+/* OUTSTANDING AMOUNT */
+.outstanding-positive { color: #dc2626; font-weight: 500; }
+
+.credit-chip {
+  display: inline-block;
+  background: #cffafe;
+  color: #0e7490;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.batch-overpay-row td { background: #ecfdf5; }
+.overpay-label { color: #065f46; font-size: 12px; font-style: italic; padding: 7px 10px; }
+.overpay-amount { color: #065f46; font-weight: 700; padding: 7px 10px; }
+
+/* PARTIAL ROW */
+.partial-row td { background: #fffbeb; }
+
+/* PAYMENT HISTORY SUB-ROW */
+.history-row td { padding: 0 !important; }
+
+.history-cell {
+  padding: 0 !important;
+}
+
+.history-container {
+  padding: 8px 16px 12px 56px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.history-table th {
+  text-align: left;
+  padding: 4px 10px;
+  color: #6b7280;
+  font-weight: 500;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.history-table td {
+  padding: 4px 10px;
+  color: #374151;
+}
+
+.history-table tr:not(:last-child) td {
+  border-bottom: 1px solid #f1f5f9;
+}
+
+/* CUSTOMER FOOTER */
+.customer-footer {
+  display: flex;
+  gap: 24px;
+  padding: 10px 16px;
+  background: #f8fafc;
+  border-top: 2px solid #e2e8f0;
+  font-size: 14px;
+}
+
+.customer-footer-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.footer-label {
+  font-size: 11px;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.customer-footer-cell span:last-child {
+  font-weight: 600;
+  color: #111827;
+}
+
+/* BATCH MODAL */
+.batch-modal-card {
+  width: 560px !important;
+}
+
+.batch-summary-wrapper {
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  margin-bottom: 18px;
+}
+
+.batch-summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.batch-summary-table th {
+  text-align: left;
+  padding: 7px 10px;
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+  font-weight: 500;
+  color: #6b7280;
+  position: sticky;
+  top: 0;
+}
+
+.batch-summary-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid #f3f4f6;
+  color: #374151;
+}
+
+.batch-total-row td {
+  padding: 7px 10px;
+  background: #f9fafb;
+  border-top: 1px solid #e5e7eb;
+}
+
+.modal-textarea {
+  resize: vertical;
+  min-height: 72px;
+  line-height: 1.5;
+}
+
+/* RECEIPT CONFIRMATION MODAL */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-card {
+  background: white;
+  border-radius: 12px;
+  padding: 28px 32px;
+  width: 380px;
+  max-width: 95vw;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+}
+
+.modal-header {
+  margin-bottom: 20px;
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 4px;
+  color: #111827;
+}
+
+.modal-subtitle {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0;
+}
+
+.modal-field {
+  margin-bottom: 16px;
+}
+
+.modal-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.required-mark {
+  color: #ef4444;
+  margin-left: 2px;
+}
+
+.optional-mark {
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+.modal-input {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 9px 12px;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  font-family: inherit;
+}
+
+.modal-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}

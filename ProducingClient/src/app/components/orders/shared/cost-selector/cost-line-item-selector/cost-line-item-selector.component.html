@@ -1,0 +1,84 @@
+<div class="cost-line-item-selector">
+  <h3>Cost Line Items</h3>
+
+  <!-- Staged Items List -->
+  <div *ngIf="stagedLineItems.length > 0" class="staged-items">
+    <h4>Added Items</h4>
+    <ul>
+      <li *ngFor="let item of stagedLineItems; let i = index" class="item-summary">
+        <div>
+          <strong>{{ item.type }}</strong> - ${{ item.amount.toFixed(2) }}
+          <small *ngIf="item.code">({{ item.code }})</small>
+          <small>Qty: {{ item.qty }}, Price: ${{ item.price }}</small>
+        </div>
+        <div class="actions">
+          <button type="button" (click)="editLineItem(i); showForm()">Edit</button>
+          <button type="button" (click)="deleteLineItem(i)">Delete</button>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Toggle Form Button -->
+  <div *ngIf="!isFormVisible" class="toggle-btn-container">
+    <button type="button" class="btn btn-outline-primary" (click)="showForm()">+ Add Cost Line Item</button>
+  </div>
+
+  <!-- Add/Edit Form -->
+  <!-- Line Item Form -->
+  <div *ngIf="isFormVisible" class="line-item-form">
+    <h4>{{ isEditing ? 'Edit Line Item' : 'Add New Line Item' }}</h4>
+
+    <div class="form-row">
+      <div class="form-group w-50">
+        <label>Type*</label>
+        <input [(ngModel)]="newLineItem.type" placeholder="Enter type" />
+      </div>
+      <div class="form-group w-50">
+        <label>Code (optional)</label>
+        <input [(ngModel)]="newLineItem.code" />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group w-50">
+        <label>Rate Qualifier</label>
+        <input [(ngModel)]="newLineItem.rateQualifier" />
+      </div>
+      <div class="form-group w-50">
+        <label>Amount*</label>
+        <input type="number" [(ngModel)]="newLineItem.amount" step="0.01" />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group w-50">
+        <label>Quantity*</label>
+        <input type="number" [(ngModel)]="newLineItem.qty" min="1" />
+      </div>
+      <div class="form-group w-50">
+        <label>Price*</label>
+        <input type="number" [(ngModel)]="newLineItem.price" step="0.01" />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group checkbox-enhanced">
+        <input type="checkbox" [(ngModel)]="newLineItem.billable" />
+        <label>Billable</label>
+      </div>
+
+      <div class="form-group w-50">
+        <label>Notes</label>
+        <input [(ngModel)]="newLineItem.notes" />
+      </div>
+    </div>
+
+    <div class="form-buttons">
+      <button type="button" [disabled]="!isLineItemValid()" (click)="addOrUpdateLineItem()">
+        {{ isEditing ? 'Save Changes' : 'Add Line Item' }}
+      </button>
+      <button type="button" class="cancel-btn" (click)="hideForm()">Cancel</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,20 @@
+<div class="bg-white shadow-md rounded-lg p-6 w-full min-w-[400px]">
+  <div class="flex gap-6 items-start">
+    <!-- LEFT: DOCUMENTS PANEL -->
+    <div class="flex-[2] min-w-0">
+      <app-documents-panel [orderId]="orderId" [columns]="columns" [instances]="instances" [totalCount]="totalCount"
+        [pageIndex]="query.pageNumber - 1" [pageSize]="query.pageSize" [loading]="loading" [viewMode]="viewMode"
+        (search)="onSearch($event)" (sort)="onSortChanged($event)" (page)="onPageChanged($event)"
+        (view)="onViewClicked($event)" (delete)="onDeleteClicked($event)"
+        (openGenerator)="openGenerator($event)"></app-documents-panel>
+    </div>
+
+    <div class="flex gap-6 items-start border-l pl-6"></div>
+
+    <!-- RIGHT: EDITOR PANE -->
+    <div class="flex-[3] min-w-[360px]" *ngIf="mode">
+      <app-document-editor-pane [mode]="mode" [orderId]="orderId" [prefill]="activePrefill"
+        (cancel)="onCancelGenerator()" (generated)="onHandleGenerated()"></app-document-editor-pane>
+    </div>
+  </div>
+</div>

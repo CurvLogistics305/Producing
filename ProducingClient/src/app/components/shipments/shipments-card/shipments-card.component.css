@@ -1,0 +1,76 @@
+/* grid */
+
+.tab-title {
+  font-weight: bold;
+}
+
+.card-status {
+  display: flex;
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  overflow: hidden;
+  min-height: 24px;
+  padding: 0 16px;
+  color: #6a7081;
+  border-bottom: 1px solid #edeeee;
+  align-items: center;
+}
+.ship-id {
+  font-size: 13px;
+}
+.card-status-items {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: 0 5px;
+}
+.purchase-order {
+  font-size: 12px;
+}
+
+.define {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 11px;
+  color: #41454e;
+  line-height: 1em;
+  font-size: 11px;
+}
+
+/* footer notes update */
+
+.update-notes {
+  display: flex;
+  align-items: center;
+  padding: 5px 10px;
+  gap: 5px;
+
+  justify-content: space-between;
+}
+
+.avatar-container {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.avatar-container .avatar-image {
+  height: 100%;
+  transition: opacity 0.2s ease-in;
+  background-position: center;
+  background-size: cover;
+  border-radius: 50%;
+}
+.notes-text {
+  font-size: 11px;
+  padding-top: 3px;
+}
+.last-modify {
+  font-size: 11px;
+  color: #aaaaaa;
+}

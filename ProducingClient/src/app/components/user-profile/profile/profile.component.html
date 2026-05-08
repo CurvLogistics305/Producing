@@ -1,0 +1,38 @@
+<div class="profile-container">
+    <!-- Header Section -->
+    <div class="profile-header">
+        <div class="avatar-section">
+            <img [src]="avatarImageUrl" alt="User Avatar" class="avatar-img" />
+            <div class="edit-icon" (click)="triggerFileInput($event)">
+                <i class="fa-solid fa-pen"></i>
+            </div>
+        </div>
+        <div class="user-info">
+            <h2>{{ user.firstName || 'Unknown' }} {{ user.lastName || 'User' }}</h2>
+            <p>{{ user.title || 'No Title' }}</p>
+            <ul class="roles-list">
+                <li *ngFor="let role of user.roles">{{ role }}</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Tabs Section -->
+    <div class="tabs-nav">
+        <a routerLink="summary" routerLinkActive="active-tab">Summary</a>
+        <a routerLink="details" routerLinkActive="active-tab">Details</a>
+        <a routerLink="notes" routerLinkActive="active-tab">Notes</a>
+        <a routerLink="timeline" routerLinkActive="active-tab">Timeline</a>
+        <a routerLink="chats" routerLinkActive="active-tab">Chats</a>
+        <a routerLink="groups" routerLinkActive="active-tab">Groups</a>
+        <a routerLink="documents" routerLinkActive="active-tab">Documents</a>
+        <a routerLink="files" routerLinkActive="active-tab">Files</a>
+    </div>
+
+    <!-- Tab Content -->
+    <div class="tab-content">
+        <router-outlet></router-outlet>
+    </div>
+</div>
+
+<!-- Hidden File Input -->
+<input type="file" #fileInput (change)="onAvatarUpload($event)" style="display: none" />

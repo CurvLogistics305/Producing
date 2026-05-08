@@ -1,0 +1,150 @@
+<app-entity-list
+  [columns]="columns"
+  [filters]="filters"
+  [data]="salesPeople"
+  [enableRowExpansion]="false"
+  [totalCount]="totalCount"
+  [pageIndex]="pageIndex"
+  [pageSize]="pageSize"
+  [loading]="loading"
+  [viewMode]="viewMode"
+  [cardSections]="cardSections"
+  [idSelector]="userIdSelector"
+  (filterChanged)="onFilterChanged($event)"
+  (sortChanged)="onSortChanged($event)"
+  (pageChanged)="onPageChanged($event)"
+  (createClicked)="onCreateClicked()"
+  (searchChanged)="onSearchChanged($event)"
+  [showToggleView]="true"
+  (toggleView)="onToggleView($event)"
+  [actions]="salesPeopleActions"
+  (viewClicked)="onSalesPersonClick($event.userId)"
+  (editClicked)="onEditSalesPerson($event.userId)"
+  (selectionChanged)="onSelectionChanged($event)"
+/>
+
+<!-- Analytics panels -->
+<div class="sp-analytics">
+
+  <div class="analytics-filter-bar">
+    <span class="analytics-title">Team Analytics</span>
+    <div class="preset-group">
+      <button class="preset-btn" [class.active]="activePeriod === 'month'" (click)="setPeriod('month')">This Month</button>
+      <button class="preset-btn" [class.active]="activePeriod === 'quarter'" (click)="setPeriod('quarter')">This Quarter</button>
+      <button class="preset-btn" [class.active]="activePeriod === 'year'" (click)="setPeriod('year')">This Year</button>
+      <button class="preset-btn" [class.active]="activePeriod === 'all'" (click)="setPeriod('all')">All Time</button>
+    </div>
+    <span class="analytics-note">Top Performers is period-filtered · Void &amp; Cancel Watch is all-time</span>
+  </div>
+
+  <div *ngIf="analyticsLoading" class="analytics-loading">
+    <mat-spinner diameter="28"></mat-spinner>
+  </div>
+
+  <div class="analytics-panels" *ngIf="!analyticsLoading">
+
+    <!-- Panel 1: Top Performers -->
+    <div class="analytics-panel">
+      <div class="panel-header">
+        <span class="panel-title">Top Performers</span>
+        <span class="panel-sub">Revenue · Posted orders only · Order totals are all-time</span>
+      </div>
+      <div *ngIf="salesPerf.length === 0" class="panel-empty">No posted orders in this period.</div>
+      <table *ngIf="salesPerf.length > 0" class="analytics-table perf-table">
+        <colgroup>
+          <col class="cg-rank">
+          <col class="cg-name">
+          <col class="cg-num-sm">  <!-- Total Orders -->
+          <col class="cg-num-sm">  <!-- Alone Orders -->
+          <col class="cg-num-sm">  <!-- Shared Orders -->
+          <col class="cg-num-sm">  <!-- Posted Orders -->
+          <col class="cg-num">     <!-- Voided Orders — wider to fit header -->
+          <col class="cg-num">     <!-- Cancelled Orders — wider to fit header -->
+          <col class="cg-num">     <!-- Revenue -->
+          <col class="cg-num">     <!-- Gross Profit -->
+          <col class="cg-num">     <!-- Margin% — wider so badge doesn't clip -->
+          <col class="cg-num">     <!-- Commission -->
+          <col class="cg-action">
+        </colgroup>
+        <thead>
+          <tr>
+            <th class="col-rank">#</th>
+            <th class="col-left">Name</th>
+            <th class="col-num" title="All orders this person is involved in (created or shared)">Total Orders</th>
+            <th class="col-num" title="Orders they created with no collaborators">Alone Orders</th>
+            <th class="col-num" title="Orders they were invited into via share">Shared Orders</th>
+            <th class="col-num" title="Posted orders in selected period — closed deals">Posted Orders</th>
+            <th class="col-num text-red" title="All-time voided orders">Voided Orders</th>
+            <th class="col-num text-red" title="All-time cancelled orders">Cancelled Orders</th>
+            <th class="col-num">Revenue</th>
+            <th class="col-num">Gross Profit</th>
+            <th class="col-num">Margin%</th>
+            <th class="col-num">Commission</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of salesPerf; let i = index">
+            <td class="col-rank">{{ i + 1 }}</td>
+            <td class="col-name">{{ row.salesPersonName }}</td>
+            <td class="col-num">{{ totalOrdersFor(row.salesPersonId) ?? '—' }}</td>
+            <td class="col-num">{{ aloneOrdersFor(row.salesPersonId) ?? '—' }}</td>
+            <td class="col-num">{{ participatingFor(row.salesPersonId) ?? '—' }}</td>
+            <td class="col-num">{{ row.orderCount }}</td>
+            <td class="col-num text-red">{{ voidedFor(row.salesPersonId) ?? '—' }}</td>
+            <td class="col-num text-red">{{ cancelledFor(row.salesPersonId) ?? '—' }}</td>
+            <td class="col-num">{{ row.revenue | currency }}</td>
+            <td class="col-num text-green">{{ row.grossProfit | currency }}</td>
+            <td class="col-num">
+              <span [class]="marginClass(row.grossMarginPct)" class="margin-badge">
+                {{ row.grossMarginPct | number:'1.1-1' }}%
+              </span>
+            </td>
+            <td class="col-num">{{ row.commissionAmount | currency }}</td>
+            <td class="col-action">
+              <a [routerLink]="['/accounting/sales-people', row.salesPersonId]" class="view-link">View</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Panel 2: Void & Cancel Watch -->
+    <div class="analytics-panel">
+      <div class="panel-header">
+        <span class="panel-title">Void &amp; Cancel Watch</span>
+        <span class="panel-sub">All-time · Only showing flagged salespeople</span>
+      </div>
+      <div *ngIf="flaggedTeamStats.length === 0" class="panel-empty">No voids or cancellations recorded.</div>
+      <table *ngIf="flaggedTeamStats.length > 0" class="analytics-table">
+        <thead>
+          <tr>
+            <th class="col-left">Name</th>
+            <th class="col-num">Total</th>
+            <th class="col-num">Voided</th>
+            <th class="col-num">Cancelled</th>
+            <th class="col-num">Loss Rate</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of flaggedTeamStats" [class]="lossRowClass(row.lossRatePct)">
+            <td class="col-name">{{ row.salesPersonName }}</td>
+            <td class="col-num">{{ row.totalOrderCount }}</td>
+            <td class="col-num text-red">{{ row.voidedCount }}</td>
+            <td class="col-num text-red">{{ row.cancelledCount }}</td>
+            <td class="col-num">
+              <span class="loss-badge" [class.loss-red]="row.lossRatePct >= 30" [class.loss-amber]="row.lossRatePct >= 15 && row.lossRatePct < 30">
+                {{ row.lossRatePct | number:'1.1-1' }}%
+              </span>
+            </td>
+            <td class="col-action">
+              <a [routerLink]="['/accounting/sales-people', row.salesPersonId]" class="view-link">View</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>

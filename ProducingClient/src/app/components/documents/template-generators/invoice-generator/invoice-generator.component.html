@@ -1,0 +1,223 @@
+<div class="invoice-form" style="position: relative;">
+
+  <!-- Overlay loader during generation -->
+  <app-overlay-loader [visible]="generating" message="Generating Invoice..."></app-overlay-loader>
+
+  <h3 class="mb-2 font-semibold text-lg">Generate Invoice</h3>
+
+  <!-- Inline loader while fetching data -->
+  <app-inline-loader *ngIf="loading" message="Loading invoice data..."></app-inline-loader>
+
+  <form *ngIf="!loading && model" (ngSubmit)="submit()" #f="ngForm" class="form-container">
+
+    <!-- HEADER -->
+    <div class="form-grid header-fields">
+      <div class="form-group">
+        <label>Invoice Number</label>
+        <input type="text" [(ngModel)]="model.invoiceNumber" name="invoiceNumber" placeholder="e.g. 3256" required />
+      </div>
+
+      <div class="form-group">
+        <label>File Number</label>
+        <input type="text" [(ngModel)]="model.fileNumber" name="fileNumber" placeholder="e.g. 1004" />
+      </div>
+
+      <div class="form-group">
+        <label>PO Number</label>
+        <input type="text" [(ngModel)]="model.poNumber" name="poNumber" placeholder="e.g. 32538" />
+      </div>
+
+      <div class="form-group">
+        <label>Terms</label>
+        <input type="text" [(ngModel)]="model.terms" name="terms" placeholder="e.g. Net 21" />
+      </div>
+
+      <div class="form-group">
+        <label>Ship Date</label>
+        <input type="date" [(ngModel)]="model.shipDate" name="shipDate" required />
+      </div>
+
+      <div class="form-group">
+        <label>Arrival Date</label>
+        <input type="date" [(ngModel)]="model.arrivalDate" name="arrivalDate" />
+      </div>
+    </div>
+
+    <hr />
+
+    <!-- BILL TO / SHIP TO -->
+    <div class="two-col address-section">
+      <div class="address-box">
+        <label class="section-title">Bill To</label>
+
+        <div class="form-subrow">
+          <label>Name</label>
+          <input type="text" [(ngModel)]="model.billToName" name="billToName" placeholder="Company / Person" required />
+        </div>
+
+        <div class="form-subrow">
+          <label>Address</label>
+          <textarea [(ngModel)]="model.billToAddress" name="billToAddress" rows="2" placeholder="Street, City, ZIP"></textarea>
+        </div>
+      </div>
+
+      <div class="address-box">
+        <label class="section-title">Ship To</label>
+
+        <div class="form-subrow">
+          <label>Name</label>
+          <input type="text" [(ngModel)]="model.shipToName" name="shipToName" placeholder="Company / Person" />
+        </div>
+
+        <div class="form-subrow">
+          <label>Address</label>
+          <textarea [(ngModel)]="model.shipToAddress" name="shipToAddress" rows="2" placeholder="Street, City, ZIP"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <hr />
+
+    <!-- CARRIER DETAILS -->
+    <div class="carrier-section">
+      <label class="section-title">Carrier Details</label>
+
+      <div class="carrier-grid">
+        <div class="form-group">
+          <label>Carrier</label>
+          <input type="text" [(ngModel)]="model.carrier" name="carrier" />
+        </div>
+
+        <div class="form-group">
+          <label>Vehicle #</label>
+          <input type="text" [(ngModel)]="model.vehicleNumber" name="vehicleNumber" />
+        </div>
+
+        <div class="form-group">
+          <label>Trailer #</label>
+          <input type="text" [(ngModel)]="model.trailerNumber" name="trailerNumber" />
+        </div>
+
+        <div class="form-group">
+          <label>Freight Billing</label>
+          <input type="text" [(ngModel)]="model.freightBilling" name="freightBilling" />
+        </div>
+
+        <div class="form-group">
+          <label>Freight Rate</label>
+          <input
+            type="text"
+            [value]="model.freightRate"
+            name="freightRate"
+            (focus)="onFreightRateFocus($event)"
+            (input)="onFreightRateInput($event)"
+            (blur)="onFreightRateBlur($event)"
+            placeholder="$0.00"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Time</label>
+          <input type="text" [(ngModel)]="model.time" name="time" placeholder="e.g. 10:00 AM" />
+        </div>
+
+        <div class="form-group">
+          <label>Sales Person</label>
+          <input type="text" [(ngModel)]="model.salesPerson" name="salesPerson" />
+        </div>
+      </div>
+    </div>
+
+    <hr />
+
+    <!-- ITEMS -->
+    <div class="form-section">
+      <h4 class="section-label">Items</h4>
+
+      <div class="item-table-header">
+        <span class="h-center">Ref#</span>
+        <span class="h-center">Qty</span>
+        <span class="h-center">Description</span>
+        <span class="h-center">ST/Cnty</span>
+        <span class="h-center">Label</span>
+        <span class="h-center">Contract</span>
+        <span class="h-center">Price</span>
+        <span class="h-center">Ext.</span>
+        <span></span>
+      </div>
+
+      <div *ngFor="let item of model.items; let i = index" class="item-row">
+        <input type="text" class="center-input" [(ngModel)]="item.refNumber" name="refNumber{{ i }}" />
+        <input type="text" class="center-input"
+          [ngModel]="item.quantity"
+          (ngModelChange)="item.quantity = $event === '' ? 0 : +$event; updateTotals()"
+          name="quantity{{ i }}" (focus)="onNumericFocus($event)" />
+        <input type="text" class="center-input" [(ngModel)]="item.description" name="description{{ i }}" />
+        <input type="text" class="center-input" [(ngModel)]="item.stCountry" name="stCountry{{ i }}" />
+        <input type="text" class="center-input" [(ngModel)]="item.label" name="label{{ i }}" />
+        <input type="text" class="center-input" [(ngModel)]="item.contract" name="contract{{ i }}" />
+        <div class="price-wrapper">
+          <span class="price-dollar">$</span>
+          <input
+            type="text"
+            class="price-input"
+            [(ngModel)]="unitPriceDisplays[i]"
+            name="unitPrice{{ i }}"
+            (focus)="onUnitPriceFocus($event, item, i)"
+            (input)="onUnitPriceInput($event, item, i)"
+            (blur)="onUnitPriceBlur($event, item, i)"
+            placeholder="0.00"
+          />
+        </div>
+        <span class="extension">
+          <span class="ext-dollar">$</span>
+          <span class="ext-amount">{{ item.extension | number : '1.2-4' }}</span>
+        </span>
+
+        <button type="button" class="btn-remove" (click)="removeItem(i)" title="Remove item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+            <path d="M10 11v6"></path>
+            <path d="M14 11v6"></path>
+            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+          </svg>
+        </button>
+      </div>
+
+      <button type="button" class="btn-add" (click)="addItem()">
+        + Add Item
+      </button>
+    </div>
+
+    <!-- TOTAL DUE -->
+    <div class="total-row">
+      <label>Total Due:</label>
+      <span>{{ model.totalDue | currency : 'USD' }}</span>
+    </div>
+
+    <hr />
+
+    <!-- COMMENTS / LEGAL NOTES -->
+    <div class="form-row">
+      <label class="label-bold">Comments</label>
+      <textarea [(ngModel)]="model.comments" name="comments" rows="3" placeholder="Enter comments..."></textarea>
+    </div>
+
+    <div class="form-row">
+      <label class="label-bold">Legal Notes</label>
+      <textarea [(ngModel)]="model.legalNotes" name="legalNotes" rows="3"></textarea>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="actions">
+      <button type="button" (click)="cancel()" class="btn-danger">Cancel</button>
+      <button type="submit" class="btn-primary" [disabled]="generating">
+        <span *ngIf="generating" class="btn-spinner"></span>
+        {{ generating ? 'Generating...' : 'Generate' }}
+      </button>
+    </div>
+
+  </form>
+</div>

@@ -1,0 +1,79 @@
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">
+      <i class="fa-solid fa-truck-moving"></i>
+      Transportation
+    </span>
+    <span class="badge" *ngIf="transportation?.accountingHold">
+      <i class="fa-solid fa-circle-pause"></i> Accounting Hold
+    </span>
+  </div>
+
+  <ng-container *ngIf="transportation; else noTransportation">
+    <div class="meta-grid">
+      <div class="meta-item">
+        <span class="label">Transport Code</span>
+        <span class="value">{{ transportation.transportCode || '—' }}</span>
+      </div>
+      <div class="meta-item">
+        <span class="label">Carrier</span>
+        <span class="value">{{ transportation.carrierName || transportation.carrier?.name || '—' }}</span>
+      </div>
+      <div class="meta-item">
+        <span class="label">Freight Method</span>
+        <span class="value">{{ transportation.freightMethod || '—' }}</span>
+      </div>
+      <div class="meta-item">
+        <span class="label">Freight UOM</span>
+        <span class="value">{{ transportation.freightUOM || '—' }}</span>
+      </div>
+      <div class="meta-item">
+        <span class="label">Freight Billing</span>
+        <span class="value">{{ transportation.freightBilling || '—' }}</span>
+      </div>
+      <div class="meta-item">
+        <span class="label">Freight Cost</span>
+        <span class="value money">{{ transportation.freightCost | number:'1.2-2' }}</span>
+      </div>
+      <div class="meta-item">
+        <span class="label">Freight Price</span>
+        <span class="value money">
+          {{ transportation.freightPrice != null ? (transportation.freightPrice | number:'1.2-2') : '—' }}
+        </span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="meta-grid">
+      <div class="meta-item">
+        <span class="label">Vehicle #</span>
+        <span class="value">{{ transportation.vehicleNumber || '—' }}</span>
+      </div>
+      <div class="meta-item">
+        <span class="label">Trailer #</span>
+        <span class="value">{{ transportation.trailerNumber || '—' }}</span>
+      </div>
+      <div class="meta-item">
+        <span class="label">Invoice #</span>
+        <span class="value">{{ transportation.invoiceNumber || '—' }}</span>
+      </div>
+      <div class="meta-item">
+        <span class="label">Recorder #</span>
+        <span class="value">{{ transportation.recorderNumber || '—' }}</span>
+      </div>
+    </div>
+
+    <ng-container *ngIf="transportation.temperature">
+      <div class="divider"></div>
+      <div class="temp-row">
+        <i class="fa-solid fa-temperature-half"></i>
+        <span>{{ transportation.temperature }}</span>
+      </div>
+    </ng-container>
+  </ng-container>
+
+  <ng-template #noTransportation>
+    <p class="empty-state">No transportation assigned.</p>
+  </ng-template>
+</div>

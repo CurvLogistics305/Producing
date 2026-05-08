@@ -1,0 +1,71 @@
+<div class="header-container">
+  <div class="header-content">
+    <div class="header-title">
+      <span> <app-breadcrumb></app-breadcrumb> </span>
+      <img
+        src="../../../../../assets/icons/refresh_icon.svg"
+        alt="Refresh Icon"
+      />
+    </div>
+    <div class="header-right">
+      <i
+        class="fa-solid fa-filter cursor-pointer border-r-2 pr-2"
+        (click)="toggleFilters()"
+      ></i>
+      <div class="view-toggle">
+        <!-- Toggle View Button -->
+        <div class="view-toggle" *ngIf="showToggleView">
+          <app-toggle-view
+            [showTable]="showTable"
+            (toggleView)="onViewChanged($event)"
+          ></app-toggle-view>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div
+  *ngIf="filtersVisible"
+  class="filters flex flex-wrap gap-4 items-center mt-4"
+>
+  <div *ngFor="let filter of filters">
+    <!-- Text Filter -->
+    <div *ngIf="filter.type === 'text'">
+      <label>{{ filter.label }}</label>
+      <input
+        type="text"
+        class="border-b-2 rounded-md p-1 focus:outline-none"
+        (input)="onTextFilterChange(filter.label, $event)"
+        [placeholder]="'Search ' + filter.label"
+      />
+      <div>
+        <ul *ngIf="filter.label === 'Name' && filteredCustomers.length > 0">
+          <li
+            *ngFor="let customer of filteredCustomers"
+            (click)="selectCustomer(customer)"
+          >
+            {{ customer.name }}
+          </li>
+        </ul>
+        <ul *ngIf="filter.label === 'Address' && filteredAddresses.length > 0">
+          <li
+            *ngFor="let address of filteredAddresses"
+            (click)="selectAddress(address)"
+          >
+            {{ address.line1 }} {{ address.city }} {{ address.state }}
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Dropdown Filter -->
+    <div *ngIf="filter.type === 'dropdown'">
+      <label>{{ filter.label }}</label>
+      <select (change)="onDropdownFilterChange(filter.label, $event)">
+        <option *ngFor="let option of filter.options" [value]="option.value">
+          {{ option.label }}
+        </option>
+      </select>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,78 @@
+<div class="business-claim-selector">
+  <!-- <h4 class="mb-2">Business Claim</h4> -->
+
+  <!-- Selection Dropdown -->
+  <div class="form-group">
+    <label for="businessClaim">Select Existing Claim</label>
+    <select
+      id="businessClaim"
+      class="form-control"
+      [(ngModel)]="selectedClaimId"
+      (change)="onClaimChange()"
+    >
+      <!-- Business <- this text was on the label of Select Claim -->
+      <option [value]="null">-- Select Claim --</option>
+      <option *ngFor="let claim of businessClaims" [value]="claim.claimId">
+        {{ claim.claimName }} - {{ claim.description }}
+      </option>
+    </select>
+  </div>
+
+  <!-- Add New Button -->
+  <div class="text-end mb-3">
+    <button
+      type="button"
+      class="btn btn-outline-primary btn-sm"
+      (click)="toggleCreateClaim()"
+    >
+      {{ isCreatingClaim ? "Cancel" : "+ Add New Claim" }}
+    </button>
+  </div>
+
+  <!-- Inline Creation Form -->
+  <div *ngIf="isCreatingClaim" class="bg-light p-3 rounded border">
+    <div class="form-group">
+      <label>Claim Name</label>
+      <input
+        class="form-control"
+        [(ngModel)]="newClaim.claimName"
+        placeholder="Enter Claim Name"
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Description</label>
+      <input
+        class="form-control"
+        [(ngModel)]="newClaim.description"
+        placeholder="Enter Description"
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Fax Number (optional)</label>
+      <input
+        class="form-control"
+        [(ngModel)]="newClaim.faxNumber"
+        placeholder="Enter Fax Number"
+      />
+    </div>
+
+    <div class="mt-3 d-flex justify-content-between">
+      <button
+        type="button"
+        class="btn btn-success btn-sm"
+        (click)="saveNewClaim()"
+      >
+        Save Claim
+      </button>
+      <button
+        type="button"
+        class="btn btn-secondary btn-sm"
+        (click)="toggleCreateClaim()"
+      >
+        Cancel
+      </button>
+    </div>
+  </div>
+</div>

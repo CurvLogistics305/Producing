@@ -1,0 +1,16 @@
+<!-- <div class="menu-container">
+  <app-sidebar-menu-item
+    *ngFor="let item of menuItems"
+    [item]="item"
+    [collapsed]="collapsed"
+  >
+  </app-sidebar-menu-item>
+</div> -->
+<div class="menu-container">
+  <app-sidebar-menu-item
+    *ngFor="let item of filteredMenuItems"
+    [item]="item"
+    [collapsed]="collapsed"
+  >
+  </app-sidebar-menu-item>
+</div>

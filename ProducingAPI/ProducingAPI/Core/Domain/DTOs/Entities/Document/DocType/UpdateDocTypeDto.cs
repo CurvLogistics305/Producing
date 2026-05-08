@@ -1,0 +1,8 @@
+﻿namespace ProducingAPI.Core.Domain.DTOs.Entities.Document.DocType
+{
+    public class UpdateDocTypeDto
+    {
+        public string Type { get; set; }
+        public string Description { get; set; }
+    }
+}

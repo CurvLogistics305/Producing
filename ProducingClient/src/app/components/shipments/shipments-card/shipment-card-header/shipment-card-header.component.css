@@ -1,0 +1,158 @@
+/* grid */
+.shipment-grid-cards {
+    flex-grow: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    padding-top: 20px;
+    grid-auto-flow: dense;
+    grid-gap: 16px;
+    height: 100%;
+  }
+  .tab {
+    max-width: 350px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+  
+    background-color: #ffffff;
+  }
+  
+  .tab-header {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    padding: 0px 16px;
+    border-bottom: 1px solid #fafafa;
+    font-size: 16px;
+    line-height: 16px;
+    font-weight: 400;
+    color: #41454e;
+    justify-content: space-between;
+  }
+  .tab-header a {
+    text-decoration: none;
+    cursor: pointer;
+    color: #41454e;
+  }
+  .title-header {
+    display: flex;
+    align-items: center;
+  }
+  .client-image {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+  }
+  .ship-body {
+    padding-left: 8px;
+    line-height: 7px;
+  }
+  .cust-title {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    margin-right: 6.4px;
+    font-size: 14px;
+  }
+  .title-group {
+    display: flex;
+  }
+  .title-group .cust-title {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    font-weight: 500;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    
+  }
+  .title-group {
+    flex: 1 auto;
+    padding-left: 4px;
+    white-space: nowrap;
+    font-size: 14px;
+    line-height: 1.2em;
+  }
+  .title {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    font-weight: 400;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    width: 200px;
+  }
+  .define{
+    font-size: 11px;
+    padding-left: 5px;
+
+  }
+
+  
+  .document-badge {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+  }
+  .badge-item {
+    width: 24px;
+    margin-left: 8px;
+  }
+  
+  .btn-badge {
+    background-color: #ffffff;
+    margin-bottom: 2px;
+    margin-right: 2px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    font-size: 18px;
+    font-weight: 500;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+    touch-action: manipulation;
+    cursor: pointer;
+    background-image: none;
+    user-select: none;
+  }
+  .btn-badge:hover {
+    border: 1px solid #ff6b6b;
+    transition: all 0.5s ease-in;
+  }
+  .tab-title {
+    font-weight: bold;
+  }
+  .card-status {
+    display: flex;
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    overflow: hidden;
+    min-height: 24px;
+    padding: 0 16px;
+    color: #6a7081;
+    border-bottom: 1px solid #edeeee;
+    align-items: center;
+  }
+  .ship-id {
+    font-size: 13px;
+  }
+  .card-status-items {
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    padding: 0 5px;
+  }
+  .purchase-order {
+    font-size: 12px;
+  }

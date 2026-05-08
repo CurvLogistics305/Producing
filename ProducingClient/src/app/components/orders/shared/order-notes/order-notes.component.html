@@ -1,0 +1,108 @@
+<div class="notes-container">
+
+  <!-- CREATE MODE: draft list -->
+  <ng-container *ngIf="mode === 'create'">
+    <div class="note-input-row">
+      <textarea
+        class="note-textarea"
+        placeholder="Add a note..."
+        [(ngModel)]="newNoteContent"
+        (keydown.enter)="$event.preventDefault(); addDraftNote()"
+        rows="2"
+      ></textarea>
+      <button type="button" class="btn-add-note" (click)="addDraftNote()">Add</button>
+    </div>
+
+    <div class="draft-notes" *ngIf="draftNotes.length">
+      <div class="note-item" *ngFor="let note of draftNotes; let i = index">
+
+        <!-- View mode -->
+        <ng-container *ngIf="editingDraftIndex !== i">
+          <div class="note-body">
+            <span class="note-content">{{ note.content }}</span>
+          </div>
+          <div class="note-actions">
+            <button type="button" class="btn-edit" (click)="startEditDraft(i)" title="Edit note">
+              <i class="fa-solid fa-pen"></i> Edit
+            </button>
+            <button type="button" class="btn-delete" (click)="removeDraftNote(i)" title="Remove note">
+              <i class="fa-solid fa-times"></i> Remove
+            </button>
+          </div>
+        </ng-container>
+
+        <!-- Inline edit mode -->
+        <ng-container *ngIf="editingDraftIndex === i">
+          <div class="inline-edit">
+            <textarea class="note-textarea" [(ngModel)]="editingDraftContent" rows="2"></textarea>
+            <div class="edit-actions">
+              <button type="button" class="btn-save" (click)="saveDraftEdit()">
+                <i class="fa-solid fa-check"></i> Save
+              </button>
+              <button type="button" class="btn-cancel" (click)="cancelDraftEdit()">Cancel</button>
+            </div>
+          </div>
+        </ng-container>
+
+      </div>
+    </div>
+
+    <p class="notes-empty" *ngIf="!draftNotes.length">No notes added yet.</p>
+  </ng-container>
+
+  <!-- EDIT MODE: live CRUD -->
+  <ng-container *ngIf="mode === 'edit'">
+    <div class="note-input-row">
+      <textarea
+        class="note-textarea"
+        placeholder="Add a note..."
+        [(ngModel)]="newNoteContent"
+        (keydown.enter)="$event.preventDefault(); addLiveNote()"
+        rows="2"
+      ></textarea>
+      <button type="button" class="btn-add-note" (click)="addLiveNote()">Add</button>
+    </div>
+
+    <div class="live-notes" *ngIf="liveNotes.length">
+      <div class="note-item" *ngFor="let note of liveNotes">
+
+        <!-- View mode -->
+        <ng-container *ngIf="editingNoteId !== note.noteId">
+          <div class="note-body">
+            <span class="note-content">{{ note.content }}</span>
+            <span class="note-meta">
+              <span class="note-author">{{ note.createdBy?.firstName }} {{ note.createdBy?.lastName }}</span>
+              <span class="note-dot">&bull;</span>
+              <span class="note-date">{{ note.createdDate | date:'MMM d, y · h:mm a' }}</span>
+            </span>
+          </div>
+          <div class="note-actions" *ngIf="isOwnNote(note)">
+            <button type="button" class="btn-edit" (click)="startEditNote(note)" title="Edit note">
+              <i class="fa-solid fa-pen"></i> Edit
+            </button>
+            <button type="button" class="btn-delete" (click)="deleteNote(note)" title="Delete note">
+              <i class="fa-solid fa-trash"></i> Delete
+            </button>
+          </div>
+        </ng-container>
+
+        <!-- Inline edit mode -->
+        <ng-container *ngIf="editingNoteId === note.noteId">
+          <div class="inline-edit">
+            <textarea class="note-textarea" [(ngModel)]="editingContent" rows="2"></textarea>
+            <div class="edit-actions">
+              <button type="button" class="btn-save" (click)="saveEdit(note)">
+                <i class="fa-solid fa-check"></i> Save
+              </button>
+              <button type="button" class="btn-cancel" (click)="cancelEdit()">Cancel</button>
+            </div>
+          </div>
+        </ng-container>
+
+      </div>
+    </div>
+
+    <p class="notes-empty" *ngIf="!liveNotes.length">No notes yet.</p>
+  </ng-container>
+
+</div>

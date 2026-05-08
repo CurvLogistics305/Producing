@@ -1,0 +1,51 @@
+.balance-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 12px 14px;
+    background: #fafafa;
+    font-size: 13px;
+    max-width: 420px;
+}
+
+.header {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.loading {
+    font-style: italic;
+    color: #777;
+}
+
+.error {
+    color: #c62828;
+    font-weight: 500;
+}
+
+.status {
+    margin-top: 10px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.status.success {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.status.warning {
+    background: #fff3e0;
+    color: #ef6c00;
+}
+
+.negative {
+    color: #c62828;
+}

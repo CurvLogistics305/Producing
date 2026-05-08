@@ -1,0 +1,39 @@
+<app-topbar
+  [showTable]="showTable"
+  (viewChanged)="toggleView($event)"
+  [filters]="filters"
+></app-topbar>
+
+<div class="table-container" *ngIf="showTable">
+  <!-- Header -->
+  <app-shipment-table></app-shipment-table>
+</div>
+
+<div class="shipment-grid-ui" *ngIf="!showTable">
+  <div>
+    <h2>Plan</h2>
+    <div class="shipment-cards-inner">
+      <app-shipments-plan-card></app-shipments-plan-card>
+      <app-shipments-plan-card></app-shipments-plan-card>
+      <app-shipments-plan-card></app-shipments-plan-card>
+      <app-shipments-plan-card></app-shipments-plan-card>
+      <app-shipments-plan-card></app-shipments-plan-card>
+    </div>
+  </div>
+  <h2>Ship</h2>
+  <div class="shipment-cards-inner">
+    <app-shipments-card></app-shipments-card>
+    <app-shipments-card></app-shipments-card>
+    <app-shipments-card></app-shipments-card>
+    <app-shipments-card></app-shipments-card>
+    <app-shipments-card></app-shipments-card>
+  </div>
+  <h2>Bill</h2>
+  <div class="shipment-cards-inner">
+    <app-shipments-bill-card></app-shipments-bill-card>
+    <app-shipments-bill-card></app-shipments-bill-card>
+    <app-shipments-bill-card></app-shipments-bill-card>
+    <app-shipments-bill-card></app-shipments-bill-card>
+    <app-shipments-bill-card></app-shipments-bill-card>
+  </div>
+</div>

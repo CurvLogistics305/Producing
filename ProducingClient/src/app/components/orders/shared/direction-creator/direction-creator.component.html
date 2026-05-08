@@ -1,0 +1,41 @@
+<div class="direction-container">
+    <h2>Direction Manager</h2>
+
+    <!-- Direction Creation Form -->
+    <form (ngSubmit)="createDirection()" class="direction-form">
+        <label class="form-label">Direction</label>
+        <div class="input-group">
+            <div class="form-field">
+                <label for="key">Key</label>
+                <input id="key" type="text" [(ngModel)]="newDirection.key" name="key" placeholder="Enter Key"
+                    required />
+            </div>
+
+            <div class="form-field">
+                <label for="value">Value</label>
+                <input id="value" type="text" [(ngModel)]="newDirection.value" name="value" placeholder="Enter Value"
+                    required />
+            </div>
+
+            <button type="submit" class="btn-submit" [disabled]="!newDirection.key || !newDirection.value">
+                Add Direction
+            </button>
+        </div>
+    </form>
+
+    <!-- Directions List -->
+    <div class="directions-list">
+        <h3>Existing Directions</h3>
+        <ul>
+            <li *ngFor="let direction of directions">
+                <div class="direction-details">
+                    <strong>{{ direction.key }}</strong>: {{ direction.value }}
+                </div>
+                <div class="action-buttons">
+                    <button class="btn-edit" (click)="editDirection(direction)">Edit</button>
+                    <button class="btn-delete" (click)="deleteDirection(direction.directionId)">Delete</button>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>

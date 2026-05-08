@@ -1,0 +1,42 @@
+<div class="delivery-container">
+    <div *ngIf="isCreatingDelivery || isEditing" class="delivery-creation">
+        <app-location-selector (locationSelected)="onLocationSelected($event)"></app-location-selector>
+
+        <div class="datetime-inputs">
+            <label>Planned Date/Time</label>
+            <input type="datetime-local" [ngModel]="newDelivery.plannedDateTime | date:'yyyy-MM-ddTHH:mm'"
+                (ngModelChange)="newDelivery.plannedDateTime = $event" />
+
+            <label>Actual Arrival (optional)</label>
+            <input type="datetime-local" [ngModel]="newDelivery.actualArrival | date:'yyyy-MM-ddTHH:mm'"
+                (ngModelChange)="newDelivery.actualArrival = $event" />
+        </div>
+
+        <div class="button-row">
+            <button type="button" class="btn btn-success" *ngIf="!isEditing" (click)="createDelivery()">Create
+                Delivery</button>
+            <button type="button" class="btn btn-warning" *ngIf="isEditing" (click)="updateDelivery()">Save</button>
+            <button type="button" class="btn btn-secondary" (click)="cancelEdit()">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Display When Delivery Is Selected -->
+    <div *ngIf="selectedDelivery && !isCreatingDelivery && !isEditing" class="delivery-summary">
+        <p><strong>Delivery #{{ selectedDelivery.deliveryId }}</strong></p>
+        <p>📍 Location: {{ selectedDelivery.locationId }}</p>
+        <p>📅 Planned Date/Time: {{ selectedDelivery.plannedDateTime | date: 'short' }}</p>
+
+        <div class="button-row">
+            <button type="button" class="btn btn-warning" (click)="editDelivery()">Edit</button>
+            <button type="button" class="btn btn-danger" (click)="deleteDelivery()">Delete</button>
+        </div>
+    </div>
+
+    <!-- Add Button -->
+    <div *ngIf="!selectedDeliveryId && !isCreatingDelivery && !isEditing">
+        <button type="button" class="add-button bg-blue-600 text-white px-3 py-2 rounded"
+            (click)="toggleCreateDelivery()">
+            <i class="fa-solid fa-plus"></i> Add Delivery
+        </button>
+    </div>
+</div>

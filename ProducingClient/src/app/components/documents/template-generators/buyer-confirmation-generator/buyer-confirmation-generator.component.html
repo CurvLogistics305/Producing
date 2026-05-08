@@ -1,0 +1,201 @@
+<div class="invoice-form" style="position: relative;">
+
+  <!-- Overlay loader during generation -->
+  <app-overlay-loader [visible]="generating" message="Generating Buyer Confirmation..."></app-overlay-loader>
+
+  <h3 class="form-title">Generate Buyer Confirmation</h3>
+
+  <!-- Inline loader while fetching data -->
+  <app-inline-loader *ngIf="loading" message="Loading confirmation data..."></app-inline-loader>
+
+  <form *ngIf="!loading" (ngSubmit)="submit()" class="form-container">
+
+    <!-- ========================= HEADER ========================= -->
+    <div class="form-grid header-fields">
+      <div class="form-group">
+        <label>Invoice Number</label>
+        <input type="text" [(ngModel)]="model.invoiceNumber" name="invoiceNumber" />
+      </div>
+
+      <div class="form-group">
+        <label>PO Number</label>
+        <input type="text" [(ngModel)]="model.poNumber" name="poNumber" />
+      </div>
+
+      <div class="form-group">
+        <label>File Number</label>
+        <input type="text" [(ngModel)]="model.fileNumber" name="fileNumber" />
+      </div>
+
+      <div class="form-group">
+        <label>Terms</label>
+        <input type="text" [(ngModel)]="model.terms" name="terms" placeholder="Net 10" />
+      </div>
+
+      <div class="form-group">
+        <label>Ship Date</label>
+        <input type="date" [(ngModel)]="model.shipDate" name="shipDate" />
+      </div>
+
+      <div class="form-group">
+        <label>Arrival Date</label>
+        <input type="date" [(ngModel)]="model.arrivalDate" name="arrivalDate" />
+      </div>
+    </div>
+
+    <hr />
+
+    <!-- ========================= BILL TO / SHIP TO ========================= -->
+    <div class="two-col address-section">
+      <div class="address-box">
+        <span class="section-title">Bill To</span>
+        <div class="form-subrow">
+          <label>Name / Address</label>
+          <textarea [(ngModel)]="model.billTo" name="billTo" rows="3"></textarea>
+        </div>
+      </div>
+
+      <div class="address-box">
+        <span class="section-title">Ship To</span>
+        <div class="form-subrow">
+          <label>Name / Address</label>
+          <textarea [(ngModel)]="model.shipTo" name="shipTo" rows="3"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <hr />
+
+    <!-- ========================= CARRIER INFORMATION ========================= -->
+    <div class="carrier-section">
+      <span class="section-title">Carrier Information</span>
+
+      <div class="carrier-grid">
+        <div class="form-group">
+          <label>Carrier</label>
+          <input type="text" [(ngModel)]="model.carrier" name="carrier" />
+        </div>
+
+        <div class="form-group">
+          <label>Vehicle #</label>
+          <input type="text" [(ngModel)]="model.vehicleNumber" name="vehicleNumber" />
+        </div>
+
+        <div class="form-group">
+          <label>Trailer #</label>
+          <input type="text" [(ngModel)]="model.trailerNumber" name="trailerNumber" />
+        </div>
+
+        <div class="form-group">
+          <label>Freight Billing</label>
+          <input type="text" [(ngModel)]="model.freightBilling" name="freightBilling" />
+        </div>
+
+        <div class="form-group">
+          <label>Freight Rate</label>
+          <div class="price-wrapper">
+            <span class="price-dollar">$</span>
+            <input
+              type="text"
+              class="price-input"
+              [value]="model.freightRate.replace('$', '')"
+              name="freightRate"
+              placeholder="0.00"
+              (focus)="onFreightRateFocus($event)"
+              (input)="onFreightRateInput($event)"
+              (blur)="onFreightRateBlur($event)"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Time</label>
+          <input type="text" [(ngModel)]="model.time" name="time" placeholder="e.g. 14:30" />
+        </div>
+
+        <div class="form-group">
+          <label>Sales Person</label>
+          <input type="text" [(ngModel)]="model.salesPerson" name="salesPerson" />
+        </div>
+      </div>
+    </div>
+
+    <hr />
+
+    <!-- ========================= ITEMS ========================= -->
+    <div class="form-section">
+      <h4 class="section-label">Items</h4>
+
+      <div class="item-table-header">
+        <span>Pickup#</span>
+        <span>Vendor</span>
+        <span>Qty</span>
+        <span>Description</span>
+        <span>ST/Cntry</span>
+        <span>Label</span>
+        <span>Contract</span>
+        <span>Price</span>
+        <span>Brkg</span>
+        <span></span>
+      </div>
+
+      <div *ngFor="let item of model.items; let i = index" class="item-row-grid">
+        <input type="text" class="cell-input" [(ngModel)]="item.pickupNumber" name="pickupNumber{{ i }}" />
+        <input type="text" class="cell-input" [(ngModel)]="item.vendor" name="vendor{{ i }}" />
+        <input type="text" class="cell-input" [ngModel]="item.quantity" (ngModelChange)="item.quantity = $event === '' ? 0 : +$event" name="qty{{ i }}" (focus)="onNumericFocus($event)" />
+        <input type="text" class="cell-input" [(ngModel)]="item.description" name="description{{ i }}" />
+        <input type="text" class="cell-input" [(ngModel)]="item.stCountry" name="stCountry{{ i }}" />
+        <input type="text" class="cell-input" [(ngModel)]="item.label" name="label{{ i }}" />
+        <input type="text" class="cell-input" [(ngModel)]="item.contract" name="contract{{ i }}" />
+
+        <!-- Price with $ prefix -->
+        <div class="price-wrapper-cell">
+          <span class="price-dollar-sm">$</span>
+          <input
+            type="text"
+            class="price-input-sm"
+            [value]="priceDisplays[i]"
+            name="price{{ i }}"
+            placeholder="0.0000"
+            (focus)="onPriceFocus($event, i)"
+            (input)="onPriceInput($event, item, i)"
+            (blur)="onPriceBlur($event, item, i)"
+          />
+        </div>
+
+        <input type="text" class="cell-input" [(ngModel)]="item.brkg" name="brkg{{ i }}" />
+
+        <button type="button" class="btn-remove" (click)="removeItem(i)" title="Remove item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+            <path d="M10 11v6"></path>
+            <path d="M14 11v6"></path>
+            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+          </svg>
+        </button>
+      </div>
+
+      <button type="button" class="btn-add" (click)="addItem()">+ Add Item</button>
+    </div>
+
+    <hr />
+
+    <!-- ========================= COMMENTS ========================= -->
+    <div class="form-row">
+      <label class="label-bold">Comments</label>
+      <textarea [(ngModel)]="model.comments" name="comments" rows="3"></textarea>
+    </div>
+
+    <!-- ========================= ACTIONS ========================= -->
+    <div class="actions">
+      <button type="button" class="btn-danger" (click)="cancel()">Cancel</button>
+      <button type="submit" class="btn-primary" [disabled]="generating">
+        <span *ngIf="generating" class="btn-spinner"></span>
+        {{ generating ? 'Generating...' : 'Generate' }}
+      </button>
+    </div>
+
+  </form>
+</div>

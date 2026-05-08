@@ -1,0 +1,54 @@
+<div class="user-profile" (click)="toggleProfileUserDropdown($event)">
+  <div class="avatar-container">
+    <img *ngIf="user?.avatarUrl; else initials" [src]="avatarImageUrl" alt="User profile image" class="profile-img"
+      (error)="onImageError($event)" />
+    <ng-template #initials>
+      <div class="profile-initials">
+        {{ user.firstName[0] || '?' }}{{ user.lastName[0] || '?' }}
+      </div>
+    </ng-template>
+  </div>
+</div>
+
+<ul class="profile-inner dropdown-menu" [class.show]="isProfileUserDropdownVisible" #dropdownMenu>
+  <!-- Profile Header Section -->
+  <li class="dropdown-item profile-header" (click)="redirectToUserProfile()">
+    <div class="profile-inner-header">
+      <div class="logo">
+        <div class="avatar-container">
+          <img [src]="avatarImageUrl" alt="User Avatar" class="dropdown-avatar" (error)="onImageError($event)" />
+          <div class="edit-icon" (click)="triggerFileInput($event)">
+            <i class="fa-solid fa-pen"></i>
+          </div>
+        </div>
+      </div>
+      <div class="user-info">
+        <h2>{{ user.firstName || 'Unknown' }} {{ user.lastName || 'User' }}</h2>
+        <ul class="role-list" *ngIf="!isRolesLoading">
+          <li *ngFor="let role of user.roles || []">{{ role }}</li>
+        </ul>
+      </div>
+    </div>
+  </li>
+
+  <!-- Notifications -->
+  <li class="dropdown-item" (click)="toggleNotifications()">
+    <span>Notifications</span>
+    <i [ngClass]="user.enableNotifications ? 'fa-toggle-on' : 'fa-toggle-off'" class="fa" aria-hidden="true"></i>
+  </li>
+
+  <!-- Admin Console (Conditional) -->
+  <li *ngIf="hasAdminRole()" class="dropdown-item" (click)="navigateToAdminConsole()">
+    <span>Admin Console</span>
+    <i class="fa-solid fa-gear"></i>
+  </li>
+
+  <!-- Sign Out -->
+  <li class="dropdown-item" (click)="logout()">
+    <span>Sign Out</span>
+    <i class="fa-solid fa-right-from-bracket"></i>
+  </li>
+</ul>
+
+<!-- File Upload (hidden) -->
+<input type="file" #fileInput (change)="onAvatarUpload($event)" style="display: none" />

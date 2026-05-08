@@ -1,0 +1,35 @@
+.file-attachment {
+    display: inline-block;
+    margin: 5px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    max-width: 150px;
+    text-align: center;
+}
+
+.file-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.file-name {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    word-wrap: break-word;
+}
+
+.file-actions {
+    display: flex;
+    justify-content: space-around;
+}
+
+.file-actions button {
+    margin: 2px;
+    padding: 5px 10px;
+    font-size: 12px;
+    cursor: pointer;
+}

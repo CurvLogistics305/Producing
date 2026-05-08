@@ -1,0 +1,22 @@
+<div
+  *ngFor="let product of formArray.controls; let i = index"
+  [formGroupName]="i"
+>
+  <div>
+    <label for="productName-{{ i }}">Product Name</label>
+    <input id="productName-{{ i }}" formControlName="name" />
+  </div>
+  <div>
+    <label for="productQuantity-{{ i }}">Quantity</label>
+    <input
+      id="productQuantity-{{ i }}"
+      formControlName="quantity"
+      type="number"
+    />
+  </div>
+  <div>
+    <label for="productPrice-{{ i }}">Price</label>
+    <input id="productPrice-{{ i }}" formControlName="price" type="number" />
+  </div>
+  <button type="button" (click)="removeProduct(i)">Remove</button>
+</div>

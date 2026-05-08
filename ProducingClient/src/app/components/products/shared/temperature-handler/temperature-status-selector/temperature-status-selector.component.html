@@ -1,0 +1,26 @@
+<div class="temperature-status-selector">
+    <!-- Dropdown -->
+    <div class="form-group">
+        <label>Temperature Status</label>
+        <select [(ngModel)]="selectedStatusId" (change)="onSelect()" class="form-control">
+            <option *ngFor="let status of temperatureStatuses" [ngValue]="status.temperatureStatusId">
+                {{ status.status }}
+            </option>
+        </select>
+    </div>
+
+    <!-- Toggle link -->
+    <div class="create-link">
+        Don't see the Status you're looking for?
+        <a href="#" (click)="$event.preventDefault(); creatingNewStatus = !creatingNewStatus">
+            {{ creatingNewStatus ? 'Cancel' : 'Create it' }}
+        </a>
+    </div>
+
+    <!-- Inline Creator -->
+    <div *ngIf="creatingNewStatus" class="inline-creator">
+        <input type="text" [(ngModel)]="newStatus.status" placeholder="New Status Name" class="form-control mb-2" />
+        <button type="button" type="button" class="btn btn-primary btn-sm" (click)="saveNewStatus()">Save
+            Status</button>
+    </div>
+</div>

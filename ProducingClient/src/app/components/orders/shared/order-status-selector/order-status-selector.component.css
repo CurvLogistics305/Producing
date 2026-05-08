@@ -1,0 +1,14 @@
+.order-status-selector {
+    display: flex;
+    flex-direction: column;
+}
+
+.new-status-form input {
+    width: 100%;
+}
+
+label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 4px;
+}

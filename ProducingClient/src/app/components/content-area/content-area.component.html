@@ -1,0 +1,114 @@
+<div class="content-area">
+  <!-- <app-order-statistics class="card card-1"></app-order-statistics>
+  <app-vehicles-overview class="card card-2"></app-vehicles-overview> -->
+  <div class="card">
+    <app-weather-widget></app-weather-widget>
+  </div>
+  <div class="card">
+    <div class="flex justify-between w-full border-b p-2">
+      <!-- <h2 class="text-sm">Shipments</h2>
+      <h5 class="text-sm">Jan 20 - Jan 30</h5> -->
+      <h2 class="text-sm">PLACEHOLDER</h2>
+      <h5 class="text-sm">PLACEHOLDER</h5>
+    </div>
+    <div class="overflow-y-scroll scrollbar-hide">
+      <!-- <app-shipments-widget></app-shipments-widget>
+      <app-shipments-widget></app-shipments-widget>
+      <app-shipments-widget></app-shipments-widget>
+      <app-shipments-widget></app-shipments-widget>
+      <app-shipments-widget></app-shipments-widget> -->
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="overflow-y-scroll scrollbar-hide">
+      <app-latest-orders></app-latest-orders>
+    </div>
+  </div>
+
+  <!-- NOTE: WORK ON WIDGET WEATHER -->
+  <div class="card"></div>
+  <div class="card"></div>
+  <div class="card"></div>
+  <div class="card"></div>
+  <div class="card"></div>
+  <div class="card"></div>
+
+  <!-- DOCUMENTS OLD  -->
+
+  <!-- Show loading indicator while loading -->
+  <!-- <div *ngIf="isLoading" class="loading">Loading documents...</div> -->
+
+  <!-- Form is always displayed -->
+  <!-- <div class="document-section">
+    <form (ngSubmit)="onSubmit()" class="styled-form">
+      <label for="title">Title:</label>
+      <input
+        type="text"
+        id="title"
+        [(ngModel)]="documentTitle"
+        name="title"
+        required
+      />
+
+      <label for="docType">Doc Type:</label>
+      <input
+        type="text"
+        id="docType"
+        [(ngModel)]="docType.type"
+        name="docType"
+        required
+      />
+
+      <label for="description">Description:</label>
+      <input
+        type="text"
+        id="description"
+        [(ngModel)]="docType.description"
+        name="description"
+        required
+      />
+
+      <label for="file">Upload File:</label>
+      <input type="file" id="file" (change)="onFileSelected($event)" multiple />
+
+      <button type="submit">Create Document</button>
+    </form>
+  </div> -->
+
+  <!-- Show this message if no documents are found -->
+  <!-- <div *ngIf="!isLoading && documents.length === 0" class="no-documents">
+    No documents found.
+  </div> -->
+
+  <!-- Display table only if documents are available -->
+  <!-- <div *ngIf="!isLoading && documents.length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th>Document Title</th>
+          <th>Files</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let doc of documents">
+          <td>{{ doc.title }}</td>
+          <td>
+            <div *ngFor="let file of doc.files" class="file-item">
+              <span class="file-icon">📄</span>
+              {{ file.fileName }}
+              <button class="icon-button" (click)="openViewer(file)">
+                <i class="fa-solid fa-eye" title="View"></i>
+                <span class="sr-only">View</span>
+              </button>
+              <button class="icon-button" (click)="confirmDeletion(file)">
+                <i class="fa-solid fa-trash" title="Remove"></i>
+                <span class="sr-only">Remove</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div> -->
+</div>

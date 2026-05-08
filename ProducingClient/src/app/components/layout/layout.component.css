@@ -1,0 +1,5 @@
+.main-content {
+  background-color: #fafafa;
+  padding: 100px 16px 50px 70px;
+  flex-grow: 1;
+}

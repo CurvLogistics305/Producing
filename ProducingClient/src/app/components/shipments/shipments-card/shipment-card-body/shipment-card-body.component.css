@@ -1,0 +1,260 @@
+.route {
+  padding: 0 16px;
+  text-align: center;
+  font-size: 13px;
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.origin {
+  font-size: 14px;
+}
+.destination {
+  font-size: 14px;
+}
+.arrow {
+  margin: 0 10px;
+  font-size: 18px;
+}
+.arrow img {
+  width: 18px;
+  height: 15px;
+}
+
+.details {
+  padding: 8px 15px;
+  display: flex;
+  column-gap: 30px;
+  row-gap: 10px;
+  font-size: 13px;
+  color: #333;
+
+  align-items: center;
+  text-align: center;
+  justify-content: space-around;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+}
+
+.detail-title {
+  color: #666;
+  overflow: hidden;
+  white-space: nowrap;
+  color: #6a7081;
+  font-size: 11px;
+  display: flex;
+  font-weight: 500;
+  text-align: center;
+  gap: 5px;
+  position: relative;
+}
+
+.detail-title span {
+  font-size: 10px;
+  font-weight: 400;
+  align-items: center;
+  text-align: center;
+}
+
+.detail-info {
+  color: #333;
+  font-size: 14px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.detail-title,
+.detail-info span {
+  font-size: 10px;
+  font-weight: 400;
+  text-align: center;
+}
+
+/* //status css */
+
+.status-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  padding: 35px 40px;
+  border: 1px solid #ececec;
+  border-bottom: none;
+  width: max-content;
+}
+
+.status-text {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+}
+
+.main-status {
+  color: #007bff;
+  font-size: 15px;
+  text-align: left;
+}
+.current-location {
+  font-size: 11px;
+  padding-left: 18px;
+}
+
+.info {
+  border: 1px solid #ececec;
+  display: flex;
+  padding-right: 10px;
+  padding: 5px 5px;
+  height: 100%;
+  font-size: 14px;
+  gap: 15px;
+  width: 100%;
+  justify-content: space-around;
+}
+
+.stops,
+.completion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+.info span {
+  font-size: 11px;
+}
+
+.phone-icon {
+  margin-right: 5px;
+}
+
+/* stops icon */
+
+.card-face {
+  padding: 20px 20px 15px;
+}
+.card__part__inner {
+  overflow: hidden;
+  position: relative;
+
+  border-radius: inherit;
+}
+
+.card__face__price {
+  margin-top: -3px;
+  font-weight: normal;
+  font-size: 22px;
+  color: #555a5f;
+  transition: color 0.3s;
+}
+
+/* .card__face__divider {
+      position: absolute;
+      left: 130px;
+      top: 10px;
+      width: 1px;
+      height: calc(100% - 150px);
+      background: #ececec;
+  } */
+
+.card__face__path {
+  position: absolute;
+  left: 200px;
+  top: 45px;
+  width: 2px;
+  height: 15px;
+  background: repeating-linear-gradient(
+    #ba68c8,
+    #ba68c8 3px,
+    transparent 3px,
+    transparent 6px
+  );
+  border-color: #ff6b6b;
+}
+.card__face__path:before {
+  top: -11px;
+}
+.card__face__path:before,
+.card__face__path:after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid;
+  border-color: inherit;
+}
+.card__face__path:after {
+  bottom: -9px;
+}
+
+.card__face__from-to {
+  position: absolute;
+  left: 220px;
+  top: 30px;
+  width: 200px;
+  color: #555a5f;
+  font-size: 13px;
+}
+.card__face__from-to:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 40%;
+  width: 100px;
+  height: 1px;
+  background: #ececec;
+}
+.card__face__from-to p {
+  margin-bottom: 7px;
+  font-size: 12px;
+}
+.card__face__from-to p:second-child {
+  margin-bottom: 5px;
+}
+
+.card__face__deliv-date {
+  position: absolute;
+  left: 20px;
+  top: 105px;
+  color: #9a9e9e;
+  text-transform: uppercase;
+  font-size: 12px;
+  transition: color 0.3s;
+}
+.card__face__deliv-date p {
+  color: #606568;
+  transition: color 0.3s;
+}
+.card__face__stats--req {
+  left: 100px;
+}
+.card__face__stats {
+  position: absolute;
+  top: 105px;
+  color: #b5b5b5;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+.card__face__stats p {
+  font-size: 15px;
+  color: #adadad;
+  font-weight: bold;
+}
+.card__face__stats--pledge {
+  left: 190px;
+}
+.card__face__stats--weight {
+  left: 270px;
+}

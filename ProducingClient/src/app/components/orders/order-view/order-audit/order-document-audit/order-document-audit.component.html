@@ -1,0 +1,34 @@
+<div class="audit-card">
+  <div class="audit-header">
+    <h3>Document Activity</h3>
+  </div>
+
+  <div *ngIf="loading" class="audit-empty">Loading...</div>
+
+  <div *ngIf="!loading && logs.length === 0" class="audit-empty">
+    No document activity recorded yet.
+  </div>
+
+  <div class="audit-list" *ngIf="!loading && logs.length > 0">
+    <div class="audit-row" *ngFor="let log of logs">
+
+      <span class="audit-badge"
+        [class.action-generated]="log.eventType === 'DocumentGenerated'"
+        [class.action-emailed]="log.eventType === 'DocumentEmailed'">
+        {{ log.eventType === 'DocumentGenerated' ? 'Generated' : 'Emailed' }}
+      </span>
+
+      <span class="audit-sentence">
+        <strong>{{ log.user?.firstName }} {{ log.user?.lastName }}</strong>
+        {{ log.eventType === 'DocumentGenerated' ? 'generated' : 'sent' }}
+        <em>{{ log.entityLabel }}</em>
+        <ng-container *ngIf="log.eventType === 'DocumentEmailed' && log.description">
+          to <span class="audit-recipients">{{ log.description }}</span>
+        </ng-container>
+      </span>
+
+      <span class="audit-date">{{ log.createdAt | date: 'MM/dd/yyyy HH:mm' }}</span>
+
+    </div>
+  </div>
+</div>

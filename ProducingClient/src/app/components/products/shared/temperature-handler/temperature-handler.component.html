@@ -1,0 +1,69 @@
+<div class="temperature-handler">
+    <!-- Select Existing Temperature -->
+    <div class="form-group">
+        <label for="temperatureSelect">Select Temperature</label>
+        <select id="temperatureSelect" class="form-control" [(ngModel)]="selectedTemperatureId"
+            (change)="onTemperatureSelect()">
+            <option [value]="null">-- Select an Existing Temperature --</option>
+            <option *ngFor="let temp of temperatures" [value]="temp.temperatureId">
+                {{ temp.temperatureName }} ({{ temp.temp }} {{ temp.unit }})
+            </option>
+        </select>
+    </div>
+
+    <!-- Toggle Create New -->
+    <div class="create-link">
+        Don't see the Temperature you’re looking for?
+        <a href="#" (click)="toggleCreateForm($event)">
+            {{ showCreateForm ? 'Cancel' : 'Create New Temperature' }}
+        </a>
+    </div>
+
+    <!-- Create New Temperature (Hidden by default) -->
+    <div *ngIf="showCreateForm">
+        <hr />
+        <h4>Create New Temperature</h4>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="temperatureName">Name</label>
+                <input type="text" id="temperatureName" class="form-control"
+                    [(ngModel)]="newTemperature.temperatureName">
+            </div>
+
+            <div class="form-group">
+                <label for="tempValue">Temperature</label>
+                <input type="number" id="tempValue" class="form-control" [(ngModel)]="newTemperature.temp">
+            </div>
+
+            <div class="form-group">
+                <label for="unit">Unit</label>
+                <select id="unit" class="form-control" [(ngModel)]="newTemperature.unit">
+                    <option value="°C">Celsius (°C)</option>
+                    <option value="°F">Fahrenheit (°F)</option>
+                    <option value="K">Kelvin (K)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="minTemp">Min Temperature</label>
+                <input type="number" id="minTemp" class="form-control" [(ngModel)]="newTemperature.min">
+            </div>
+
+            <div class="form-group">
+                <label for="maxTemp">Max Temperature</label>
+                <input type="number" id="maxTemp" class="form-control" [(ngModel)]="newTemperature.max">
+            </div>
+
+            <div class="form-group">
+                <app-temperature-status-selector (temperatureStatusSelected)="setTemperatureStatusId($event)">
+                </app-temperature-status-selector>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button type="button" class="btn btn-primary" (click)="saveTemperature()">Save</button>
+            <button type="button" class="btn btn-secondary" (click)="resetForm()">❌ Cancel</button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,38 @@
+<div class="equipment-selector-container">
+    <label>Select Equipment</label>
+    <app-equipment-dropdown [value]="value" (valueChange)="valueChange.emit($event)" [disabled]="creating">
+    </app-equipment-dropdown>
+
+    <div class="toggle-btn-container" *ngIf="!creating">
+        <button type="button" class="btn btn-outline-primary" (click)="startCreate()">
+            ➕ Create New Equipment
+        </button>
+    </div>
+
+    <div *ngIf="creating" class="create-form">
+        <div class="form-row">
+            <div class="form-group w-50">
+                <label>Type</label>
+                <input [(ngModel)]="newEquipment.equipmentType" />
+            </div>
+
+            <div class="form-group w-50">
+                <label>Quantity</label>
+                <input type="number" [(ngModel)]="newEquipment.qty" />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Size</label>
+            <input [(ngModel)]="newEquipment.size" />
+        </div>
+
+        <app-equipment-attribute-selector (attributeSelected)="handleAttributeSelected($event)">
+        </app-equipment-attribute-selector>
+
+        <div class="action-row">
+            <button type="button" (click)="submit()">✅ Create Equipment</button>
+            <button type="button" (click)="cancel()">❌ Cancel</button>
+        </div>
+    </div>
+</div>

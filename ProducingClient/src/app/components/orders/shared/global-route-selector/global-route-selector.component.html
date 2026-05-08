@@ -1,0 +1,11 @@
+<div class="route-selector">
+    <h3>Select Global Route</h3>
+
+    <ul>
+        <li *ngFor="let route of routes">
+            <button (click)="selectRoute(route.globalRouteId)">
+                {{ route.name }} - {{ route.state }}
+            </button>
+        </li>
+    </ul>
+</div>

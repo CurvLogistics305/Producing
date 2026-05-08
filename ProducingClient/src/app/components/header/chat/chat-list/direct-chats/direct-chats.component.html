@@ -1,0 +1,23 @@
+<div class="section-header" (click)="toggleDirectChats()">
+  <span class="section-label">Direct</span>
+  <svg class="chevron" [ngClass]="{ collapsed: !showDirectChats }" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="14px" fill="currentColor">
+    <path d="M7 10l5 5 5-5z"/>
+  </svg>
+</div>
+
+<div class="user-list" *ngIf="showDirectChats">
+  <div
+    class="user-item"
+    [ngClass]="{ active: getDirectRoomId(user) === selectedChatRoomId && selectedChatRoomId !== undefined }"
+    *ngFor="let user of otherUsers"
+    (click)="selectUser(user)"
+  >
+    <div class="avatar-wrap">
+      <img *ngIf="getAvatar(user)" [src]="getAvatar(user)" [alt]="user.firstName" class="avatar" />
+      <div *ngIf="!getAvatar(user)" class="avatar-initials">{{ getInitials(user) }}</div>
+    </div>
+    <div class="user-info">
+      <span class="user-name">{{ user.firstName }} {{ user.lastName }}</span>
+    </div>
+  </div>
+</div>

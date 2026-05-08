@@ -1,0 +1,36 @@
+<div class="w-full max-w-md p-6 bg-white rounded-2xl shadow-xl">
+
+  <!-- Icon + Title -->
+  <div class="flex flex-col items-center text-center gap-3 mb-5">
+    <div class="flex items-center justify-center w-14 h-14 rounded-full bg-red-100">
+      <i class="fas fa-trash text-red-500 text-2xl"></i>
+    </div>
+    <h2 class="text-lg font-semibold text-gray-900">
+      Delete {{ data.entityType }}
+    </h2>
+    <p class="text-sm text-gray-500 leading-relaxed" *ngIf="!data.message">
+      Are you sure you want to delete
+      <span class="font-medium text-gray-800">{{ data.entityName }}</span>?
+      <br />
+      This action <span class="font-semibold text-red-500">cannot be undone</span>.
+    </p>
+    <p class="text-sm text-gray-500 leading-relaxed" *ngIf="data.message" [innerHTML]="data.message"></p>
+  </div>
+
+  <!-- Actions -->
+  <div class="flex gap-3 justify-end">
+    <button
+      (click)="cancel()"
+      class="px-4 py-2 text-sm font-medium text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200 transition"
+    >
+      Cancel
+    </button>
+    <button
+      (click)="confirm()"
+      class="px-4 py-2 text-sm font-medium text-white bg-red-500 rounded-lg hover:bg-red-600 transition"
+    >
+      {{ data.actionLabel ?? 'Yes, delete it' }}
+    </button>
+  </div>
+
+</div>

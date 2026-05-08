@@ -1,0 +1,52 @@
+<!-- Bell icon and red dot -->
+<button (click)="toggleDropdown()" class="relative focus:outline-none">
+  <i class="fa-solid fa-bell text-xl text-gray-700"></i>
+  <span
+    *ngIf="hasUnread"
+    class="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-600 ring-2 ring-white"
+  ></span>
+</button>
+
+<!-- Dropdown -->
+<div
+  *ngIf="dropdownOpen"
+  class="absolute right-[20px] mt-4 w-96 max-w-md rounded-lg shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-50"
+>
+  <div class="flex items-center justify-between px-4 py-2 border-b">
+    <span class="font-medium text-gray-800">Notifications</span>
+    <button
+      (click)="markAllAsRead()"
+      class="text-sm text-blue-600 hover:underline"
+    >
+      Mark all as read
+    </button>
+  </div>
+
+  <div
+    *ngIf="notifications.length > 0; else noNotifications"
+    class="max-h-80 overflow-y-auto"
+  >
+    <div
+      *ngFor="let n of notifications"
+      class="px-4 py-3 hover:bg-gray-50 border-b relative"
+      [class.bg-blue-50]="!n.read"
+    >
+      <div class="flex justify-between items-center">
+        <span class="text-sm font-medium text-gray-700">{{ n.category }}</span>
+        <span class="text-xs text-gray-400">{{ n.timestamp }}</span>
+      </div>
+      <p class="text-sm text-gray-600 mt-1 pr-6">{{ n.message }}</p>
+      <button
+        (click)="dismissNotification(n.id)"
+        class="absolute top-2 right-2 text-gray-400 hover:text-red-500"
+        aria-label="Dismiss notification"
+      >
+        <i class="fas fa-times text-xs"></i>
+      </button>
+    </div>
+  </div>
+
+  <ng-template #noNotifications>
+    <div class="p-4 text-sm text-gray-500">No notifications yet.</div>
+  </ng-template>
+</div>

@@ -1,0 +1,188 @@
+<!-- Filters UI -->
+<div class="filter-bar flex flex-wrap gap-5 items-center mt-4 bg-gray-50 p-4">
+  <div *ngFor="let filter of filters" class="filter-item">
+    <!-- Label for non-boolean filters -->
+    <label
+      *ngIf="filter.type !== 'boolean'"
+      class="block text-xs font-medium text-gray-900"
+    >
+      {{ filter.label }}
+    </label>
+
+    <!-- Text Filter -->
+    <input
+      *ngIf="filter.type === 'text'"
+      type="text"
+      [(ngModel)]="filterValues[filter.key]"
+      (ngModelChange)="onFilterChange()"
+      class="form__field w-48"
+    />
+
+    <!-- Dropdown Filter (plain select) -->
+    <select
+      *ngIf="filter.type === 'dropdown' && !filter.searchable"
+      [(ngModel)]="filterValues[filter.key]"
+      (ngModelChange)="onFilterChange()"
+      class="custom-select"
+    >
+      <option [ngValue]="null">-- Select --</option>
+      <option *ngFor="let option of filter.options" [ngValue]="option.value">
+        {{ option.label }}
+      </option>
+    </select>
+
+    <!-- Searchable Dropdown Filter (combobox) -->
+    <div *ngIf="filter.type === 'dropdown' && filter.searchable" class="relative w-56">
+      <div class="relative">
+        <input
+          type="text"
+          [placeholder]="filterValues[filter.key] != null ? '' : 'Search ' + filter.label + '...'"
+          [(ngModel)]="searchTerms[filter.key]"
+          (focus)="onSearchableInputFocus(filter.key)"
+          (blur)="onSearchableInputBlur(filter.key)"
+          autocomplete="off"
+          class="form__field w-full pr-7"
+        />
+        <button
+          *ngIf="filterValues[filter.key] != null"
+          type="button"
+          (mousedown)="clearSearchableOption(filter.key, $event)"
+          class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs leading-none"
+          title="Clear"
+        >✕</button>
+      </div>
+      <div
+        *ngIf="openDropdowns[filter.key]"
+        class="absolute top-full left-0 z-50 bg-white border border-gray-200 rounded shadow-lg mt-1 max-h-60 overflow-y-auto w-full min-w-max"
+      >
+        <div
+          *ngFor="let option of getFilteredOptions(filter)"
+          (mousedown)="selectSearchableOption(filter.key, option)"
+          class="px-3 py-2 text-sm hover:bg-blue-50 cursor-pointer"
+        >{{ option.label }}</div>
+        <div
+          *ngIf="getFilteredOptions(filter).length === 0"
+          class="px-3 py-2 text-sm text-gray-400 italic"
+        >No results</div>
+      </div>
+    </div>
+
+    <!-- Number Filter -->
+    <input
+      *ngIf="filter.type === 'number'"
+      type="number"
+      [(ngModel)]="filterValues[filter.key]"
+      (ngModelChange)="onFilterChange()"
+      class="border rounded-md px-2 py-1 text-sm w-48"
+    />
+
+    <!-- Boolean Filter -->
+    <mat-checkbox
+      *ngIf="filter.type === 'boolean'"
+      [(ngModel)]="filterValues[filter.key]"
+      (change)="onFilterChange()"
+    >
+      {{ filter.label }}
+    </mat-checkbox>
+
+    <!-- Date Range Filter -->
+    <div *ngIf="filter.type === 'date-range'" class="flex gap-2 items-center">
+      <input
+        type="date"
+        (change)="onDateInputChange($event, filter.key, 'from')"
+        class="border rounded-md px-2 py-1 text-sm"
+      />
+      <span class="text-gray-400 text-sm">to</span>
+      <input
+        type="date"
+        (change)="onDateInputChange($event, filter.key, 'to')"
+        class="border rounded-md px-2 py-1 text-sm"
+      />
+    </div>
+  </div>
+</div>
+
+<!-- Active Filter Chips -->
+<div class="flex flex-wrap gap-2 mt-2" *ngIf="activeFilterEntries.length">
+  <app-filter-chip
+    *ngFor="let chip of activeFilterEntries"
+    [key]="chip.key"
+    [label]="chip.label"
+    [value]="chip.value"
+    (removed)="onFilterRemove($event)"
+  />
+</div>
+
+<!-- 
+<div class="filter-bar flex flex-wrap gap-4 items-center">
+  <div *ngFor="let filter of filters" class="filter-item">
+    <label class="block text-xs font-medium text-gray-600">{{
+      filter.label
+    }}</label>
+
+    <input
+      *ngIf="filter.type === 'text'"
+      type="text"
+      [(ngModel)]="filterValues[filter.key]"
+      (ngModelChange)="onFilterChange()"
+      class="border rounded-md px-2 py-1 text-sm w-48"
+    />
+
+    <select
+      *ngIf="filter.type === 'dropdown'"
+      [(ngModel)]="filterValues[filter.key]"
+      (ngModelChange)="onFilterChange()"
+      class="border rounded-md px-2 py-1 text-sm w-48"
+    >
+      <option [ngValue]="null">-- Select --</option>
+      <option *ngFor="let option of filter.options" [ngValue]="option.value">
+        {{ option.label }}
+      </option>
+    </select>
+
+    <ng-container *ngIf="filter.type === 'number'">
+      <input
+        type="text"
+        inputmode="numeric"
+        pattern="[0-9]*"
+        class="border rounded px-2 py-1 w-full"
+        [ngModel]="filterValues[filter.key] ?? ''"
+        (ngModelChange)="onNumberChange(filter.key, $event)"
+        placeholder="Enter {{ filter.label }}"
+      />
+    </ng-container>
+
+    <div *ngIf="filter.type === 'boolean'" class="filter-item">
+      <mat-checkbox
+        [(ngModel)]="filterValues[filter.key]"
+        (change)="onFilterChange()"
+      >
+        {{ filter.label }}
+      </mat-checkbox>
+    </div>
+
+    <div *ngIf="filter.type === 'date-range'" class="flex gap-2 items-center">
+      <input
+        type="date"
+        (change)="onDateInputChange($event, filter.key, 'from')"
+        class="border rounded-md px-2 py-1 text-sm"
+      />
+      <span class="text-gray-400 text-sm">to</span>
+      <input
+        type="date"
+        (change)="onDateInputChange($event, filter.key, 'to')"
+        class="border rounded-md px-2 py-1 text-sm"
+      />
+    </div>
+  </div>
+</div>
+
+<div class="flex flex-wrap gap-2 mt-2" *ngIf="activeFilterEntries.length">
+  <app-filter-chip
+    *ngFor="let chip of activeFilterEntries"
+    [key]="chip.key"
+    [label]="chip.label"
+    [value]="chip.value"
+    (removed)="onFilterRemove($event)"
+  />
+</div> -->

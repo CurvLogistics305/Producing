@@ -1,0 +1,8 @@
+﻿namespace ProducingAPI.Core.Domain.DTOs.Entities.Tasks.TaskFollower
+{
+    public class GetTaskFollowerDto
+    {
+        public int TaskId { get; set; }
+        public string UserId { get; set; }
+    }
+}

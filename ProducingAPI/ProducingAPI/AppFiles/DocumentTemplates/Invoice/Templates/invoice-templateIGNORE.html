@@ -1,0 +1,238 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Invoice</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            color: #000;
+            margin: 30px;
+        }
+
+        h1, h2, h3, h4 {
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid #1b3b80;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+        }
+
+        .company-info {
+            width: 60%;
+        }
+
+            .company-info h2 {
+                color: #1b3b80;
+                font-size: 20px;
+            }
+
+            .company-info p {
+                margin: 2px 0;
+            }
+
+        .invoice-meta {
+            width: 40%;
+            border: 1px solid #1b3b80;
+            font-size: 11px;
+        }
+
+            .invoice-meta table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+
+            .invoice-meta th {
+                background-color: #1b3b80;
+                color: white;
+                text-align: left;
+                padding: 3px 5px;
+            }
+
+            .invoice-meta td {
+                padding: 3px 5px;
+                border-bottom: 1px solid #1b3b80;
+            }
+
+        .section {
+            margin-top: 10px;
+        }
+
+        .section-header {
+            background-color: #1b3b80;
+            color: white;
+            padding: 4px;
+            font-weight: bold;
+        }
+
+        .bill-ship {
+            display: flex;
+            justify-content: space-between;
+            border: 1px solid #1b3b80;
+            margin-bottom: 10px;
+        }
+
+            .bill-ship div {
+                width: 49%;
+                padding: 5px;
+                font-size: 12px;
+            }
+
+        .bill-ship-header {
+            background-color: #1b3b80;
+            color: white;
+            font-weight: bold;
+            padding: 4px;
+            margin-bottom: 4px;
+        }
+
+        .comments {
+            border: 1px solid #1b3b80;
+            min-height: 40px;
+            padding: 5px;
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+
+        table.items {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+            table.items th {
+                background-color: #1b3b80;
+                color: white;
+                border: 1px solid #1b3b80;
+                padding: 4px;
+                font-size: 11px;
+            }
+
+            table.items td {
+                border: 1px solid #1b3b80;
+                padding: 4px;
+                font-size: 11px;
+            }
+
+        .right {
+            text-align: right;
+        }
+
+        .footer {
+            font-size: 10px;
+            margin-top: 20px;
+            border: 1px solid #1b3b80;
+            padding: 8px;
+        }
+
+        .total {
+            text-align: right;
+            font-weight: bold;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .highlight {
+            background-color: #1b3b80;
+            color: white;
+            padding: 4px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="company-info">
+            <h2>Producing Inc.</h2>
+            <p>10720 Caribbean Blvd. #400</p>
+            <p>Cutler Bay, FL 33189</p>
+            <p>(305) 401-6360 Fax (305) 242-2648</p>
+        </div>
+
+        <div class="invoice-meta">
+            <table>
+                <tr><th>Ship Date</th><td>{{ShipDate}}</td></tr>
+                <tr><th>Invoice No.</th><td>{{InvoiceNumber}}</td></tr>
+                <tr><th>Arrival Date</th><td>{{ArrivalDate}}</td></tr>
+                <tr><th>File No.</th><td>{{FileNumber}}</td></tr>
+                <tr><th>Terms</th><td>{{Terms}}</td></tr>
+                <tr><th>PO No.</th><td>{{PONumber}}</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="bill-ship">
+        <div>
+            <div class="bill-ship-header">Bill To</div>
+            <div>{{BillToName}}<br />{{BillToAddress}}</div>
+        </div>
+        <div>
+            <div class="bill-ship-header">Ship To</div>
+            <div>{{ShipToName}}<br />{{ShipToAddress}}</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-header">Comments</div>
+        <div class="comments">{{Comments}}</div>
+    </div>
+
+    <div class="section">
+        <table class="items">
+            <thead>
+                <tr>
+                    <th>Reff#</th>
+                    <th>Qty</th>
+                    <th>Description</th>
+                    <th>ST/Cnty</th>
+                    <th>Label</th>
+                    <th>Contract</th>
+                    <th>Price</th>
+                    <th>Extension</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in Items %}
+                <tr>
+                    <td>{{item.RefNumber}}</td>
+                    <td>{{item.Quantity}}</td>
+                    <td>{{item.Description}}</td>
+                    <td>{{item.STCountry}}</td>
+                    <td>{{item.Label}}</td>
+                    <td>{{item.Contract}}</td>
+                    <td class="right">{{item.UnitPrice}}</td>
+                    <td class="right">{{item.Extension}}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="total">
+        Total Due: €{{TotalDue}}
+    </div>
+
+    <div class="footer">
+        <p>
+            PLEASE PAY FROM THIS DOCUMENT. THIS IS YOUR INVOICE.
+        </p>
+        <p>
+            The perishable agricultural commodities listed on this invoice are sold subject to the statutory trust authorized by section 5(c) of the Perishable Agricultural Commodities Act, 1930 (7 U.S.C. 499e(c)).
+            The seller retains a trust claim over these commodities until payment is received. Any claims for shortages or damage must be reported in writing within eight (8) hours of receipt.
+        </p>
+        <p>
+            PLEASE REMIT PAYMENT TO: ALLO<br />
+            <strong>Producing Inc.</strong><br />
+            10720 Caribbean Blvd. #400<br />
+            Cutler Bay, FL 33189
+        </p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.filters span {
+  margin-right: 10px;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.filter-text {
+  border: 1px solid #f2f2f2;
+  padding: 2px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #007bff;
+}
+
+.clear-link {
+  margin-left: auto;
+  text-decoration: none;
+  color: blue;
+  margin-right: 10px;
+  margin-bottom: 5px;
+}
+
+.result-count {
+  font-size: 12px;
+}

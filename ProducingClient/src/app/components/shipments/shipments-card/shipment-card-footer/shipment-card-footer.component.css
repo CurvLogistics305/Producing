@@ -1,0 +1,36 @@
+/* footer notes update */
+
+.update-notes {
+    display: flex;
+    align-items: center;
+    padding: 5px 10px;
+    gap: 5px;
+    
+    justify-content: space-between;
+  }
+  
+  .avatar-container {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    
+  }
+  .avatar-container .avatar-image {
+    height: 100%;
+    transition: opacity 0.2s ease-in;
+    background-position: center;
+    background-size: cover;
+    border-radius: 50%;
+  }
+  .notes-text {
+      font-size: 11px;
+    padding-top: 3px;
+  }
+  .last-modify {
+      font-size: 11px;
+      color: #aaaaaa;
+  }
+  

@@ -1,0 +1,38 @@
+<div class="modal-overlay" (click)="closeModal()"></div>
+
+<div class="modal-card">
+  <div class="modal-header">
+    <span class="modal-title">Add Members</span>
+    <button class="modal-close" (click)="closeModal()">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="18px" fill="currentColor">
+        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="modal-body">
+    <p class="section-label">Select people to add</p>
+
+    <div class="empty-state" *ngIf="users.length === 0">
+      <span>All available users are already in this group.</span>
+    </div>
+
+    <div class="user-list" *ngIf="users.length > 0">
+      <label *ngFor="let user of users" class="user-row">
+        <div class="user-avatar">
+          <img *ngIf="getAvatar(user)" [src]="getAvatar(user)" [alt]="user.firstName" class="avatar" />
+          <div *ngIf="!getAvatar(user)" class="avatar-initials">{{ getInitials(user) }}</div>
+        </div>
+        <span class="user-name">{{ user.firstName }} {{ user.lastName }}</span>
+        <input type="checkbox" [(ngModel)]="selectedUsers[user.userId]" class="user-check" />
+      </label>
+    </div>
+  </div>
+
+  <div class="modal-footer">
+    <button class="btn-cancel" (click)="closeModal()">Cancel</button>
+    <button class="btn-add" (click)="addToGroup()" [disabled]="selectedCount === 0">
+      Add{{ selectedCount > 0 ? ' (' + selectedCount + ')' : '' }}
+    </button>
+  </div>
+</div>

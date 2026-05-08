@@ -1,0 +1,27 @@
+.traceability-container {
+    margin-bottom: 1rem;
+}
+
+.add-link {
+    color: #007bff;
+    text-decoration: underline;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    display: inline-block;
+}
+
+.add-link:hover {
+    text-decoration: none;
+}
+
+.new-traceability-form {
+    margin-top: 10px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.form-control.input-small {
+    max-width: 220px;
+    margin-bottom: 5px;
+}

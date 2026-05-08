@@ -1,0 +1,51 @@
+<!-- TOP BAR -->
+<div class="flex justify-between items-center mb-4">
+  <h2 class="text-xl font-semibold">Accounting Dashboard</h2>
+
+  <button
+    (click)="refresh()"
+    class="px-3 py-1 bg-gray-200 hover:bg-gray-300 rounded text-sm"
+  >
+    Refresh
+  </button>
+</div>
+
+<!-- SUMMARY WIDGETS -->
+<div class="dashboard-grid" *ngIf="dashboard">
+  <app-accounting-summary-widget
+    title="Posted Orders"
+    [value]="dashboard.pendingOrders"
+    (click)="goToPostedOrders()"
+  >
+  </app-accounting-summary-widget>
+
+  <app-accounting-summary-widget
+    title="Receivables Due"
+    [value]="dashboard.receivablesDue"
+    [isMoney]="true"
+    variant="danger"
+    (click)="goToArAging()"
+  >
+  </app-accounting-summary-widget>
+
+  <app-accounting-summary-widget
+    title="Payables Due"
+    [value]="dashboard.payablesDue"
+    [isMoney]="true"
+    variant="warning"
+    (click)="goToApAging()"
+  >
+  </app-accounting-summary-widget>
+
+  <app-accounting-summary-widget
+    title="Paid Orders"
+    [value]="dashboard.paidOrdersCount"
+    (click)="goToPaidOrders()"
+  >
+  </app-accounting-summary-widget>
+</div>
+
+<!-- PANELS -->
+<div class="dashboard-panels">
+  <app-recent-posted-orders></app-recent-posted-orders>
+</div>

@@ -1,0 +1,56 @@
+<div class="weight-handler">
+  <!-- <label for="weightSelect">Select Weight</label> -->
+  <select id="weightSelect" class="form-control" [(ngModel)]="selectedWeightId" (change)="onWeightSelect()">
+    <option *ngFor="let weight of weights" [value]="weight.weightId">
+      {{ weight.weightType }} - {{ weight.amount }} {{ weight.unit }}
+    </option>
+  </select>
+
+  <button type="button" class="btn btn-link" (click)="openNewWeightForm()">
+    + Add New Weight
+  </button>
+
+  <div *ngIf="isCreatingNew" class="new-weight-form">
+    <h4>Enter Weight Details</h4>
+
+    <label>Weight Type</label>
+    <select class="form-control" [(ngModel)]="newWeight.weightType">
+      <option *ngFor="let type of weightTypes" [value]="type.value">
+        {{ type.label }}
+      </option>
+    </select>
+
+    <label>Net Weight</label>
+    <input type="number" class="form-control" [(ngModel)]="newWeight.net" min="0" />
+
+    <label>Gross Weight</label>
+    <input type="number" class="form-control" [(ngModel)]="newWeight.gross" min="0" />
+
+    <label>Unit</label>
+    <select class="form-control" [(ngModel)]="newWeight.unit">
+      <option *ngFor="let unit of weightUnits" [value]="unit.value">
+        {{ unit.label }}
+      </option>
+    </select>
+
+    <label>Amount</label>
+    <input type="number" class="form-control" [(ngModel)]="newWeight.amount" min="0.0001" />
+
+    <div *ngIf="validationErrors.length" class="weight-errors">
+      <div *ngFor="let error of validationErrors" class="weight-error">
+        {{ error }}
+      </div>
+    </div>
+
+    <div class="flex gap-3 mt-2">
+      <button type="button" class="btn btn-primary" (click)="createNewWeight()"
+        [disabled]="!newWeight.amount || newWeight.amount <= 0">
+        Save
+      </button>
+
+      <button type="button" class="btn btn-secondary" (click)="resetNewWeight(); isCreatingNew = false">
+        Cancel
+      </button>
+    </div>
+  </div>
+</div>

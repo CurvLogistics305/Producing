@@ -1,0 +1,61 @@
+<div class="search-container" (click)="$event.stopPropagation()">
+  <input
+    type="text"
+    placeholder="Search..."
+    [(ngModel)]="query"
+    (ngModelChange)="onInputChange($event)"
+    autocomplete="off"
+  />
+
+  <div class="dropdown" *ngIf="showDropdown || showHint">
+
+    <!-- Hint -->
+    <div *ngIf="showHint" class="status-msg">Type at least 2 characters to search...</div>
+
+    <!-- Loading -->
+    <div *ngIf="!showHint && loading" class="status-msg">Searching...</div>
+
+    <!-- Results -->
+    <ng-container *ngIf="!showHint && !loading && results">
+
+      <ng-container *ngIf="categories.length > 0; else noResults">
+        <div class="group" *ngFor="let cat of categories; let last = last" [class.last]="last">
+
+          <!-- Group header -->
+          <div class="group-header">
+            <span class="group-label">{{ cat.label }}</span>
+            <span class="group-count">{{ cat.items.length }}</span>
+          </div>
+
+          <!-- Items -->
+          <div
+            class="item"
+            *ngFor="let item of getVisible(cat.items, cat.key)"
+            (click)="onSelect(item)"
+          >
+            <div class="item-body">
+              <div class="label">{{ item.label }}</div>
+              <div class="sub" *ngIf="item.subLabel">{{ item.subLabel }}</div>
+            </div>
+            <span class="item-arrow">›</span>
+          </div>
+
+          <!-- Show more / less -->
+          <button
+            *ngIf="cat.items.length > 5"
+            class="show-more"
+            (click)="toggleCategory(cat.key)"
+          >
+            {{ isExpanded(cat.key) ? 'Show less' : '+' + hiddenCount(cat.items, cat.key) + ' more' }}
+          </button>
+
+        </div>
+      </ng-container>
+
+      <ng-template #noResults>
+        <div class="status-msg">No results found for "{{ query }}"</div>
+      </ng-template>
+
+    </ng-container>
+  </div>
+</div>

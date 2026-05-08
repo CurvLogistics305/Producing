@@ -1,0 +1,50 @@
+<div class="chat-body">
+  <div class="messages-list">
+
+    <ng-container *ngFor="let pm of processed">
+      <!-- Date separator -->
+      <div class="date-separator" *ngIf="pm.dateSeparator">
+        <span>{{ pm.dateSeparator }}</span>
+      </div>
+
+      <div class="msg-row" [ngClass]="{ self: pm.isSelf, received: !pm.isSelf }">
+        <!-- Avatar placeholder (keeps spacing for received messages) -->
+        <div class="avatar-slot" *ngIf="!pm.isSelf">
+          <img *ngIf="pm.showAvatar && pm.senderAvatar" [src]="pm.senderAvatar" class="avatar" alt="avatar" />
+          <div *ngIf="pm.showAvatar && !pm.senderAvatar" class="avatar-initials">{{ pm.senderInitials }}</div>
+          <div *ngIf="!pm.showAvatar" class="avatar-blank"></div>
+        </div>
+
+        <div class="bubble-col" [ngClass]="{ 'first-in-group': pm.isFirstInGroup, 'last-in-group': pm.isLastInGroup }">
+          <!-- Sender name (group chats only) -->
+          <span class="sender-name" *ngIf="pm.showSenderName">{{ pm.senderName }}</span>
+
+          <!-- Bubble -->
+          <div class="bubble" [ngClass]="{
+            'self-bubble': pm.isSelf,
+            'received-bubble': !pm.isSelf,
+            'first-self': pm.isSelf && pm.isFirstInGroup,
+            'last-self': pm.isSelf && pm.isLastInGroup,
+            'first-received': !pm.isSelf && pm.isFirstInGroup,
+            'last-received': !pm.isSelf && pm.isLastInGroup
+          }">
+            <span class="bubble-text" *ngIf="pm.message.messageText">{{ pm.message.messageText }}</span>
+            <div class="attachments" *ngIf="pm.message.attachments && pm.message.attachments.length">
+              <app-file-attachment
+                *ngFor="let file of pm.message.attachments"
+                [file]="file"
+              ></app-file-attachment>
+            </div>
+          </div>
+
+          <!-- Timestamp (last in group) -->
+          <span class="msg-time" *ngIf="pm.showTimestamp">
+            {{ pm.message.timeStamp | date:'shortTime' }}
+          </span>
+        </div>
+      </div>
+    </ng-container>
+
+    <div #scrollAnchor></div>
+  </div>
+</div>

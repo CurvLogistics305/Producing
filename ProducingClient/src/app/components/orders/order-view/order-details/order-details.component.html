@@ -1,0 +1,23 @@
+<div class="summary-layout">
+
+  <app-order-header-card
+    [order]="order"
+    (statusUpdated)="onStatusUpdated()"
+  ></app-order-header-card>
+
+  <div class="two-col">
+    <app-order-participants-card [order]="order"></app-order-participants-card>
+    <app-order-transportation-card [transportation]="order.transportation"></app-order-transportation-card>
+  </div>
+
+  <app-order-products-card
+    [products]="order.orderProducts || []"
+    [totalCost]="order.totalCost"
+  ></app-order-products-card>
+
+  <div class="two-col">
+    <app-order-shares-card [shares]="order.orderShares || []"></app-order-shares-card>
+    <app-order-notes-card [notes]="order.orderNotes || []"></app-order-notes-card>
+  </div>
+
+</div>

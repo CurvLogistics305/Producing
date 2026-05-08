@@ -1,0 +1,32 @@
+<mat-tab-group *ngIf="!loading && order" [(selectedIndex)]="selectedTabIndex" (selectedIndexChange)="onTabChanged($event)">
+  <mat-tab label="Order Summary">
+    <div class="p-4">
+      <app-order-details
+        [order]="order"
+        (refresh)="onOrderStatusChanged()"
+      ></app-order-details>
+    </div>
+  </mat-tab>
+
+  <mat-tab label="Order History">
+    <div class="p-4">
+      <app-order-status-history [order]="order"></app-order-status-history>
+    </div>
+  </mat-tab>
+
+  <mat-tab label="Order Documents">
+    <div class="p-4">
+      <app-order-documents
+        #orderDocs
+        [orderId]="orderId"
+        (documentCreated)="onDocumentCreated()"
+      ></app-order-documents>
+    </div>
+  </mat-tab>
+
+  <mat-tab label="Audit">
+    <div class="p-4">
+      <app-order-audit #orderAudit [orderId]="orderId"></app-order-audit>
+    </div>
+  </mat-tab>
+</mat-tab-group>

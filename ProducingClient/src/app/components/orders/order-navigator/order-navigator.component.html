@@ -1,0 +1,148 @@
+<div class="navigator-wrapper">
+  <!-- HEADER -->
+  <div class="nav-header" (click)="isExpanded = !isExpanded">
+    <span class="title">
+      <i
+        class="fa-solid"
+        [ngClass]="isExpanded ? 'fa-chevron-down' : 'fa-chevron-right'"
+      ></i>
+      Order Navigator
+    </span>
+  </div>
+
+  <div class="nav-body" *ngIf="isExpanded">
+    <!-- EMPTY -->
+    <div *ngIf="noOrders && !loading" class="empty-state">
+      <div class="empty-icon">
+        <i class="fa-regular fa-rectangle-list"></i>
+      </div>
+      <div class="empty-text">
+        <strong>No orders yet</strong>
+        <p>Create your first order to activate the navigator.</p>
+      </div>
+    </div>
+
+    <!-- LOADING -->
+    <div *ngIf="loading" class="loading-block">Loading order data…</div>
+
+    <!-- CONTENT -->
+    <div *ngIf="!loading && summary" class="content">
+      <!-- NAVIGATION BAR -->
+      <div class="nav-controls">
+        <button class="nav-btn" [disabled]="!previousPO" (click)="goPrevious()">
+          ◀
+        </button>
+
+        <div class="po-search">
+          <label>PO</label>
+          <input
+            type="number"
+            [(ngModel)]="searchPO"
+            (keydown)="onPoKeydown($event)"
+          />
+          <button class="go-btn" (click)="goSearch()">Go</button>
+        </div>
+
+        <button class="nav-btn" [disabled]="!nextPO" (click)="goNext()">
+          ▶
+        </button>
+      </div>
+
+      <div class="hint">Available PO range: {{ minPO }} – {{ maxPO }}</div>
+
+      <div class="divider"></div>
+
+      <!-- SUMMARY CARD -->
+      <div class="summary-card">
+        <!-- HEADER -->
+        <div class="summary-header">
+          <div>
+            <div class="po-line">
+              PO #{{ summary.poNumber }}
+              <span class="custom-id">{{ summary.customId }}</span>
+            </div>
+
+            <div class="customer-line">
+              {{ summary.buyerName }} → {{ summary.shipperVendorName }}
+            </div>
+          </div>
+
+          <span class="status-badge">
+            {{ summary.orderStatusName }}
+          </span>
+        </div>
+
+        <!-- ROUTE -->
+        <div class="summary-section">
+          <div class="section-title">Route</div>
+          <div class="route-display">
+            {{ summary.routeDisplay }}
+          </div>
+        </div>
+
+        <!-- DATES SPLIT -->
+        <div class="dates-grid">
+          <div class="date-box">
+            <div class="label">Ship</div>
+            <div class="value">
+              {{ summary.shipDate | date : "shortDate" }}
+            </div>
+          </div>
+
+          <div class="date-box">
+            <div class="label">Pickup</div>
+            <div class="value">
+              {{ summary.pickupPlannedDateTime || summary.pickupStatus }}
+            </div>
+          </div>
+
+          <div class="date-box">
+            <div class="label">Delivery</div>
+            <div class="value">
+              {{ summary.deliveryPlannedDateTime || summary.deliveryStatus }}
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCTS TABLE -->
+        <div class="summary-section">
+          <div class="section-title">Products ({{ summary.productCount }})</div>
+
+          <table class="products-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th class="num">Qty</th>
+                <th>UOM</th>
+                <th class="num">Price</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr *ngFor="let p of summary.products">
+                <td class="product-name">{{ p.productName }}</td>
+                <td class="num">{{ p.orderedQuantity }}</td>
+                <td>{{ p.quantityUnit }}</td>
+                <td class="num">${{ p.price | number : "1.2-2" }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ACCOUNTING STRIP -->
+        <div class="summary-footer">
+          <div class="money">
+            <b>Total:</b> ${{ summary.totalPrice | number : "1.2-2" }}
+            <span class="muted">
+              Cost: ${{ summary.totalCost | number : "1.2-2" }}
+            </span>
+          </div>
+
+          <div class="carrier">
+            <b>Carrier:</b> {{ summary.carrierName || "N/A" }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

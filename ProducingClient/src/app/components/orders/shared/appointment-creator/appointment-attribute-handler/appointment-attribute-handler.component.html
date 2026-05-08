@@ -1,0 +1,48 @@
+<div class="attribute-container">
+    <label>Select Existing Attribute</label>
+    <select [(ngModel)]="selectedAttributeId">
+        <option [ngValue]="null">-- No Attribute --</option>
+        <option *ngFor="let attr of appointmentAttributes" [value]="attr.appointmentAttributeId">
+            {{ attr.serviceType }} | {{ attr.trailerType }}
+        </option>
+    </select>
+
+    <button type="button" (click)="selectAttribute()">Use Selected</button>
+
+    <hr />
+
+    <button type="button" (click)="creatingNew = true" *ngIf="!creatingNew">
+        ➕ Create New Attribute
+    </button>
+
+    <div *ngIf="creatingNew" class="new-form">
+        <label>Service Type</label>
+        <input [(ngModel)]="newAttribute.serviceType" />
+
+        <label>Trailer Type</label>
+        <input [(ngModel)]="newAttribute.trailerType" />
+
+        <label>Type Info</label>
+        <input [(ngModel)]="newAttribute.typeInfo" />
+
+        <label>Equipment ID</label>
+        <app-equipment-selector [(value)]="newAttribute.equipmentId" (formActive)="isEquipmentFormActive = $event">
+        </app-equipment-selector>
+
+        <label>Carrier</label>
+        <app-carrier-dropdown [value]="newAttribute.carrierId" (valueChange)="newAttribute.carrierId = $event">
+        </app-carrier-dropdown>
+
+        <label>Direction</label>
+        <app-direction-dropdown [value]="newAttribute.directionId" (valueChange)="newAttribute.directionId = $event">
+        </app-direction-dropdown>
+
+        <div class="action-row">
+            <button type="button" (click)="createAttribute()" [disabled]="isEquipmentFormActive">
+                ✅ Create Appointment Attribute
+            </button>
+
+            <button type="button" (click)="cancelCreate()">❌ Cancel</button>
+        </div>
+    </div>
+</div>

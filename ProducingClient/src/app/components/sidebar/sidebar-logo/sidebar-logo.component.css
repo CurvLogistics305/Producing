@@ -1,0 +1,75 @@
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  padding: 0 18px;
+  transition: padding 0.25s ease, justify-content 0.25s ease;
+  overflow: hidden;
+}
+
+/* COLLAPSED SIDEBAR */
+.sidebar-logo.collapsed {
+  justify-content: center;
+  padding: 0 10px;
+}
+
+/* LOGO IMAGE (single logo that auto-scales) */
+.logo-wrapper {
+  display: flex;
+  align-items: center;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.logo {
+  height: 28px;
+  /* full size */
+  transition: height 0.25s ease, transform 0.25s ease;
+}
+
+/* WHEN COLLAPSED → shrink the same logo */
+.sidebar-logo.collapsed .logo {
+  height: 22px;
+  /* smaller but still readable */
+  transform: scale(0.9);
+}
+
+/* Also fade it a tiny bit for aesthetic */
+.sidebar-logo.collapsed .logo-wrapper {
+  opacity: 0.9;
+}
+
+/* COLLAPSE BUTTON */
+.collapse-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: #ff6b6b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+/* When collapsed → move arrow closer */
+.sidebar-logo.collapsed .collapse-btn {
+  position: absolute;
+  right: 10px;
+}
+
+/* ARROW ROTATION */
+.arrow {
+  display: inline-block;
+  font-size: 18px;
+  transform: rotate(180deg);
+  /* expanded → left */
+  transition: transform 0.3s ease;
+}
+
+.arrow.collapsed {
+  transform: rotate(0deg);
+  /* collapsed → right */
+}

@@ -1,0 +1,43 @@
+<div class="balance-card" *ngIf="customerId">
+
+    <div class="header">
+        Buyer Credit Summary
+    </div>
+
+    <div *ngIf="loading" class="loading">
+        Checking customer credit…
+    </div>
+
+    <div *ngIf="error" class="error">
+        {{ error }}
+    </div>
+
+    <ng-container *ngIf="!loading && customerBalance">
+
+        <div class="row">
+            <span>Available Balance</span>
+            <strong>{{ customerBalance.balance | currency }}</strong>
+        </div>
+
+        <div class="row">
+            <span>Order Total</span>
+            <strong>{{ orderTotal | currency }}</strong>
+        </div>
+
+        <div class="row">
+            <span>Remaining Balance</span>
+            <strong [class.negative]="remainingBalance !== null && remainingBalance < 0">
+                {{ remainingBalance | currency }}
+            </strong>
+        </div>
+
+        <div class="status success" *ngIf="validation?.canAfford">
+            ✔ Customer can afford this order
+        </div>
+
+        <div class="status warning" *ngIf="validation && !validation.canAfford">
+            ⚠ {{ validation.message }}
+        </div>
+
+    </ng-container>
+</div>

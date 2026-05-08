@@ -1,0 +1,546 @@
+.selected-products {
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 20px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: 24px;
+}
+
+.selected-products h4 {
+    margin: 0 0 20px 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.empty-state {
+    padding: 20px;
+    text-align: center;
+    color: #7f8c8d;
+    font-size: 14px;
+    border: 1px dashed #e0e0e0;
+    border-radius: 8px;
+    background-color: #f8f9fa;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+li {
+    display: flex;
+    align-items: flex-start;
+    padding: 16px;
+    border-bottom: 1px solid #f0f0f0;
+    gap: 16px;
+}
+
+li:last-child {
+    border-bottom: none;
+}
+
+.product-info {
+    min-width: 120px;
+}
+
+.product-name {
+    font-weight: 500;
+    color: #2c3e50;
+    font-size: 15px;
+}
+
+.product-id {
+    font-size: 12px;
+    color: #7f8c8d;
+    margin-top: 4px;
+}
+
+.product-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.quantity-section {
+    display: flex;
+    gap: 24px;
+}
+
+.quantity-control {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.quantity-control label {
+    font-size: 13px;
+    color: #7f8c8d;
+    font-weight: 500;
+}
+
+.quantity-input-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.quantity-btn {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #f8f9fa;
+    color: #2c3e50;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.quantity-btn:hover {
+    background: #e9ecef;
+    border-color: #ccc;
+}
+
+.quantity-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.quantity-btn mat-icon {
+    font-size: 16px;
+    height: 16px;
+    width: 16px;
+}
+
+.quantity-input {
+    width: 60px;
+    text-align: center;
+    padding: 6px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.unit-select {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 13px;
+    background: #f8f9fa;
+}
+
+.certification-section {
+    display: flex;
+    gap: 20px;
+}
+
+.cert-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    position: relative;
+}
+
+.cert-checkbox input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.checkmark {
+    height: 18px;
+    width: 18px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cert-checkbox input:checked~.checkmark {
+    background: #3498db;
+    border-color: #3498db;
+    color: white;
+}
+
+.checkmark:after {
+    content: "✓";
+    color: white;
+    display: none;
+}
+
+.cert-checkbox input:checked~.checkmark:after {
+    display: block;
+}
+
+.remove-btn {
+    color: #e74c3c;
+    opacity: 0.7;
+    transition: all 0.2s;
+}
+
+.remove-btn:hover {
+    opacity: 1;
+    background: rgba(231, 76, 60, 0.1);
+}
+
+.price-section {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    max-width: 140px;
+}
+
+.price-input {
+    padding: 4px 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    text-align: right;
+}
+
+/* 🔹 Temperature section - improved visibility */
+.temperature-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 240px;
+}
+
+.temperature-wrapper {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: #fff;
+}
+
+.temperature-input {
+    flex: 2;
+    padding: 8px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    text-align: right;
+}
+
+.temperature-input::placeholder {
+    color: #aaa;
+    font-style: italic;
+}
+
+.temperature-unit {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-left: 1px solid #ddd;
+    background-color: #f8f9fa;
+    font-size: 13px;
+    color: #333;
+    cursor: pointer;
+}
+
+.temperature-unit:hover {
+    background-color: #eef1f3;
+}
+
+/* 🔹 Price input with dollar inside */
+.price-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 150px;
+    position: relative;
+}
+
+.price-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.price-input {
+    width: 100%;
+    padding: 8px 24px 8px 8px;
+    /* space for $ on the right */
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    text-align: right;
+    font-size: 14px;
+}
+
+.price-symbol {
+    position: absolute;
+    right: 8px;
+    color: #777;
+    font-size: 14px;
+    pointer-events: none;
+}
+
+/* 🔹 Align Temperature and Price inline on wide screens */
+/* .temperature-price-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+} */
+.temperature-price-row {
+    display: grid;
+    grid-template-columns:
+        230px
+        /* Temperature */
+        150px
+        /* Pallets */
+        110px
+        /* UOM */
+        100px
+        /* Rebate */
+        100px
+        /* Cost */
+        220px
+        /* Pickup Number */
+        220px;
+    /* Label */
+    gap: 16px;
+    align-items: end;
+}
+
+.field-inline {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field-inline .input-wrapper {
+    height: 40px;
+}
+
+/* Each section takes equal width and adjusts fluidly */
+.temperature-section,
+.price-section {
+    flex: 1;
+    min-width: 200px;
+    /* ensures readability when wrapped */
+    max-width: 250px;
+}
+
+/* Label styling for consistency */
+.temperature-section label,
+.price-section label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: #7f8c8d;
+    margin-bottom: 4px;
+}
+
+/* 🔹 Responsive stacking for smaller screens */
+@media (max-width: 768px) {
+    .temperature-price-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        /* slightly smaller gap for mobile */
+    }
+
+    .temperature-section,
+    .price-section {
+        max-width: 100%;
+    }
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-wrapper:focus-within {
+    border-color: #3498db;
+    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.15);
+}
+
+.input-field {
+    width: 100%;
+    padding: 8px 10px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    background: transparent;
+}
+
+.select-wrapper {
+    background: #f8f9fa;
+}
+
+.select-field {
+    cursor: pointer;
+}
+
+.price-wrapper {
+    position: relative;
+}
+
+.price-symbol {
+    padding-left: 10px;
+    color: #777;
+    font-size: 14px;
+}
+
+.price-input {
+    padding-left: 4px;
+    text-align: right;
+}
+
+/* Inline field (label + input on same row) */
+.field-inline {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 160px;
+}
+
+/* Consistent label */
+.field-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #374151;
+}
+
+/* Generic input wrapper */
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-wrapper:focus-within {
+    border-color: #3498db;
+    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.15);
+}
+
+/* Input itself */
+.input-field {
+    width: 100%;
+    padding: 8px 10px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    background: transparent;
+}
+
+/* Currency specific */
+.currency-wrapper {
+    padding-left: 4px;
+}
+
+.currency-prefix {
+    padding: 0 8px;
+    color: #6b7280;
+    font-size: 14px;
+    border-right: 1px solid #e5e7eb;
+    user-select: none;
+}
+
+/* Right-align numbers, no overlap */
+.currency-wrapper .input-field {
+    text-align: right;
+}
+
+.field-inline.rebate,
+.field-inline.cost {
+    max-width: 110px;
+}
+
+.select-field {
+    height: 100%;
+}
+
+@media (max-width: 1200px) {
+    .temperature-price-row {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .temperature-price-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #7f8c8d;
+}
+
+.input-wrapper {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.input-wrapper:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+.input {
+    flex: 1;
+    height: 100%;
+    padding: 0 10px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    background: transparent;
+    min-width: 0;
+}
+
+/* Money */
+.currency .prefix {
+    padding: 0 10px;
+    color: #6b7280;
+    border-right: 1px solid #e5e7eb;
+    user-select: none;
+}
+
+.currency .input {
+    text-align: right;
+}
+
+/* Width intent */
+.field.money {
+    max-width: 100px;
+}
+
+.field.wide {
+    max-width: 220px;
+}
+
+.field.money label {
+    color: #1f2937;
+}

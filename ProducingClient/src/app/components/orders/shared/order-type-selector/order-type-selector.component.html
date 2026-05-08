@@ -1,0 +1,25 @@
+<div class="order-type-selector">
+  <!-- <label for="orderTypeSelect">Order Type</label> -->
+
+  <select id="orderTypeSelect" class="form-control" [(ngModel)]="selectedOrderTypeId" (change)="onOrderTypeSelect()">
+    <option *ngFor="let type of orderTypes" [value]="type.orderTypeId">
+      {{ type.name }}
+    </option>
+  </select>
+
+  <a (click)="toggleCreate()" class="text-blue-600 cursor-pointer text-sm">
+    + Add New Order Type
+  </a>
+
+  <div *ngIf="isCreating" class="new-type-form mt-2">
+    <input type="text" class="form-control mb-2" [(ngModel)]="newOrderType.name" placeholder="Enter new order type" />
+    <div class="action-buttons">
+      <button type="button" class="btn btn-sm btn-primary mr-2" (click)="createOrderType()">
+        Create
+      </button>
+      <button type="button" class="btn btn-sm btn-secondary" (click)="toggleCreate()">
+        Cancel
+      </button>
+    </div>
+  </div>
+</div>

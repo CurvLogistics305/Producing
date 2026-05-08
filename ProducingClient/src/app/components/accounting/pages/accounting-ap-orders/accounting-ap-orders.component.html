@@ -1,0 +1,18 @@
+<div class="bg-white shadow-md rounded-lg p-6">
+  <h2 class="text-xl font-medium mb-4">Accounts Payable – Posted Orders</h2>
+
+  <app-entity-list
+    [columns]="columns"
+    [data]="orders"
+    [totalCount]="totalCount"
+    [pageIndex]="pageIndex"
+    [pageSize]="pageSize"
+    [loading]="loading"
+    entityName="Posted Orders"
+    (searchChanged)="onSearchChanged($event)"
+    (sortChanged)="onSortChanged($event)"
+    (pageChanged)="onPageChanged($event)"
+    (viewClicked)="onOrderClick($event.orderId)"
+  >
+  </app-entity-list>
+</div>

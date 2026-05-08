@@ -1,0 +1,55 @@
+<form (ngSubmit)="onRun()" class="space-y-4">
+  <div *ngFor="let p of parameters" class="flex flex-col">
+    <label class="font-medium mb-1">{{ p.label }}</label>
+
+    <!-- Date input -->
+    <ng-container *ngIf="p.type === 'date'">
+      <div *ngIf="p.operator === 'between'" class="flex gap-2">
+        <input
+          type="date"
+          [(ngModel)]="runtime[p.name + ':from']"
+          name="{{ p.name }}From"
+          required="{{ p.required }}"
+        />
+        <input
+          type="date"
+          [(ngModel)]="runtime[p.name + ':to']"
+          name="{{ p.name }}To"
+          required="{{ p.required }}"
+        />
+      </div>
+      <div *ngIf="p.operator !== 'between'">
+        <input
+          type="date"
+          [(ngModel)]="runtime[p.name]"
+          name="{{ p.name }}"
+          required="{{ p.required }}"
+        />
+      </div>
+    </ng-container>
+
+    <!-- Text input -->
+    <input
+      *ngIf="p.type === 'text'"
+      type="text"
+      [(ngModel)]="runtime[p.name]"
+      name="{{ p.name }}"
+      required="{{ p.required }}"
+      class="border rounded px-2 py-1"
+    />
+
+    <!-- Number input -->
+    <input
+      *ngIf="p.type === 'number'"
+      type="number"
+      [(ngModel)]="runtime[p.name]"
+      name="{{ p.name }}"
+      required="{{ p.required }}"
+      class="border rounded px-2 py-1"
+    />
+  </div>
+
+  <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">
+    Run Report
+  </button>
+</form>

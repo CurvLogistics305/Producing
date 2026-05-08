@@ -1,0 +1,52 @@
+<div class="product-layout-shell">
+  <div class="product-layout-header">
+    <button type="button" class="ghost-btn" (click)="goBack()">
+      <i class="fa-solid fa-arrow-left"></i>
+      Back to Products
+    </button>
+
+    <button *ngIf="!loading && product" type="button" class="primary-btn" (click)="goToEdit()">
+      <i class="fa-solid fa-pen"></i>
+      Edit Product
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="state-card">
+    <i class="fa-solid fa-circle-notch fa-spin"></i>
+    Loading product...
+  </div>
+
+  <div *ngIf="!loading && errorMessage" class="state-card error-card">
+    {{ errorMessage }}
+  </div>
+
+  <ng-container *ngIf="!loading && !errorMessage && product">
+    <div class="profile-card">
+      <div class="profile-top">
+        <div class="profile-main">
+          <span class="section-kicker">Product Profile</span>
+          <h1>{{ product.name }}</h1>
+          <p>
+            Custom ID: {{ product.customId || 'N/A' }}
+            <span class="divider-dot">&middot;</span>
+            Status: {{ product.productStatus?.statusName || 'N/A' }}
+          </p>
+        </div>
+
+        <div class="profile-side">
+          <div class="avatar-frame">
+            <img *ngIf="product.imageUrl; else noImage" [src]="product.imageUrl" [alt]="product.name" />
+            <ng-template #noImage>
+              <div class="no-image">
+                <i class="fa-solid fa-box"></i>
+              </div>
+            </ng-template>
+          </div>
+          <span class="status-badge">{{ product.productStatus?.statusName || 'N/A' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <app-product-details [product]="product"></app-product-details>
+  </ng-container>
+</div>

@@ -1,0 +1,66 @@
+<mat-dialog-content class="modal-content">
+
+  <div class="modal-header">
+    <div class="modal-header-main">
+      <span class="section-kicker">DOCUMENT</span>
+      <h2 class="modal-title">{{ data.documentTitle }}</h2>
+      <p class="modal-subtitle">Compose &amp; send via email</p>
+    </div>
+    <div class="doc-icon-frame">
+      <i class="fa-solid fa-file-pdf"></i>
+    </div>
+  </div>
+
+  <div class="modal-body">
+
+    <!-- TO -->
+    <div class="form-field">
+      <label>To <span class="required">*</span></label>
+      <app-email-chip-input
+        [(chips)]="toChips"
+        placeholder="Recipient email…"
+      ></app-email-chip-input>
+      <span class="field-hint">Press Enter, Tab, or comma to add. Backspace removes last.</span>
+    </div>
+
+    <!-- CC -->
+    <div class="form-field">
+      <label>CC <span class="optional">— optional</span></label>
+      <app-email-chip-input
+        [(chips)]="ccChips"
+        placeholder="CC email…"
+      ></app-email-chip-input>
+    </div>
+
+    <!-- MESSAGE -->
+    <div class="form-field">
+      <label>Message</label>
+      <textarea
+        class="message-area"
+        [(ngModel)]="message"
+        rows="7"
+        placeholder="Enter message…"
+      ></textarea>
+    </div>
+
+    <div *ngIf="sendError" class="error-row">
+      <i class="fa-solid fa-circle-exclamation"></i> {{ sendError }}
+    </div>
+
+  </div>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="modal-actions">
+  <button class="ghost-btn" (click)="onCancel()" [disabled]="isSending">Cancel</button>
+
+  <button
+    class="primary-btn"
+    (click)="onSend()"
+    [disabled]="isSending || !hasValidTo"
+  >
+    <i *ngIf="!isSending" class="fa-solid fa-paper-plane"></i>
+    <i *ngIf="isSending" class="fa-solid fa-circle-notch fa-spin"></i>
+    {{ isSending ? 'Sending…' : 'Send' }}
+  </button>
+</mat-dialog-actions>

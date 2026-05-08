@@ -1,0 +1,6 @@
+<label>Equipment</label>
+<select [ngModel]="value" (ngModelChange)="valueChange.emit($event)" [disabled]="disabled">
+  <option *ngFor="let eq of equipments" [value]="eq.equipmentId">
+    {{ eq.equipmentType }} - {{ eq.size }}
+  </option>
+</select>

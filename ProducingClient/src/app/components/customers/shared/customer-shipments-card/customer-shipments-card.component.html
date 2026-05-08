@@ -1,0 +1,113 @@
+<!--begin::Customer Shipments Cards Container-->
+<div class="row g-5">
+  <div class="col-lg-4" *ngFor="let shipment of shipments">
+    <!--begin::Card-->
+    <a href="#" class="card border-2 border-gray-300 border-hover">
+      <!--begin::Card header-->
+      <div class="card-header border-0 pt-9">
+        <!--begin::Card Title-->
+        <div class="card-title m-0">
+          <!--begin::Avatar-->
+          <div class="symbol symbol-50px w-50px bg-light">
+            <img [src]="shipment.icon" alt="image" class="p-3" />
+          </div>
+          <!--end::Avatar-->
+        </div>
+        <!--end::Card Title-->
+
+        <!--begin::Card Toolbar-->
+        <div class="card-toolbar">
+          <span
+            [class]="shipment.statusBadgeColor || 'badge-light-primary'"
+            class="badge fw-bolder me-auto px-4 py-3"
+          >
+            {{ shipment.status || "In Progress" }}
+          </span>
+        </div>
+        <!--end::Card Toolbar-->
+      </div>
+      <!--end::Card header-->
+
+      <!--begin::Card Body-->
+      <div class="card-body p-9">
+        <!--begin::Name-->
+        <div class="fs-3 fw-bolder text-dark">
+          {{ shipment.title }}
+        </div>
+        <!--end::Name-->
+
+        <!--begin::Description-->
+        <p class="text-gray-400 fw-bold fs-5 mt-1 mb-7">
+          {{ shipment.description || "Shipment details unavailable." }}
+        </p>
+        <!--end::Description-->
+
+        <!--begin::Info-->
+        <div class="d-flex flex-wrap mb-5">
+          <!--begin::Due-->
+          <div
+            class="border border-gray-300 border-dashed rounded min-w-125px py-3 px-4 me-7 mb-3"
+          >
+            <div class="fs-6 text-gray-800 fw-bolder">
+              {{ shipment.date || "N/A" }}
+            </div>
+            <div class="fw-bold text-gray-400">Shipment Date</div>
+          </div>
+          <!--end::Due-->
+
+          <!--begin::Budget-->
+          <div
+            class="border border-gray-300 border-dashed rounded min-w-125px py-3 px-4 mb-3"
+          >
+            <div class="fs-6 text-gray-800 fw-bolder">
+              {{ shipment.budget || "N/A" }}
+            </div>
+            <div class="fw-bold text-gray-400">Total Value</div>
+          </div>
+          <!--end::Budget-->
+        </div>
+        <!--end::Info-->
+
+        <!--begin::Progress-->
+        <div
+          class="h-4px w-100 bg-light mb-5"
+          [attr.data-bs-toggle]="'tooltip'"
+          [attr.title]="'Shipment progress: ' + shipment.progress + '%'"
+        >
+          <div
+            [class]="shipment.statusColor || 'bg-primary'"
+            class="rounded h-4px"
+            role="progressbar"
+            [style.width.%]="shipment.progress || 0"
+            [attr.aria-valuenow]="shipment.progress || 0"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          ></div>
+        </div>
+        <!--end::Progress-->
+
+        <!--begin::Users-->
+        <div *ngIf="shipment.users" class="symbol-group symbol-hover">
+          <div
+            *ngFor="let user of shipment.users"
+            class="symbol symbol-35px symbol-circle"
+            [attr.data-bs-toggle]="'tooltip'"
+            [attr.title]="user.title"
+          >
+            <img *ngIf="user.src" [src]="user.src" alt="Pic" />
+            <span
+              *ngIf="!user.src"
+              class="symbol-label fw-bolder"
+              [class]="'bg-' + user.state + ' text-inverse-' + user.state"
+            >
+              {{ user.initials }}
+            </span>
+          </div>
+        </div>
+        <!--end::Users-->
+      </div>
+      <!--end::Card Body-->
+    </a>
+    <!--end::Card-->
+  </div>
+</div>

@@ -1,0 +1,59 @@
+.volume-handler .add-link {
+    color: #007bff;
+    text-decoration: underline;
+    cursor: pointer;
+    margin: 10px 0;
+    display: inline-block;
+}
+
+.volume-handler .add-link:hover {
+    text-decoration: none;
+}
+
+.input-small {
+    max-width: 200px;
+}
+
+.small-select {
+    max-width: 220px;
+}
+
+.new-volume-form {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.unit-creation {
+    margin-top: 10px;
+    padding-left: 10px;
+    border-left: 2px solid #ddd;
+}
+
+.unit-creation .input-small {
+    margin-bottom: 5px;
+}
+
+.new-volume-form button {
+    width: fit-content;
+}
+
+.unit-creation button {
+    width: fit-content;
+    margin-top: 5px;
+}
+
+.create-link.highlight {
+    color: #007bff;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.create-link.highlight:hover {
+    text-decoration: none;
+}
+
+.small {
+    font-size: 0.85rem;
+}
